@@ -30,3 +30,32 @@ reports/
 
 backend/data/chroma/
 backend/.cache/
+# Additional database files
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Python tooling
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# TypeScript and build outputs
+*.tsbuildinfo
+frontend/out/
+
+# Local models and logs
+*.gguf
+*.safetensors
+*.log
+
+# Local uploads
+backend/uploads/
+backend/data/uploads/
+
+# Local credentials
+*.pem
+*.key
