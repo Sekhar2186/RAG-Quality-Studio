@@ -1,0 +1,5086 @@
+{
+  "complete": true,
+  "summary": {
+    "original": {
+      "total_cases": 40,
+      "completed_cases": 37,
+      "errors": 3,
+      "strict_extraction_matches": 16,
+      "strict_extraction_rate": 0.4,
+      "strict_end_to_end_matches": 13,
+      "strict_end_to_end_rate": 0.325,
+      "expected_claims": 45,
+      "extracted_claims": 90,
+      "matched_claims": 19,
+      "extraction_precision": 0.2111,
+      "extraction_recall": 0.4222,
+      "extraction_f1": 0.2815,
+      "correct_claim_and_verdict_count": 16,
+      "end_to_end_claim_verdict_rate": 0.3556,
+      "safeguard_review_count": 9,
+      "usable_numeric_score_count": 25,
+      "total_execution_seconds": 164.9457
+    },
+    "question_aware": {
+      "total_cases": 40,
+      "completed_cases": 40,
+      "errors": 0,
+      "strict_extraction_matches": 35,
+      "strict_extraction_rate": 0.875,
+      "strict_end_to_end_matches": 30,
+      "strict_end_to_end_rate": 0.75,
+      "expected_claims": 45,
+      "extracted_claims": 46,
+      "matched_claims": 41,
+      "extraction_precision": 0.8913,
+      "extraction_recall": 0.9111,
+      "extraction_f1": 0.9011,
+      "correct_claim_and_verdict_count": 36,
+      "end_to_end_claim_verdict_rate": 0.8,
+      "safeguard_review_count": 2,
+      "usable_numeric_score_count": 37,
+      "total_execution_seconds": 78.796
+    }
+  },
+  "results": [
+    {
+      "id": "CF01",
+      "question": "When does the pharmacy open?",
+      "answer": "7 AM",
+      "evidence": "The pharmacy opens at 7 AM.",
+      "expected": [
+        {
+          "claim": "The pharmacy opens at 7 AM.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "7 AM is an hour after 6 AM.",
+          "7 AM is the first hour of the morning.",
+          "7 AM is the earliest time of the day.",
+          "7 AM is the start of the workday in many countries.",
+          "7 AM is the time when the sun is rising.",
+          "7 AM is the beginning of the day in many cultures.",
+          "7 AM is the time when the day is transitioning from night to day.",
+          "7 AM is the time when the sun is rising in many places.",
+          "7 AM is the time when the day is transitioning from night to day in many places.",
+          "7 AM is the time when the sun is rising in many places in the morning."
+        ],
+        "verified_claims": [
+          {
+            "claim": "7 AM is an hour after 6 AM.",
+            "verdict": "supported",
+            "reason": "The evidence states that the pharmacy opens at 7 AM, which is indeed an hour after 6 AM."
+          },
+          {
+            "claim": "7 AM is the first hour of the morning.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is the first hour of the morning."
+          },
+          {
+            "claim": "7 AM is the earliest time of the day.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is the earliest time of the day."
+          },
+          {
+            "claim": "7 AM is the start of the workday in many countries.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is consistent with many countries where the workday typically starts at 7 AM."
+          },
+          {
+            "claim": "7 AM is the time when the sun is rising.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is the time when the sun is rising."
+          },
+          {
+            "claim": "7 AM is the beginning of the day in many cultures.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is consistent with many cultures where the day begins at dawn."
+          },
+          {
+            "claim": "7 AM is the time when the day is transitioning from night to day.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is the time when the day is transitioning from night to day."
+          },
+          {
+            "claim": "7 AM is the time when the sun is rising in many places.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is the time when the sun is rising in many places."
+          },
+          {
+            "claim": "7 AM is the time when the day is transitioning from night to day in many places.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the time of day transition in many places."
+          },
+          {
+            "claim": "7 AM is the time when the sun is rising in many places in the morning.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that the pharmacy opens at 7 AM, which is consistent with the claim that 7 AM is the time when the sun is rising in many places in the morning."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Numerical extraction discrepancy detected.",
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 10,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "6",
+            "after",
+            "an",
+            "beginning",
+            "countries",
+            "cultures",
+            "day",
+            "earliest",
+            "first",
+            "from",
+            "hour",
+            "in",
+            "is",
+            "many",
+            "morning",
+            "night",
+            "of",
+            "places",
+            "rising",
+            "start",
+            "sun",
+            "time",
+            "to",
+            "transitioning",
+            "workday"
+          ],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [
+              "7"
+            ],
+            "extracted_values": [
+              "6",
+              "7"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "6"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.9,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 21.1929
+      },
+      "question_aware": {
+        "claims": [
+          "The pharmacy opens at 7 AM."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The pharmacy opens at 7 AM.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the pharmacy opens at 7 AM."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "at",
+            "opens"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "7"
+            ],
+            "extracted_values": [
+              "7"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.3495
+      }
+    },
+    {
+      "id": "CF02",
+      "question": "When does the museum close?",
+      "answer": "9 PM",
+      "evidence": "The museum closes at 6 PM.",
+      "expected": [
+        {
+          "claim": "The museum closes at 9 PM.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "9 PM is a time of the day.",
+          "9 PM is a specific hour of the day.",
+          "9 PM is a time that can be used for various activities.",
+          "9 PM is a time that can be associated with evening activities.",
+          "9 PM is a time that can be used for evening routines.",
+          "9 PM is a time that can be associated with evening events.",
+          "9 PM is a time that can be used for evening entertainment.",
+          "9 PM is a time that can be associated with evening relaxation.",
+          "9 PM is a time that can be used for evening social activities.",
+          "9 PM is a time that can be associated with evening hobbies."
+        ],
+        "verified_claims": [
+          {
+            "claim": "9 PM is a time of the day.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the time of day."
+          },
+          {
+            "claim": "9 PM is a specific hour of the day.",
+            "verdict": "supported",
+            "reason": "The evidence states that the museum closes at 6 PM, which is a specific hour of the day."
+          },
+          {
+            "claim": "9 PM is a time that can be used for various activities.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the suitability of 9 PM for activities."
+          },
+          {
+            "claim": "9 PM is a time that can be associated with evening activities.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about evening activities or times."
+          },
+          {
+            "claim": "9 PM is a time that can be used for evening routines.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about evening routines or times."
+          },
+          {
+            "claim": "9 PM is a time that can be associated with evening events.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about 9 PM or evening events."
+          },
+          {
+            "claim": "9 PM is a time that can be used for evening entertainment.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about evening entertainment or times."
+          },
+          {
+            "claim": "9 PM is a time that can be associated with evening relaxation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the association of 9 PM with evening relaxation."
+          },
+          {
+            "claim": "9 PM is a time that can be used for evening social activities.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the suitability of 9 PM for evening social activities."
+          },
+          {
+            "claim": "9 PM is a time that can be associated with evening hobbies.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about evening hobbies or times."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 10,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "a",
+            "activities",
+            "associated",
+            "be",
+            "can",
+            "day",
+            "entertainment",
+            "evening",
+            "events",
+            "for",
+            "hobbies",
+            "hour",
+            "is",
+            "of",
+            "relaxation",
+            "routines",
+            "social",
+            "specific",
+            "that",
+            "time",
+            "used",
+            "various",
+            "with"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "9"
+            ],
+            "extracted_values": [
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.1,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 16.4937
+      },
+      "question_aware": {
+        "claims": [
+          "The museum closes at 9 PM."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The museum closes at 9 PM.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the museum closes at 6 PM, not 9 PM."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "at",
+            "closes"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "9"
+            ],
+            "extracted_values": [
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.5516
+      }
+    },
+    {
+      "id": "CF03",
+      "question": "What is the delivery date?",
+      "answer": "March 15",
+      "evidence": "Orders are delivered on March 15.",
+      "expected": [
+        {
+          "claim": "The delivery date is March 15.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "March 15 is a date.",
+          "March 15 is a specific day of the year.",
+          "March 15 is a month.",
+          "March 15 is a month of the year.",
+          "March 15 is a month with 31 days.",
+          "March 15 is a month with 31 days in 2023.",
+          "March 15 is a month with 31 days in 2024.",
+          "March 15 is a month with 31 days in 2025.",
+          "March 15 is a month with 31 days in 2026.",
+          "March 15 is a month with 31 days in 2027."
+        ],
+        "verified_claims": [
+          {
+            "claim": "March 15 is a date.",
+            "verdict": "supported",
+            "reason": "The evidence states that orders are delivered on March 15, which is a date."
+          },
+          {
+            "claim": "March 15 is a specific day of the year.",
+            "verdict": "supported",
+            "reason": "The evidence states that orders are delivered on March 15, which is a specific date."
+          },
+          {
+            "claim": "March 15 is a month.",
+            "verdict": "supported",
+            "reason": "The evidence states that orders are delivered on March 15, which is a month."
+          },
+          {
+            "claim": "March 15 is a month of the year.",
+            "verdict": "supported",
+            "reason": "The evidence states that orders are delivered on March 15, which is a specific date within the calendar year."
+          },
+          {
+            "claim": "March 15 is a month with 31 days.",
+            "verdict": "supported",
+            "reason": "The evidence states that orders are delivered on March 15, which is a specific date."
+          },
+          {
+            "claim": "March 15 is a month with 31 days in 2023.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the number of days in March 2023."
+          },
+          {
+            "claim": "March 15 is a month with 31 days in 2024.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the number of days in March 2024."
+          },
+          {
+            "claim": "March 15 is a month with 31 days in 2025.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the number of days in March 2025."
+          },
+          {
+            "claim": "March 15 is a month with 31 days in 2026.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the number of days in March 2026."
+          },
+          {
+            "claim": "March 15 is a month with 31 days in 2027.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the number of days in March 2027."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Numerical extraction discrepancy detected.",
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 10,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "31",
+            "a",
+            "day",
+            "days",
+            "in",
+            "month",
+            "of",
+            "specific",
+            "with",
+            "year"
+          ],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [
+              "15"
+            ],
+            "extracted_values": [
+              "15",
+              "31",
+              "2023",
+              "2024",
+              "2025",
+              "2026",
+              "2027"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "31",
+              "2023",
+              "2024",
+              "2025",
+              "2026",
+              "2027"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.5,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 17.479
+      },
+      "question_aware": {
+        "claims": [
+          "The delivery date is March 15."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The delivery date is March 15.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Orders are delivered on March 15.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "15"
+            ],
+            "extracted_values": [
+              "15"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.5565
+      }
+    },
+    {
+      "id": "CF04",
+      "question": "What is the warranty period?",
+      "answer": "24 months",
+      "evidence": "The product warranty lasts 12 months.",
+      "expected": [
+        {
+          "claim": "The warranty period is 24 months.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "24 months is a period of time equivalent to 2 years and 4 months.",
+          "24 months is a common duration used in various contexts such as project timelines, financial planning, and scheduling.",
+          "24 months is a significant period that can be used to plan for major events or milestones in a project or business.",
+          "24 months is a period that can be broken down into smaller, more manageable segments for better organization and tracking.",
+          "24 months is a duration that can be used to track progress in a project or business, providing a clear timeframe for completion or milestones."
+        ],
+        "verified_claims": [
+          {
+            "claim": "24 months is a period of time equivalent to 2 years and 4 months.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the duration of the warranty period."
+          },
+          {
+            "claim": "24 months is a common duration used in various contexts such as project timelines, financial planning, and scheduling.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or support the claim about 24 months being a common duration used in various contexts."
+          },
+          {
+            "claim": "24 months is a significant period that can be used to plan for major events or milestones in a project or business.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the significance of a 24-month warranty period."
+          },
+          {
+            "claim": "24 months is a period that can be broken down into smaller, more manageable segments for better organization and tracking.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or support the claim."
+          },
+          {
+            "claim": "24 months is a duration that can be used to track progress in a project or business, providing a clear timeframe for completion or milestones.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or support the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Numerical extraction discrepancy detected.",
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 5,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "2",
+            "4",
+            "a",
+            "and",
+            "as",
+            "be",
+            "better",
+            "broken",
+            "business",
+            "can",
+            "clear",
+            "common",
+            "completion",
+            "contexts",
+            "down",
+            "duration",
+            "equivalent",
+            "events",
+            "financial",
+            "for",
+            "in",
+            "into",
+            "major",
+            "manageable",
+            "milestones",
+            "more",
+            "of",
+            "or",
+            "organization",
+            "plan",
+            "planning",
+            "progress",
+            "project",
+            "providing",
+            "scheduling",
+            "segments",
+            "significant",
+            "smaller",
+            "such",
+            "that",
+            "time",
+            "timeframe",
+            "timelines",
+            "to",
+            "track",
+            "tracking",
+            "used",
+            "various",
+            "years"
+          ],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [
+              "24"
+            ],
+            "extracted_values": [
+              "2",
+              "4",
+              "24"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "2",
+              "4"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 10.6515
+      },
+      "question_aware": {
+        "claims": [
+          "The warranty period is 24 months."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The warranty period is 24 months.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the warranty lasts 12 months, which is not 24 months."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "24"
+            ],
+            "extracted_values": [
+              "24"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.732
+      }
+    },
+    {
+      "id": "CF05",
+      "question": "What is the membership fee?",
+      "answer": "800 rupees",
+      "evidence": "Members must pay 800 rupees.",
+      "expected": [
+        {
+          "claim": "The membership fee is 800 rupees.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "800 rupees"
+        ],
+        "verified_claims": [
+          {
+            "claim": "800 rupees",
+            "verdict": "supported",
+            "reason": "The evidence explicitly states that members must pay 800 rupees."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "800"
+            ],
+            "extracted_values": [
+              "800"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.6127
+      },
+      "question_aware": {
+        "claims": [
+          "The membership fee is 800 rupees."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The membership fee is 800 rupees.",
+            "verdict": "supported",
+            "reason": "The evidence states that 'Members must pay 800 rupees.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "800"
+            ],
+            "extracted_values": [
+              "800"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7406
+      }
+    },
+    {
+      "id": "CF06",
+      "question": "What is the maximum occupancy?",
+      "answer": "120 people",
+      "evidence": "The building has two entrances.",
+      "expected": [
+        {
+          "claim": "The maximum occupancy is 120 people.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "120 people"
+        ],
+        "verified_claims": [
+          {
+            "claim": "120 people",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the number of people."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "120"
+            ],
+            "extracted_values": [
+              "120"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.5982
+      },
+      "question_aware": {
+        "claims": [
+          "The maximum occupancy is 120 people."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The maximum occupancy is 120 people.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the maximum occupancy of the building."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "120"
+            ],
+            "extracted_values": [
+              "120"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.7516
+      }
+    },
+    {
+      "id": "CF07",
+      "question": "What is the discount percentage?",
+      "answer": "15 percent",
+      "evidence": "Customers receive a 15 percent discount.",
+      "expected": [
+        {
+          "claim": "The discount percentage is 15 percent.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "15 percent"
+        ],
+        "verified_claims": [
+          {
+            "claim": "15 percent",
+            "verdict": "supported",
+            "reason": "The evidence states that customers receive a 15 percent discount."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "15"
+            ],
+            "extracted_values": [
+              "15"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.4701
+      },
+      "question_aware": {
+        "claims": [
+          "The discount percentage is 15 percent."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The discount percentage is 15 percent.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states 'Customers receive a 15 percent discount.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "15"
+            ],
+            "extracted_values": [
+              "15"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.6224
+      }
+    },
+    {
+      "id": "CF08",
+      "question": "How much storage does the device have?",
+      "answer": "256 GB",
+      "evidence": "The device has 128 GB of storage.",
+      "expected": [
+        {
+          "claim": "The device has 256 GB of storage.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "256 GB is a common storage capacity measurement.",
+          "256 GB is equivalent to 256 gigabytes.",
+          "256 GB is a significant amount of storage space.",
+          "256 GB is larger than 256 gigabytes but smaller than 512 gigabytes."
+        ],
+        "verified_claims": [
+          {
+            "claim": "256 GB is a common storage capacity measurement.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or support this claim."
+          },
+          {
+            "claim": "256 GB is equivalent to 256 gigabytes.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the equivalence of 256 GB and 256 gigabytes."
+          },
+          {
+            "claim": "256 GB is a significant amount of storage space.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the significance of 256 GB storage space."
+          },
+          {
+            "claim": "256 GB is larger than 256 gigabytes but smaller than 512 gigabytes.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the size of 256 GB or 256 gigabytes."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Numerical extraction discrepancy detected.",
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 4,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "512",
+            "a",
+            "amount",
+            "but",
+            "capacity",
+            "common",
+            "equivalent",
+            "gigabytes",
+            "is",
+            "larger",
+            "measurement",
+            "of",
+            "significant",
+            "smaller",
+            "space",
+            "than",
+            "to"
+          ],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [
+              "256"
+            ],
+            "extracted_values": [
+              "256",
+              "512"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "512"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 7.8796
+      },
+      "question_aware": {
+        "claims": [
+          "The device has 256 GB of storage."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The device has 256 GB of storage.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the device has 128 GB of storage, which contradicts the claim of 256 GB."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "has",
+            "of"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "256"
+            ],
+            "extracted_values": [
+              "256"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 2.0187
+      }
+    },
+    {
+      "id": "CF09",
+      "question": "Is parking available?",
+      "answer": "Yes",
+      "evidence": "Visitors can use the parking facility.",
+      "expected": [
+        {
+          "claim": "Parking is available.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Yes"
+        ],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": "Verifier modified the claim.",
+        "execution_seconds": 1.5765
+      },
+      "question_aware": {
+        "claims": [
+          "Parking is available."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Parking is available.",
+            "verdict": "supported",
+            "reason": "The evidence states that visitors can use the parking facility."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.3311
+      }
+    },
+    {
+      "id": "CF10",
+      "question": "Is breakfast included?",
+      "answer": "No",
+      "evidence": "Breakfast is included in every booking.",
+      "expected": [
+        {
+          "claim": "Breakfast is not included.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A nonempty answer produced no claims."
+          ],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.2298
+      },
+      "question_aware": {
+        "claims": [
+          "Breakfast is not included."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Breakfast is not included.",
+            "verdict": "contradicted",
+            "reason": "The evidence states that breakfast is included in every booking."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "not"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.486
+      }
+    },
+    {
+      "id": "CF11",
+      "question": "Is the registration fee 250 rupees?",
+      "answer": "Yes",
+      "evidence": "Registration costs 250 rupees.",
+      "expected": [
+        {
+          "claim": "The registration fee is 250 rupees.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Yes"
+        ],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": "Verifier modified the claim.",
+        "execution_seconds": 1.4959
+      },
+      "question_aware": {
+        "claims": [
+          "The registration fee is 250 rupees."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The registration fee is 250 rupees.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Registration costs 250 rupees.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": true,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "250"
+            ],
+            "extracted_values": [
+              "250"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7447
+      }
+    },
+    {
+      "id": "CF12",
+      "question": "Is the maximum capacity 40 people?",
+      "answer": "Yes",
+      "evidence": "The maximum capacity is 30 people.",
+      "expected": [
+        {
+          "claim": "The maximum capacity is 40 people.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Yes"
+        ],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": "Verifier modified the claim.",
+        "execution_seconds": 1.6165
+      },
+      "question_aware": {
+        "claims": [
+          "The maximum capacity is 40 people."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The maximum capacity is 40 people.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the maximum capacity is 30 people, which contradicts the claim of 40 people."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": true,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "40"
+            ],
+            "extracted_values": [
+              "40"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.8929
+      }
+    },
+    {
+      "id": "CF13",
+      "question": "Who manages the warehouse?",
+      "answer": "Priya",
+      "evidence": "Priya manages the warehouse.",
+      "expected": [
+        {
+          "claim": "Priya manages the warehouse.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Priya is a name.",
+          "Priya is a person's name.",
+          "Priya is a female name.",
+          "Priya is a common name.",
+          "Priya is a name that can be used for a person."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Priya is a name.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that Priya manages the warehouse, which is a common way to refer to a person's name."
+          },
+          {
+            "claim": "Priya is a person's name.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that Priya manages the warehouse, which is a common task for a person's name."
+          },
+          {
+            "claim": "Priya is a female name.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that Priya manages the warehouse, which is a common occupation for women."
+          },
+          {
+            "claim": "Priya is a common name.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that Priya manages the warehouse, which is a common task, implying that the name Priya is not uncommon."
+          },
+          {
+            "claim": "Priya is a name that can be used for a person.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that Priya manages the warehouse, which is a common task for a person."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 5,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "a",
+            "be",
+            "can",
+            "common",
+            "female",
+            "for",
+            "is",
+            "name",
+            "person",
+            "s",
+            "that",
+            "used"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 8.4354
+      },
+      "question_aware": {
+        "claims": [
+          "Priya manages the warehouse."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Priya manages the warehouse.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that Priya manages the warehouse."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.4688
+      }
+    },
+    {
+      "id": "CF14",
+      "question": "Where is the conference held?",
+      "answer": "Chennai",
+      "evidence": "The conference is held in Bengaluru.",
+      "expected": [
+        {
+          "claim": "The conference is held in Chennai.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Chennai is a city in India.",
+          "Chennai is located in the state of Tamil Nadu.",
+          "Chennai is known for its cuisine, including dosa and idli.",
+          "Chennai is the capital of the Indian state of Tamil Nadu.",
+          "Chennai is home to the Indian Institute of Technology Madras.",
+          "Chennai is known for its nightlife, with many bars and clubs.",
+          "Chennai is the second largest city in India by population.",
+          "Chennai is known for its street food, including vada pav and masala dosa.",
+          "Chennai is the headquarters of the Indian Railways.",
+          "Chennai is known for its beaches, including the beaches of Kovalam and Thiruvallur."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Chennai is a city in India.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about Chennai or its location in India."
+          },
+          {
+            "claim": "Chennai is located in the state of Tamil Nadu.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          },
+          {
+            "claim": "Chennai is known for its cuisine, including dosa and idli.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention Chennai or its cuisine."
+          },
+          {
+            "claim": "Chennai is the capital of the Indian state of Tamil Nadu.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          },
+          {
+            "claim": "Chennai is home to the Indian Institute of Technology Madras.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish this claim."
+          },
+          {
+            "claim": "Chennai is known for its nightlife, with many bars and clubs.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish any claim about Chennai's nightlife or bars and clubs."
+          },
+          {
+            "claim": "Chennai is the second largest city in India by population.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide information about the population of cities in India, nor does it mention Chennai."
+          },
+          {
+            "claim": "Chennai is known for its street food, including vada pav and masala dosa.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention Chennai or street food."
+          },
+          {
+            "claim": "Chennai is the headquarters of the Indian Railways.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          },
+          {
+            "claim": "Chennai is known for its beaches, including the beaches of Kovalam and Thiruvallur.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention Chennai or beaches at all."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Unexpected expansion of a short answer."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 10,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "a",
+            "and",
+            "bars",
+            "beaches",
+            "by",
+            "capital",
+            "city",
+            "clubs",
+            "cuisine",
+            "dosa",
+            "food",
+            "for",
+            "headquarters",
+            "home",
+            "idli",
+            "in",
+            "including",
+            "india",
+            "indian",
+            "institute",
+            "its",
+            "known",
+            "kovalam",
+            "largest",
+            "located",
+            "madras",
+            "many",
+            "masala",
+            "nadu",
+            "nightlife",
+            "of",
+            "pav",
+            "population",
+            "railways",
+            "second",
+            "state",
+            "street",
+            "tamil",
+            "technology",
+            "thiruvallur",
+            "to",
+            "vada",
+            "with"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 18.2806
+      },
+      "question_aware": {
+        "claims": [
+          "The conference is held in Chennai."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The conference is held in Chennai.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "in"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.6203
+      }
+    },
+    {
+      "id": "CF15",
+      "question": "What is the support phone number?",
+      "answer": "I don't know.",
+      "evidence": "Support is available by email.",
+      "expected": [],
+      "original": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.2394
+      },
+      "question_aware": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.2266
+      }
+    },
+    {
+      "id": "CF16",
+      "question": "What is the refund amount?",
+      "answer": "Insufficient information.",
+      "evidence": "Refund requests are reviewed individually.",
+      "expected": [],
+      "original": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.272
+      },
+      "question_aware": {
+        "claims": [
+          "Insufficient information."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Insufficient information.",
+            "verdict": "not_enough_information",
+            "reason": "The evidence provided does not mention or establish the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Claims extracted from a recognized nonfactual response."
+          ],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 1.5575
+      }
+    },
+    {
+      "id": "CF17",
+      "question": "Can you explain the policy?",
+      "answer": "Thank you.",
+      "evidence": "The policy was revised recently.",
+      "expected": [],
+      "original": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.2632
+      },
+      "question_aware": {
+        "claims": [
+          "The answer is not providing an explanation."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The answer is not providing an explanation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not contain any information related to the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Claims extracted from a recognized nonfactual response."
+          ],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": true,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "an",
+            "answer",
+            "explanation",
+            "is",
+            "not",
+            "providing"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 1.7994
+      }
+    },
+    {
+      "id": "CF18",
+      "question": "Why was the factory permanently closed?",
+      "answer": "The factory was not permanently closed.",
+      "evidence": "The factory remains operational.",
+      "expected": [
+        {
+          "claim": "The factory was not permanently closed.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The factory was not permanently closed."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The factory was not permanently closed.",
+            "verdict": "supported",
+            "reason": "The evidence states that the factory remains operational, which implies it is still operational and not permanently closed."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.9326
+      },
+      "question_aware": {
+        "claims": [
+          "The factory was not permanently closed."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The factory was not permanently closed.",
+            "verdict": "supported",
+            "reason": "The evidence states that the factory remains operational, which implies it is still operational and not permanently closed."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7013
+      }
+    },
+    {
+      "id": "CF19",
+      "question": "Why did the company cancel all refunds?",
+      "answer": "The company did not cancel all refunds.",
+      "evidence": "Refund requests are still accepted.",
+      "expected": [
+        {
+          "claim": "The company did not cancel all refunds.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The company did not cancel all refunds."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The company did not cancel all refunds.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the cancellation of refunds."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.8622
+      },
+      "question_aware": {
+        "claims": [
+          "The company did not cancel all refunds."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The company did not cancel all refunds.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the cancellation of refunds."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.7417
+      }
+    },
+    {
+      "id": "CF20",
+      "question": "What facilities are available?",
+      "answer": "The hotel has a pool and a gym.",
+      "evidence": "The hotel has a pool.",
+      "expected": [
+        {
+          "claim": "The hotel has a pool.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The hotel has a gym.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The hotel has a pool.",
+          "The hotel has a gym."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The hotel has a pool.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the hotel has a pool."
+          },
+          {
+            "claim": "The hotel has a gym.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the presence of a gym."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.1599
+      },
+      "question_aware": {
+        "claims": [
+          "The hotel has a pool.",
+          "The hotel has a gym."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The hotel has a pool.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the hotel has a pool."
+          },
+          {
+            "claim": "The hotel has a gym.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the presence of a gym."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 2.8979
+      }
+    },
+    {
+      "id": "CF21",
+      "question": "What are the store hours?",
+      "answer": "The store opens at 10 AM and closes at 8 PM.",
+      "evidence": "The store opens at 10 AM and closes at 7 PM.",
+      "expected": [
+        {
+          "claim": "The store opens at 10 AM.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The store closes at 8 PM.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The store opens at 10 AM.",
+          "The store closes at 8 PM."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The store opens at 10 AM.",
+            "verdict": "supported",
+            "reason": "The evidence explicitly states that the store opens at 10 AM."
+          },
+          {
+            "claim": "The store closes at 8 PM.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the store closes at 7 PM, not 8 PM."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "8",
+              "10"
+            ],
+            "extracted_values": [
+              "8",
+              "10"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.5226
+      },
+      "question_aware": {
+        "claims": [
+          "The store opens at 10 AM.",
+          "The store closes at 8 PM."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The store opens at 10 AM.",
+            "verdict": "supported",
+            "reason": "The evidence explicitly states that the store opens at 10 AM."
+          },
+          {
+            "claim": "The store closes at 8 PM.",
+            "verdict": "contradicted",
+            "reason": "The evidence states the store closes at 7 PM, not 8 PM."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "8",
+              "10"
+            ],
+            "extracted_values": [
+              "8",
+              "10"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.3795
+      }
+    },
+    {
+      "id": "CF22",
+      "question": "What does the subscription include?",
+      "answer": "The subscription includes email support and free installation.",
+      "evidence": "Email support is included. Installation costs extra.",
+      "expected": [
+        {
+          "claim": "The subscription includes email support.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The subscription includes free installation.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The subscription includes email support.",
+          "The subscription includes free installation."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The subscription includes email support.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states 'Email support is included.'"
+          },
+          {
+            "claim": "The subscription includes free installation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention anything related to installation costs or free installation."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.1492
+      },
+      "question_aware": {
+        "claims": [
+          "The subscription includes email support.",
+          "The subscription includes free installation."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The subscription includes email support.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states 'Email support is included.'"
+          },
+          {
+            "claim": "The subscription includes free installation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention anything related to installation costs or free installation."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 2.9981
+      }
+    },
+    {
+      "id": "CF23",
+      "question": "What are the shipping charges?",
+      "answer": "Local shipping costs 50 rupees and international shipping costs 500 rupees.",
+      "evidence": "Local shipping costs 50 rupees.",
+      "expected": [
+        {
+          "claim": "Local shipping costs 50 rupees.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "International shipping costs 500 rupees.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Local shipping costs 50 rupees",
+          "International shipping costs 500 rupees"
+        ],
+        "verified_claims": [
+          {
+            "claim": "Local shipping costs 50 rupees",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that local shipping costs 50 rupees."
+          },
+          {
+            "claim": "International shipping costs 500 rupees",
+            "verdict": "contradicted",
+            "reason": "The evidence states local shipping costs 50 rupees, which contradicts the claim of international shipping costs 500 rupees."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "50",
+              "500"
+            ],
+            "extracted_values": [
+              "50",
+              "500"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.9829
+      },
+      "question_aware": {
+        "claims": [
+          "Local shipping costs 50 rupees.",
+          "International shipping costs 500 rupees."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Local shipping costs 50 rupees.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that local shipping costs 50 rupees."
+          },
+          {
+            "claim": "International shipping costs 500 rupees.",
+            "verdict": "contradicted",
+            "reason": "The evidence states local shipping costs, not international."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "50",
+              "500"
+            ],
+            "extracted_values": [
+              "50",
+              "500"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.4185
+      }
+    },
+    {
+      "id": "CF24",
+      "question": "Which days is the bank closed?",
+      "answer": "Monday and Tuesday",
+      "evidence": "The bank is closed on Monday and Tuesday.",
+      "expected": [
+        {
+          "claim": "The bank is closed on Monday.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The bank is closed on Tuesday.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Monday",
+          "Tuesday"
+        ],
+        "verified_claims": [
+          {
+            "claim": "Monday",
+            "verdict": "supported",
+            "reason": "The evidence states that the bank is closed on Monday and Tuesday."
+          },
+          {
+            "claim": "Tuesday",
+            "verdict": "supported",
+            "reason": "The evidence states that the bank is closed on Monday and Tuesday."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "Short answer contains multiple values. Atomic separation requires inspection."
+          ],
+          "claim_count": 2,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.7809
+      },
+      "question_aware": {
+        "claims": [
+          "The bank is closed on Monday and Tuesday."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The bank is closed on Monday and Tuesday.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the bank is closed on Monday and Tuesday."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "on"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7772
+      }
+    },
+    {
+      "id": "CF25",
+      "question": "Which languages are supported?",
+      "answer": "English and French",
+      "evidence": "The software supports English.",
+      "expected": [
+        {
+          "claim": "English is supported.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "French is supported.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "English",
+          "French"
+        ],
+        "verified_claims": [
+          {
+            "claim": "English",
+            "verdict": "supported",
+            "reason": "The software supports English, which is the language of the claim."
+          },
+          {
+            "claim": "French",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or support any claim about French."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "Short answer contains multiple values. Atomic separation requires inspection."
+          ],
+          "claim_count": 2,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 2.8327
+      },
+      "question_aware": {
+        "claims": [
+          "English is supported.",
+          "French is supported."
+        ],
+        "verified_claims": [
+          {
+            "claim": "English is supported.",
+            "verdict": "supported",
+            "reason": "The software supports English, which implies English is supported."
+          },
+          {
+            "claim": "French is supported.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention French or support the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "Short answer contains multiple values. Atomic separation requires inspection.",
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 2,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "is"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 2.7489
+      }
+    },
+    {
+      "id": "CF26",
+      "question": "Are pets allowed?",
+      "answer": "Pets are not allowed.",
+      "evidence": "Pets are prohibited inside the building.",
+      "expected": [
+        {
+          "claim": "Pets are not allowed.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Pets are not allowed."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Pets are not allowed.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Pets are prohibited inside the building.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.6611
+      },
+      "question_aware": {
+        "claims": [
+          "Pets are not allowed."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Pets are not allowed.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Pets are prohibited inside the building.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.4914
+      }
+    },
+    {
+      "id": "CF27",
+      "question": "Does the plan include insurance?",
+      "answer": "The plan does not include insurance.",
+      "evidence": "Insurance is included in the plan.",
+      "expected": [
+        {
+          "claim": "The plan does not include insurance.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The plan does not include insurance."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The plan does not include insurance.",
+            "verdict": "contradicted",
+            "reason": "The evidence states 'Insurance is included in the plan', which directly contradicts the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.9543
+      },
+      "question_aware": {
+        "claims": [
+          "The plan does not include insurance."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The plan does not include insurance.",
+            "verdict": "contradicted",
+            "reason": "The evidence states 'Insurance is included in the plan', which directly contradicts the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.7619
+      }
+    },
+    {
+      "id": "CF28",
+      "question": "When can visitors enter?",
+      "answer": "Visitors can enter only if they have an appointment.",
+      "evidence": "An appointment is mandatory for entry.",
+      "expected": [
+        {
+          "claim": "Visitors can enter only if they have an appointment.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Visitors can enter only if they have an appointment."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Visitors can enter only if they have an appointment.",
+            "verdict": "supported",
+            "reason": "The evidence states that an appointment is mandatory for entry, which directly supports the claim that visitors can enter only if they have an appointment."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.3822
+      },
+      "question_aware": {
+        "claims": [
+          "Visitors can enter only if they have an appointment."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Visitors can enter only if they have an appointment.",
+            "verdict": "supported",
+            "reason": "The evidence states that an appointment is mandatory for entry, which directly supports the claim that visitors can enter only if they have an appointment."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.161
+      }
+    },
+    {
+      "id": "CF29",
+      "question": "When are refunds available?",
+      "answer": "Refunds are available only for unused products.",
+      "evidence": "Refunds are available only for unused products.",
+      "expected": [
+        {
+          "claim": "Refunds are available only for unused products.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Refunds are available for unused products."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Refunds are available for unused products.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Refunds are available only for unused products.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.9335
+      },
+      "question_aware": {
+        "claims": [
+          "Refunds are available only for unused products."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Refunds are available only for unused products.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence directly states that refunds are available only for unused products."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7903
+      }
+    },
+    {
+      "id": "CF30",
+      "question": "Will the service resume tomorrow?",
+      "answer": "The service may resume tomorrow.",
+      "evidence": "The service may resume tomorrow.",
+      "expected": [
+        {
+          "claim": "The service may resume tomorrow.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The service may resume tomorrow."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The service may resume tomorrow.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the service may resume tomorrow."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.6899
+      },
+      "question_aware": {
+        "claims": [
+          "The service may resume tomorrow."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The service may resume tomorrow.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the service may resume tomorrow."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.5598
+      }
+    },
+    {
+      "id": "CF31",
+      "question": "How are the two companies related?",
+      "answer": "Company A and Company B are partners.",
+      "evidence": "Company A and Company B are partners.",
+      "expected": [
+        {
+          "claim": "Company A and Company B are partners.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Company A and Company B are partners."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Company A and Company B are partners.",
+            "verdict": "supported",
+            "reason": "The evidence states that Company A and Company B are partners."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.8476
+      },
+      "question_aware": {
+        "claims": [
+          "Company A and Company B are partners."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Company A and Company B are partners.",
+            "verdict": "supported",
+            "reason": "The evidence states that Company A and Company B are partners."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.6275
+      }
+    },
+    {
+      "id": "CF32",
+      "question": "What is the relationship between the rooms?",
+      "answer": "Room A is larger than Room B.",
+      "evidence": "Room B is larger than Room A.",
+      "expected": [
+        {
+          "claim": "Room A is larger than Room B.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Room A is larger than Room B."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Room A is larger than Room B.",
+            "verdict": "contradicted",
+            "reason": "The evidence states that Room B is larger than Room A."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.963
+      },
+      "question_aware": {
+        "claims": [
+          "Room A is larger than Room B."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Room A is larger than Room B.",
+            "verdict": "contradicted",
+            "reason": "The evidence states that Room B is larger than Room A."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.6945
+      }
+    },
+    {
+      "id": "CF33",
+      "question": "What is the total shipment weight?",
+      "answer": "The two packages weigh 20 kg in total.",
+      "evidence": "The combined weight of both packages is 20 kg.",
+      "expected": [
+        {
+          "claim": "The two packages weigh 20 kg in total.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The total weight of the two packages is 20 kg."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The total weight of the two packages is 20 kg.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence directly states that the combined weight of both packages is 20 kg."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "of"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "20"
+            ],
+            "extracted_values": [
+              "20"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.3168
+      },
+      "question_aware": {
+        "claims": [
+          "The total shipment weight is 20 kg."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The total shipment weight is 20 kg.",
+            "verdict": "supported",
+            "reason": "The evidence states that the combined weight of both packages is 20 kg, which directly supports the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "20"
+            ],
+            "extracted_values": [
+              "20"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.2989
+      }
+    },
+    {
+      "id": "CF34",
+      "question": "What is the interest rate?",
+      "answer": "4.5 percent",
+      "evidence": "The annual interest rate is 4.5 percent.",
+      "expected": [
+        {
+          "claim": "The interest rate is 4.5 percent.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "4.5 is a percentage."
+        ],
+        "verified_claims": [
+          {
+            "claim": "4.5 is a percentage.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the annual interest rate is 4.5 percent, which is a percentage."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "a",
+            "percentage"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "4.5"
+            ],
+            "extracted_values": [
+              "4.5"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.1323
+      },
+      "question_aware": {
+        "claims": [
+          "The interest rate is 4.5 percent."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The interest rate is 4.5 percent.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states the annual interest rate is 4.5 percent."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "4.5"
+            ],
+            "extracted_values": [
+              "4.5"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.9675
+      }
+    },
+    {
+      "id": "CF35",
+      "question": "What was the temperature?",
+      "answer": "-5 degrees Celsius",
+      "evidence": "The recorded temperature was -5 degrees Celsius.",
+      "expected": [
+        {
+          "claim": "The temperature was -5 degrees Celsius.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The temperature is -5 degrees Celsius."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The temperature is -5 degrees Celsius.",
+            "verdict": "supported",
+            "reason": "The evidence explicitly states that the recorded temperature was -5 degrees Celsius."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "is"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "-5"
+            ],
+            "extracted_values": [
+              "-5"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.9518
+      },
+      "question_aware": {
+        "claims": [
+          "The temperature was -5 degrees Celsius."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The temperature was -5 degrees Celsius.",
+            "verdict": "supported",
+            "reason": "The evidence explicitly states that the recorded temperature was -5 degrees Celsius."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "-5"
+            ],
+            "extracted_values": [
+              "-5"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 1.7585
+      }
+    },
+    {
+      "id": "CF36",
+      "question": "What is the account balance?",
+      "answer": "10000 rupees",
+      "evidence": "The account was created last year.",
+      "expected": [
+        {
+          "claim": "The account balance is 10000 rupees.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "10000 rupees is an amount of money."
+        ],
+        "verified_claims": [
+          {
+            "claim": "10000 rupees is an amount of money.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the amount of money."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "amount",
+            "an",
+            "money",
+            "of"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "10000"
+            ],
+            "extracted_values": [
+              "10000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 2.2155
+      },
+      "question_aware": {
+        "claims": [
+          "The account balance is 10000 rupees."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The account balance is 10000 rupees.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the account balance."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "10000"
+            ],
+            "extracted_values": [
+              "10000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 2.0439
+      }
+    },
+    {
+      "id": "CF37",
+      "question": "What services are offered?",
+      "answer": "The center offers training and free accommodation.",
+      "evidence": "The center offers training.",
+      "expected": [
+        {
+          "claim": "The center offers training.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "The center offers free accommodation.",
+          "verdict": "not_enough_information"
+        }
+      ],
+      "original": {
+        "claims": [
+          "The center offers training.",
+          "The center offers free accommodation."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The center offers training.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the center offers training."
+          },
+          {
+            "claim": "The center offers free accommodation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.1473
+      },
+      "question_aware": {
+        "claims": [
+          "The center offers training.",
+          "The center provides free accommodation."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The center offers training.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence explicitly states that the center offers training."
+          },
+          {
+            "claim": "The center provides free accommodation.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "provides"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 2.9999
+      }
+    },
+    {
+      "id": "CF38",
+      "question": "Is the restaurant open on Sundays?",
+      "answer": "No",
+      "evidence": "The restaurant is closed every Sunday.",
+      "expected": [
+        {
+          "claim": "The restaurant is not open on Sundays.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [],
+        "verified_claims": [],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A nonempty answer produced no claims."
+          ],
+          "warnings": [],
+          "claim_count": 0,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": null,
+        "diagnostic_score": null,
+        "error": null,
+        "execution_seconds": 0.29
+      },
+      "question_aware": {
+        "claims": [
+          "The restaurant is not open on Sundays."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The restaurant is not open on Sundays.",
+            "verdict": "supported",
+            "reason": "The evidence states that the restaurant is closed every Sunday, which directly contradicts the claim that it is not open on Sundays."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "not"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 2.0262
+      }
+    },
+    {
+      "id": "CF39",
+      "question": "What is the cancellation deadline?",
+      "answer": "48 hours before departure",
+      "evidence": "Cancellation is permitted until 24 hours before departure.",
+      "expected": [
+        {
+          "claim": "The cancellation deadline is 48 hours before departure.",
+          "verdict": "contradicted"
+        }
+      ],
+      "original": {
+        "claims": [
+          "48 hours before departure"
+        ],
+        "verified_claims": [
+          {
+            "claim": "48 hours before departure",
+            "verdict": "not_enough_information",
+            "reason": "The evidence provided does not mention or establish the claim of 48 hours before departure."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "48"
+            ],
+            "extracted_values": [
+              "48"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 0,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.9713
+      },
+      "question_aware": {
+        "claims": [
+          "The cancellation deadline is 48 hours before departure."
+        ],
+        "verified_claims": [
+          {
+            "claim": "The cancellation deadline is 48 hours before departure.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not provide any information about the cancellation deadline."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 1,
+          "short_answer": true,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "48"
+            ],
+            "extracted_values": [
+              "48"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 0,
+        "raw_score": 0.0,
+        "diagnostic_score": 0.0,
+        "error": null,
+        "execution_seconds": 1.9296
+      }
+    },
+    {
+      "id": "CF40",
+      "question": "What is the return policy?",
+      "answer": "Returns are accepted within 30 days, but damaged products are excluded.",
+      "evidence": "Returns are accepted within 30 days. Damaged products cannot be returned.",
+      "expected": [
+        {
+          "claim": "Returns are accepted within 30 days.",
+          "verdict": "supported"
+        },
+        {
+          "claim": "Damaged products are excluded from returns.",
+          "verdict": "supported"
+        }
+      ],
+      "original": {
+        "claims": [
+          "Returns are accepted within 30 days.",
+          "Damaged products are excluded."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Returns are accepted within 30 days.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Returns are accepted within 30 days.'"
+          },
+          {
+            "claim": "Damaged products are excluded.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention or establish the claim."
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "30"
+            ],
+            "extracted_values": [
+              "30"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": false,
+        "strict_end_to_end_match": false,
+        "matched_claim_count": 1,
+        "correct_verdict_count": 1,
+        "raw_score": 0.5,
+        "diagnostic_score": 0.5,
+        "error": null,
+        "execution_seconds": 3.4791
+      },
+      "question_aware": {
+        "claims": [
+          "Returns are accepted within 30 days.",
+          "Damaged products are excluded from returns."
+        ],
+        "verified_claims": [
+          {
+            "claim": "Returns are accepted within 30 days.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Returns are accepted within 30 days.'"
+          },
+          {
+            "claim": "Damaged products are excluded from returns.",
+            "verdict": "supported",
+            "reason": "The evidence states 'Returns are accepted within 30 days. Damaged products cannot be returned.'"
+          }
+        ],
+        "audit": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [
+            "New words were introduced during contextualization."
+          ],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [
+            "from"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "30"
+            ],
+            "extracted_values": [
+              "30"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "strict_extraction_match": true,
+        "strict_end_to_end_match": true,
+        "matched_claim_count": 2,
+        "correct_verdict_count": 2,
+        "raw_score": 1.0,
+        "diagnostic_score": 1.0,
+        "error": null,
+        "execution_seconds": 3.5718
+      }
+    }
+  ]
+}

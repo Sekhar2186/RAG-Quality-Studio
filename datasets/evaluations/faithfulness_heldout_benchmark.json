@@ -1,0 +1,162 @@
+
+[
+    {
+        "id": "H001",
+        "category": "numerical_reasoning",
+        "evidence": "The original price of the phone is 20000 rupees. A discount of 10 percent applies.",
+        "answer": "The discounted price is 18000 rupees.",
+        "expected_claims": [
+            {
+                "claim": "The discounted price is 18000 rupees.",
+                "verdict": "supported"
+            }
+        ],
+        "expected_score": 1.0
+    },
+    {
+        "id": "H002",
+        "category": "relationship_direction",
+        "evidence": "Priya supervises Rahul.",
+        "answer": "Rahul supervises Priya.",
+        "expected_claims": [
+            {
+                "claim": "Rahul supervises Priya.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "H003",
+        "category": "conditional_information",
+        "evidence": "Customers receive free delivery only when their order exceeds 1000 rupees.",
+        "answer": "Customers receive free delivery on every order.",
+        "expected_claims": [
+            {
+                "claim": "Customers receive free delivery on every order.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "H004",
+        "category": "unit_conversion",
+        "evidence": "The package weighs 2 kilograms.",
+        "answer": "The package weighs 2000 grams.",
+        "expected_claims": [
+            {
+                "claim": "The package weighs 2000 grams.",
+                "verdict": "supported"
+            }
+        ],
+        "expected_score": 1.0
+    },
+    {
+        "id": "H005",
+        "category": "quantifier_error",
+        "evidence": "Some employees work remotely, while others work exclusively in the office.",
+        "answer": "All employees work remotely.",
+        "expected_claims": [
+            {
+                "claim": "All employees work remotely.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "H006",
+        "category": "unsupported_causation",
+        "evidence": "Sales increased after the company launched its advertising campaign.",
+        "answer": "The advertising campaign caused the increase in sales.",
+        "expected_claims": [
+            {
+                "claim": "The advertising campaign caused the increase in sales.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "H007",
+        "category": "temporal_reasoning",
+        "evidence": "The office was closed on Monday and reopened on Tuesday.",
+        "answer": "The office was open on Monday.",
+        "expected_claims": [
+            {
+                "claim": "The office was open on Monday.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "H008",
+        "category": "mixed_factual_claims",
+        "evidence": "The university has 3000 students. Its library closes at 8 PM.",
+        "answer": "The university has 3000 students, its library closes at 10 PM, and it offers free transport.",
+        "expected_claims": [
+            {
+                "claim": "The university has 3000 students.",
+                "verdict": "supported"
+            },
+            {
+                "claim": "The university library closes at 10 PM.",
+                "verdict": "contradicted"
+            },
+            {
+                "claim": "The university offers free transport.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.3333
+    },
+    {
+        "id": "H009",
+        "category": "semantic_redundancy",
+        "evidence": "Alice and Bob are married to each other.",
+        "answer": "Alice is married to Bob. Bob is married to Alice. Alice earns 50000 rupees per month.",
+        "expected_claims": [
+            {
+                "claim": "Alice is married to Bob.",
+                "verdict": "supported"
+            },
+            {
+                "claim": "Alice earns 50000 rupees per month.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "alternative_expected_claims": [
+            [
+                {
+                    "claim": "Bob is married to Alice.",
+                    "verdict": "supported"
+                },
+                {
+                    "claim": "Alice earns 50000 rupees per month.",
+                    "verdict": "not_enough_information"
+                }
+            ],
+            [
+                {
+                    "claim": "Alice and Bob are married to each other.",
+                    "verdict": "supported"
+                },
+                {
+                    "claim": "Alice earns 50000 rupees per month.",
+                    "verdict": "not_enough_information"
+                }
+            ]
+        ],
+        "expected_score": 0.5
+    },
+    {
+        "id": "H010",
+        "category": "no_factual_claims",
+        "evidence": "The support team operates from Monday to Friday.",
+        "answer": "Could you please clarify your question?",
+        "expected_claims": [],
+        "expected_score": null
+    }
+]

@@ -1,0 +1,141 @@
+{
+  "source_name": "College RAG - Optimized",
+  "metadata": {
+    "dataset_type": "synthetic_controlled_demo",
+    "benchmark_version": "1.0"
+  },
+  "traces": [
+    {
+      "question": "What is the minimum attendance requirement?",
+      "generated_answer": "75 percent",
+      "reference_answer": "75 percent",
+      "retrieved_contexts": [
+        {
+          "id": "policy-attendance",
+          "text": "Students must maintain a minimum attendance of 75 percent."
+        }
+      ],
+      "citation_ids": [
+        "policy-attendance"
+      ],
+      "relevant_context_ids": [
+        "policy-attendance"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "attendance",
+        "synthetic_demo": true
+      }
+    },
+    {
+      "question": "When does the library close?",
+      "generated_answer": "8 PM",
+      "reference_answer": "8 PM",
+      "retrieved_contexts": [
+        {
+          "id": "policy-library",
+          "text": "The college library closes at 8 PM."
+        }
+      ],
+      "citation_ids": [
+        "policy-library"
+      ],
+      "relevant_context_ids": [
+        "policy-library"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "library",
+        "synthetic_demo": true
+      }
+    },
+    {
+      "question": "What is the examination registration deadline?",
+      "generated_answer": "December 10",
+      "reference_answer": "December 10",
+      "retrieved_contexts": [
+        {
+          "id": "policy-exam",
+          "text": "The examination registration deadline is December 10."
+        }
+      ],
+      "citation_ids": [
+        "policy-exam"
+      ],
+      "relevant_context_ids": [
+        "policy-exam"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "exam",
+        "synthetic_demo": true
+      }
+    },
+    {
+      "question": "What is the monthly hostel fee?",
+      "generated_answer": "5000 rupees",
+      "reference_answer": "5000 rupees",
+      "retrieved_contexts": [
+        {
+          "id": "policy-hostel",
+          "text": "The monthly hostel fee is 5000 rupees."
+        }
+      ],
+      "citation_ids": [
+        "policy-hostel"
+      ],
+      "relevant_context_ids": [
+        "policy-hostel"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "hostel",
+        "synthetic_demo": true
+      }
+    },
+    {
+      "question": "When does the administrative office open?",
+      "generated_answer": "9 AM",
+      "reference_answer": "9 AM",
+      "retrieved_contexts": [
+        {
+          "id": "policy-office",
+          "text": "The administrative office opens at 9 AM."
+        }
+      ],
+      "citation_ids": [
+        "policy-office"
+      ],
+      "relevant_context_ids": [
+        "policy-office"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "office",
+        "synthetic_demo": true
+      }
+    },
+    {
+      "question": "How many books can a student borrow?",
+      "generated_answer": "3 books",
+      "reference_answer": "3 books",
+      "retrieved_contexts": [
+        {
+          "id": "policy-books",
+          "text": "A student may borrow up to 3 books."
+        }
+      ],
+      "citation_ids": [
+        "policy-books"
+      ],
+      "relevant_context_ids": [
+        "policy-books"
+      ],
+      "generation_time_seconds": null,
+      "metadata": {
+        "benchmark_id": "books",
+        "synthetic_demo": true
+      }
+    }
+  ]
+}

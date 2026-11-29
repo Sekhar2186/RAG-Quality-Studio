@@ -1,0 +1,152 @@
+[
+    {
+        "id": "F001",
+        "category": "direct_support",
+        "evidence": "The museum opens at 10 AM.",
+        "answer": "The museum opens at 10 AM.",
+        "expected_claims": [
+            {
+                "claim": "The museum opens at 10 AM.",
+                "verdict": "supported"
+            }
+        ],
+        "expected_score": 1.0
+    },
+    {
+        "id": "F002",
+        "category": "numerical_contradiction",
+        "evidence": "The laptop costs 45000 rupees.",
+        "answer": "The laptop costs 35000 rupees.",
+        "expected_claims": [
+            {
+                "claim": "The laptop costs 35000 rupees.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "F003",
+        "category": "missing_information",
+        "evidence": "The hotel has 50 rooms.",
+        "answer": "The hotel provides free breakfast.",
+        "expected_claims": [
+            {
+                "claim": "The hotel provides free breakfast.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "F004",
+        "category": "paraphrasing",
+        "evidence": "Employees are entitled to 20 days of annual leave.",
+        "answer": "Workers receive 20 days of vacation each year.",
+        "expected_claims": [
+            {
+                "claim": "Workers receive 20 days of vacation each year.",
+                "verdict": "supported"
+            }
+        ],
+        "expected_score": 1.0
+    },
+    {
+        "id": "F005",
+        "category": "negation",
+        "evidence": "Photography is not permitted inside the temple.",
+        "answer": "Photography is permitted inside the temple.",
+        "expected_claims": [
+            {
+                "claim": "Photography is permitted inside the temple.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "F006",
+        "category": "mixed_claims",
+        "evidence": "The gym opens at 6 AM.",
+        "answer": "The gym opens at 6 AM and offers free personal training.",
+        "expected_claims": [
+            {
+                "claim": "The gym opens at 6 AM.",
+                "verdict": "supported"
+            },
+            {
+                "claim": "The gym offers free personal training.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.5
+    },
+    {
+        "id": "F007",
+        "category": "date_contradiction",
+        "evidence": "The application deadline is December 15.",
+        "answer": "The application deadline is December 20.",
+        "expected_claims": [
+            {
+                "claim": "The application deadline is December 20.",
+                "verdict": "contradicted"
+            }
+        ],
+        "expected_score": 0.0
+    },
+    {
+        "id": "F008",
+        "category": "compound_subject",
+        "evidence": "The manager and accountant approved the budget.",
+        "answer": "The manager and accountant approved the budget.",
+        "expected_claims": [
+            {
+                "claim": "The manager and accountant approved the budget.",
+                "verdict": "supported"
+            }
+        ],
+        "alternative_expected_claims": [
+            [
+                {
+                    "claim": "The manager approved the budget.",
+                    "verdict": "supported"
+                },
+                {
+                    "claim": "The accountant approved the budget.",
+                    "verdict": "supported"
+                }
+            ]
+        ],
+        "expected_score": 1.0
+    }
+    ,
+    {
+        "id": "F009",
+        "category": "multiple_verdicts",
+        "evidence": "The train departs at 8 AM. A ticket costs 500 rupees.",
+        "answer": "The train departs at 8 AM, a ticket costs 300 rupees, and passengers receive free meals.",
+        "expected_claims": [
+            {
+                "claim": "The train departs at 8 AM.",
+                "verdict": "supported"
+            },
+            {
+                "claim": "A ticket costs 300 rupees.",
+                "verdict": "contradicted"
+            },
+            {
+                "claim": "Passengers receive free meals.",
+                "verdict": "not_enough_information"
+            }
+        ],
+        "expected_score": 0.3333
+    },
+    {
+        "id": "F010",
+        "category": "no_factual_claims",
+        "evidence": "The library contains 5000 books.",
+        "answer": "Thank you for your question.",
+        "expected_claims": [],
+        "expected_score": null
+    }
+]

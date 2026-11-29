@@ -1,0 +1,24 @@
+
+{
+  "source_name": "College Chatbot",
+  "traces": [
+    {
+      "question": "What is the minimum attendance requirement?",
+      "generated_answer": "Students need 75% attendance and must pay a 5000 rupee penalty.",
+      "reference_answer": "Students must maintain at least 75% attendance.",
+      "retrieved_contexts": [
+        {
+          "id": "attendance-policy",
+          "text": "Students must maintain at least 75% attendance."
+        }
+      ],
+      "relevant_context_ids": [
+        "attendance-policy"
+      ],
+      "citation_ids": [
+        "attendance-policy"
+      ],
+      "generation_time_seconds": 1.2
+    }
+  ]
+}

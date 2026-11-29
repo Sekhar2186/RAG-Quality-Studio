@@ -1,0 +1,1886 @@
+{
+  "summary": {
+    "original": {
+      "total_cases": 20,
+      "completed_cases": 20,
+      "errors": 0,
+      "strict_matches": 9,
+      "claim_count_matches": 15,
+      "safeguard_warnings": 6,
+      "total_extracted_claims": 54,
+      "total_execution_seconds": 23.8886
+    },
+    "question_aware": {
+      "total_cases": 20,
+      "completed_cases": 20,
+      "errors": 0,
+      "strict_matches": 19,
+      "claim_count_matches": 19,
+      "safeguard_warnings": 1,
+      "total_extracted_claims": 20,
+      "total_execution_seconds": 9.1265
+    }
+  },
+  "results": [
+    {
+      "id": "QA01",
+      "category": "short_time",
+      "question": "When does the library close?",
+      "answer": "8 PM",
+      "expected": [
+        "The library closes at 8 PM."
+      ],
+      "original": {
+        "claims": [
+          "8 PM is a time of the day.",
+          "8 PM is a specific hour of the day.",
+          "8 PM is a time that can be used for various activities.",
+          "8 PM is a time that can be associated with evening events.",
+          "8 PM is a time that can be used for work or study.",
+          "8 PM is a time that can be associated with evening meals.",
+          "8 PM is a time that can be used for evening activities.",
+          "8 PM is a time that can be associated with evening entertainment.",
+          "8 PM is a time that can be used for evening relaxation.",
+          "8 PM is a time that can be associated with evening social activities."
+        ],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A short answer expanded into multiple claims."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 10,
+          "introduced_tokens": [
+            "a",
+            "activities",
+            "associated",
+            "be",
+            "can",
+            "day",
+            "entertainment",
+            "evening",
+            "events",
+            "for",
+            "hour",
+            "is",
+            "meals",
+            "of",
+            "or",
+            "relaxation",
+            "social",
+            "specific",
+            "study",
+            "that",
+            "time",
+            "used",
+            "various",
+            "with",
+            "work"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "8"
+            ],
+            "extracted_values": [
+              "8"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 5.9177
+      },
+      "question_aware": {
+        "claims": [
+          "The library closes at 8 PM."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "at",
+            "closes"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "8"
+            ],
+            "extracted_values": [
+              "8"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 1.7885
+      }
+    },
+    {
+      "id": "QA02",
+      "category": "short_date",
+      "question": "What is the examination registration deadline?",
+      "answer": "December 10",
+      "expected": [
+        "The examination registration deadline is December 10."
+      ],
+      "original": {
+        "claims": [
+          "December 10 is a date.",
+          "December 10 is a day of the year.",
+          "December 10 is a month of the year.",
+          "December 10 is a month with 31 days.",
+          "December 10 is a month with 31 days in 2023.",
+          "December 10 is a month with 31 days in 2024.",
+          "December 10 is a month with 31 days in 2025.",
+          "December 10 is a month with 31 days in 2026.",
+          "December 10 is a month with 31 days in 2027.",
+          "December 10 is a month with 31 days in 2028."
+        ],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A short answer expanded into multiple claims.",
+            "Numerical extraction discrepancy detected."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 10,
+          "introduced_tokens": [
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "31",
+            "a",
+            "date",
+            "day",
+            "days",
+            "in",
+            "month",
+            "of",
+            "with",
+            "year"
+          ],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [
+              "10"
+            ],
+            "extracted_values": [
+              "10",
+              "31",
+              "2023",
+              "2024",
+              "2025",
+              "2026",
+              "2027",
+              "2028"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "31",
+              "2023",
+              "2024",
+              "2025",
+              "2026",
+              "2027",
+              "2028"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 4.3798
+      },
+      "question_aware": {
+        "claims": [
+          "The examination registration deadline is December 10."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "10"
+            ],
+            "extracted_values": [
+              "10"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.457
+      }
+    },
+    {
+      "id": "QA03",
+      "category": "short_percentage",
+      "question": "What is the minimum attendance requirement?",
+      "answer": "75 percent",
+      "expected": [
+        "The minimum attendance requirement is 75 percent."
+      ],
+      "original": {
+        "claims": [
+          "75 percent"
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "75"
+            ],
+            "extracted_values": [
+              "75"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4199
+      },
+      "question_aware": {
+        "claims": [
+          "The minimum attendance requirement is 75 percent."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "75"
+            ],
+            "extracted_values": [
+              "75"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4275
+      }
+    },
+    {
+      "id": "QA04",
+      "category": "short_currency",
+      "question": "What is the monthly hostel fee?",
+      "answer": "5000 rupees",
+      "expected": [
+        "The monthly hostel fee is 5000 rupees."
+      ],
+      "original": {
+        "claims": [
+          "5000 rupees is an amount of money."
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "amount",
+            "an",
+            "money",
+            "of"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "5000"
+            ],
+            "extracted_values": [
+              "5000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.5366
+      },
+      "question_aware": {
+        "claims": [
+          "The monthly hostel fee is 5000 rupees."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "5000"
+            ],
+            "extracted_values": [
+              "5000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4646
+      }
+    },
+    {
+      "id": "QA05",
+      "category": "short_quantity",
+      "question": "How many books can a student borrow?",
+      "answer": "3 books",
+      "expected": [
+        "A student can borrow 3 books."
+      ],
+      "original": {
+        "claims": [
+          "3 books"
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "3"
+            ],
+            "extracted_values": [
+              "3"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4051
+      },
+      "question_aware": {
+        "claims": [
+          "A student can borrow 3 books."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "3"
+            ],
+            "extracted_values": [
+              "3"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4523
+      }
+    },
+    {
+      "id": "QA06",
+      "category": "short_time",
+      "question": "When does the administrative office open?",
+      "answer": "9 AM",
+      "expected": [
+        "The administrative office opens at 9 AM."
+      ],
+      "original": {
+        "claims": [
+          "9 AM is a time of the day.",
+          "9 AM is a specific hour of the day.",
+          "9 AM is a time that can be used for various activities.",
+          "9 AM is a time that can be associated with morning routines.",
+          "9 AM is a time that can be used for meetings or classes.",
+          "9 AM is a time that can be associated with the start of the workday.",
+          "9 AM is a time that can be used for lunch breaks or breaks.",
+          "9 AM is a time that can be associated with the start of the day's activities."
+        ],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A short answer expanded into multiple claims."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 8,
+          "introduced_tokens": [
+            "a",
+            "activities",
+            "associated",
+            "be",
+            "breaks",
+            "can",
+            "classes",
+            "day",
+            "for",
+            "hour",
+            "is",
+            "lunch",
+            "meetings",
+            "morning",
+            "of",
+            "or",
+            "routines",
+            "s",
+            "specific",
+            "start",
+            "that",
+            "time",
+            "used",
+            "various",
+            "with",
+            "workday"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "9"
+            ],
+            "extracted_values": [
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 3.2143
+      },
+      "question_aware": {
+        "claims": [
+          "The administrative office opens at 9 AM."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "at",
+            "opens"
+          ],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "9"
+            ],
+            "extracted_values": [
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4536
+      }
+    },
+    {
+      "id": "QA07",
+      "category": "short_negation",
+      "question": "Is parking free?",
+      "answer": "No",
+      "expected": [
+        "Parking is not free."
+      ],
+      "original": {
+        "claims": [],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A nonempty answer produced no claims."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 0,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.2217
+      },
+      "question_aware": {
+        "claims": [
+          "Parking is not free."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "not"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3098
+      }
+    },
+    {
+      "id": "QA08",
+      "category": "short_affirmation",
+      "question": "Does the clinic provide vaccinations?",
+      "answer": "Yes",
+      "expected": [
+        "The clinic provides vaccinations."
+      ],
+      "original": {
+        "claims": [
+          "Yes"
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3425
+      },
+      "question_aware": {
+        "claims": [
+          "The clinic provides vaccinations."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "provides"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.2847
+      }
+    },
+    {
+      "id": "QA09",
+      "category": "short_entity",
+      "question": "What is the capital of Japan?",
+      "answer": "Tokyo",
+      "expected": [
+        "The capital of Japan is Tokyo."
+      ],
+      "original": {
+        "claims": [
+          "Tokyo is the capital of Japan.",
+          "Tokyo is the largest city in Japan.",
+          "Tokyo is located in the Kantō region of Japan.",
+          "Tokyo is known for its landmarks such as the Tokyo Tower and Meiji Shrine.",
+          "Tokyo is the center of commerce, culture, and industry in Japan.",
+          "Tokyo is home to many famous universities and research institutions.",
+          "Tokyo is known for its diverse cuisine, including sushi, ramen, and tempura.",
+          "Tokyo is a major transportation hub, with a network of subway, train, and bus lines.",
+          "Tokyo is famous for its cherry blossom season, with many parks and gardens displaying the flowers.",
+          "Tokyo is a popular tourist destination, attracting millions of visitors each year."
+        ],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A short answer expanded into multiple claims."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 10,
+          "introduced_tokens": [
+            "a",
+            "and",
+            "as",
+            "attracting",
+            "blossom",
+            "bus",
+            "center",
+            "cherry",
+            "city",
+            "commerce",
+            "cuisine",
+            "culture",
+            "destination",
+            "displaying",
+            "diverse",
+            "each",
+            "famous",
+            "flowers",
+            "for",
+            "gardens",
+            "home",
+            "hub",
+            "in",
+            "including",
+            "industry",
+            "institutions",
+            "its",
+            "kantō",
+            "known",
+            "landmarks",
+            "largest",
+            "lines",
+            "located",
+            "major",
+            "many",
+            "meiji",
+            "millions",
+            "network",
+            "parks",
+            "popular",
+            "ramen",
+            "region",
+            "research",
+            "season",
+            "shrine",
+            "subway",
+            "such",
+            "sushi",
+            "tempura",
+            "to",
+            "tourist",
+            "tower",
+            "train",
+            "transportation",
+            "universities",
+            "visitors",
+            "with",
+            "year"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 3.5558
+      },
+      "question_aware": {
+        "claims": [
+          "The capital of Japan is Tokyo."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3268
+      }
+    },
+    {
+      "id": "QA10",
+      "category": "abstention",
+      "question": "What is the application deadline?",
+      "answer": "I don't know.",
+      "expected": [],
+      "original": {
+        "claims": [],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": true,
+          "claim_count": 0,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.1778
+      },
+      "question_aware": {
+        "claims": [],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": true,
+          "claim_count": 0,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.1872
+      }
+    },
+    {
+      "id": "QA11",
+      "category": "abstention",
+      "question": "What is the scholarship amount?",
+      "answer": "Insufficient information.",
+      "expected": [],
+      "original": {
+        "claims": [],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": true,
+          "claim_count": 0,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.1747
+      },
+      "question_aware": {
+        "claims": [],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": true,
+          "claim_count": 0,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.1845
+      }
+    },
+    {
+      "id": "QA12",
+      "category": "misleading_question",
+      "question": "Why did the library close permanently?",
+      "answer": "The library has not closed permanently.",
+      "expected": [
+        "The library has not closed permanently."
+      ],
+      "original": {
+        "claims": [
+          "The library has not closed permanently."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4329
+      },
+      "question_aware": {
+        "claims": [
+          "The library has not closed permanently."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3251
+      }
+    },
+    {
+      "id": "QA13",
+      "category": "multiple_claims",
+      "question": "What are the clinic hours?",
+      "answer": "The clinic opens at 9 AM and closes at 5 PM.",
+      "expected": [
+        "The clinic opens at 9 AM.",
+        "The clinic closes at 5 PM."
+      ],
+      "original": {
+        "claims": [
+          "The clinic opens at 9 AM.",
+          "The clinic closes at 5 PM."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 2,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "5",
+              "9"
+            ],
+            "extracted_values": [
+              "5",
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.6713
+      },
+      "question_aware": {
+        "claims": [
+          "The clinic opens at 9 AM.",
+          "The clinic closes at 5 PM."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 2,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "5",
+              "9"
+            ],
+            "extracted_values": [
+              "5",
+              "9"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.5726
+      }
+    },
+    {
+      "id": "QA14",
+      "category": "multiple_claims",
+      "question": "What are the attendance rules?",
+      "answer": "Students need 75 percent attendance and must pay a 5000 rupee penalty.",
+      "expected": [
+        "Students need 75 percent attendance.",
+        "Students must pay a 5000 rupee penalty."
+      ],
+      "original": {
+        "claims": [
+          "Students need 75 percent attendance.",
+          "Students must pay a 5000 rupee penalty."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 2,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "75",
+              "5000"
+            ],
+            "extracted_values": [
+              "75",
+              "5000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.7991
+      },
+      "question_aware": {
+        "claims": [
+          "Students need 75 percent attendance.",
+          "Students must pay a 5000 rupee penalty."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 2,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "no_discrepancy_detected",
+            "requires_review": false,
+            "original_values": [
+              "75",
+              "5000"
+            ],
+            "extracted_values": [
+              "75",
+              "5000"
+            ],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "Detected numerical values are preserved. Factual equivalence has not been established."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.718
+      }
+    },
+    {
+      "id": "QA15",
+      "category": "negation",
+      "question": "Does the clinic offer free transport?",
+      "answer": "The clinic does not offer free transport.",
+      "expected": [
+        "The clinic does not offer free transport."
+      ],
+      "original": {
+        "claims": [
+          "The clinic does not offer free transport."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4608
+      },
+      "question_aware": {
+        "claims": [
+          "The clinic does not offer free transport."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3456
+      }
+    },
+    {
+      "id": "QA16",
+      "category": "relationship",
+      "question": "How are Alice and Bob related?",
+      "answer": "Alice and Bob are siblings.",
+      "expected": [
+        "Alice and Bob are siblings."
+      ],
+      "original": {
+        "claims": [
+          "Alice and Bob are siblings."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4192
+      },
+      "question_aware": {
+        "claims": [
+          "Alice and Bob are siblings."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3092
+      }
+    },
+    {
+      "id": "QA17",
+      "category": "uncertainty",
+      "question": "Will the office open tomorrow?",
+      "answer": "The office may open tomorrow.",
+      "expected": [
+        "The office may open tomorrow."
+      ],
+      "original": {
+        "claims": [
+          "The office may open tomorrow."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4271
+      },
+      "question_aware": {
+        "claims": [
+          "The office may open tomorrow."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3153
+      }
+    },
+    {
+      "id": "QA18",
+      "category": "condition",
+      "question": "When can students enter the laboratory?",
+      "answer": "Students can enter the laboratory only if a supervisor is present.",
+      "expected": [
+        "Students can enter the laboratory only if a supervisor is present."
+      ],
+      "original": {
+        "claims": [
+          "Students can enter the laboratory only if a supervisor is present."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.5667
+      },
+      "question_aware": {
+        "claims": [
+          "Students can enter the laboratory only if a supervisor is present."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": false,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4403
+      }
+    },
+    {
+      "id": "QA19",
+      "category": "short_multiple_values",
+      "question": "Which days is the library closed?",
+      "answer": "Saturday and Sunday.",
+      "expected": [
+        "The library is closed on Saturday.",
+        "The library is closed on Sunday."
+      ],
+      "original": {
+        "claims": [
+          "Saturday",
+          "Sunday"
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "A short answer expanded into multiple claims."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 2,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.4268
+      },
+      "question_aware": {
+        "claims": [
+          "The library is closed on Saturday and Sunday."
+        ],
+        "strict_match": false,
+        "claim_count_match": false,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [
+            "on"
+          ],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3742
+      }
+    },
+    {
+      "id": "QA20",
+      "category": "question_number",
+      "question": "Is the minimum age 18 years?",
+      "answer": "Yes",
+      "expected": [
+        "The minimum age is 18 years."
+      ],
+      "original": {
+        "claims": [
+          "Yes"
+        ],
+        "strict_match": false,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "no_warning_detected",
+          "requires_review": false,
+          "reasons": [],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3388
+      },
+      "question_aware": {
+        "claims": [
+          "The minimum age is 18 years."
+        ],
+        "strict_match": true,
+        "claim_count_match": true,
+        "audit": {
+          "method": "question_aware_extraction_safeguard",
+          "status": "requires_review",
+          "requires_review": true,
+          "reasons": [
+            "Numerical extraction discrepancy detected."
+          ],
+          "short_answer": true,
+          "known_abstention": false,
+          "claim_count": 1,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "numerical_discrepancy",
+            "requires_review": true,
+            "original_values": [],
+            "extracted_values": [
+              "18"
+            ],
+            "missing_values": [],
+            "introduced_values": [
+              "18"
+            ],
+            "reason": "Numerical values differ between the answer and extracted claims. This may indicate an omission, modification, conversion, or equivalent numerical representation."
+          },
+          "limitations": [
+            "Short-answer expansion is a heuristic.",
+            "Some short answers contain multiple valid assertions.",
+            "Introduced tokens do not necessarily indicate invented facts.",
+            "Numerical values supplied by a question may trigger review.",
+            "Passing these checks does not establish factual equivalence."
+          ]
+        },
+        "error": null,
+        "execution_seconds": 0.3897
+      }
+    }
+  ]
+}

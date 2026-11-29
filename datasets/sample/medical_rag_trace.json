@@ -1,0 +1,23 @@
+{
+  "source_name": "Medical Information Chatbot",
+  "traces": [
+    {
+      "question": "What are the clinic's opening hours?",
+      "generated_answer": "The clinic opens at 9 AM and provides free ambulance services.",
+      "reference_answer": "The clinic opens at 9 AM.",
+      "retrieved_contexts": [
+        {
+          "id": "clinic-hours",
+          "text": "The clinic opens at 9 AM and closes at 5 PM."
+        }
+      ],
+      "relevant_context_ids": [
+        "clinic-hours"
+      ],
+      "citation_ids": [
+        "clinic-hours"
+      ],
+      "generation_time_seconds": 1.5
+    }
+  ]
+}

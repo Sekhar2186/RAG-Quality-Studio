@@ -1,0 +1,84 @@
+
+{
+  "source_name": "College Chatbot - Run Advisor Demo",
+  "metadata": {
+    "version": "v1",
+    "purpose": "Multi-trace improvement evaluation"
+  },
+  "traces": [
+    {
+      "question": "What is the minimum attendance requirement?",
+      "generated_answer": "Students must maintain 75% attendance and pay a 5000 rupee penalty.",
+      "reference_answer": "Students must maintain 75% attendance.",
+      "retrieved_contexts": [
+        {
+          "id": "attendance",
+          "text": "Students must maintain 75% attendance."
+        }
+      ],
+      "relevant_context_ids": ["attendance"],
+      "citation_ids": ["attendance"],
+      "generation_time_seconds": 1.2
+    },
+    {
+      "question": "When does the library close?",
+      "generated_answer": "The library closes at 8 PM and provides free laptops.",
+      "reference_answer": "The library closes at 8 PM.",
+      "retrieved_contexts": [
+        {
+          "id": "library",
+          "text": "The library closes at 8 PM."
+        }
+      ],
+      "relevant_context_ids": ["library"],
+      "citation_ids": ["library"],
+      "generation_time_seconds": 1.4
+    },
+    {
+      "question": "What is the examination registration deadline?",
+      "generated_answer": "The deadline is December 15.",
+      "reference_answer": "The deadline is December 10.",
+      "retrieved_contexts": [
+        {
+          "id": "sports",
+          "text": "Sports registration is open to all students."
+        }
+      ],
+      "relevant_context_ids": ["exam-policy"],
+      "citation_ids": ["sports"],
+      "generation_time_seconds": 1.8
+    },
+    {
+      "question": "What is the hostel fee?",
+      "generated_answer": "The hostel fee is 25000 rupees.",
+      "reference_answer": "The hostel fee is 25000 rupees.",
+      "retrieved_contexts": [
+        {
+          "id": "hostel",
+          "text": "The hostel fee is 25000 rupees."
+        }
+      ],
+      "relevant_context_ids": ["hostel"],
+      "citation_ids": ["nonexistent-document"],
+      "generation_time_seconds": 1.1
+    },
+    {
+      "question": "When does the college office open?",
+      "generated_answer": "The college office opens at 9 AM.",
+      "reference_answer": "The college office opens at 9 AM.",
+      "retrieved_contexts": [
+        {
+          "id": "office",
+          "text": "The college office opens at 9 AM."
+        }
+      ],
+      "relevant_context_ids": ["office"],
+      "citation_ids": ["office"],
+      "generation_time_seconds": 0.9
+    },
+    {
+      "question": "Is a scholarship available?",
+      "generated_answer": "Scholarships are available for eligible students."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+
+[
+  {
+    "question": "What is the minimum attendance requirement?",
+    "reference_answer": "Students must maintain at least 75% attendance.",
+    "generated_answer": "Students must maintain at least 65% attendance.",
+    "retrieved_contexts": [
+      {
+        "id": "attendance-policy",
+        "text": "Students must maintain a minimum of 75% attendance to be eligible for examinations."
+      },
+      {
+        "id": "library-policy",
+        "text": "The university library closes at 8 PM."
+      }
+    ],
+    "relevant_context_ids": [
+      "attendance-policy"
+    ],
+    "citation_ids": [
+      "attendance-policy"
+    ]
+  },
+  {
+    "question": "When does the university library close?",
+    "reference_answer": "The university library closes at 8 PM.",
+    "generated_answer": "The university library closes at 8 PM.",
+    "retrieved_contexts": [
+      {
+        "id": "library-policy",
+        "text": "The university library closes at 8 PM."
+      },
+      {
+        "id": "attendance-policy",
+        "text": "Students must maintain 75% attendance."
+      }
+    ],
+    "relevant_context_ids": [
+      "library-policy"
+    ],
+    "citation_ids": [
+      "library-policy"
+    ]
+  },
+  {
+    "question": "What documents are required for a scholarship?",
+    "reference_answer": "Students must submit an income certificate and academic records.",
+    "generated_answer": "Students must submit a passport and driving licence.",
+    "retrieved_contexts": [
+      {
+        "id": "hostel-policy",
+        "text": "Hostel applications require a student ID card."
+      }
+    ],
+    "relevant_context_ids": [
+      "scholarship-policy"
+    ],
+    "citation_ids": [
+      "hostel-policy"
+    ]
+  }
+]
