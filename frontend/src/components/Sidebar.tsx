@@ -25,6 +25,7 @@ import {
   X,
   Server,
   ScanSearch,
+  Network,
 } from "lucide-react";
 
 const navigation = [
@@ -55,6 +56,11 @@ const navigation = [
         name: "External Traces",
         href: "/external-rag",
         icon: Upload,
+      },
+      {
+        name: "External Connections",
+        href: "/external-connections",
+        icon: Network,
       },
     ],
   },
