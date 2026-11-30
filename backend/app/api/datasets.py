@@ -26,7 +26,9 @@ from app.services.dataset_service import (
     MAX_UPLOAD_BYTES,
     parse_dataset_file,
 )
-
+from app.models.external_execution import (
+    ExternalExecution,
+)
 
 router = APIRouter(
     prefix="/api/datasets",
@@ -162,15 +164,46 @@ def delete_dataset(
     dataset_id: int,
     db: Session = Depends(get_db),
 ):
-    dataset = db.get(EvaluationDataset, dataset_id)
+
+    dataset = db.get(
+        EvaluationDataset,
+        dataset_id,
+    )
 
     if dataset is None:
+
         raise HTTPException(
             status_code=404,
             detail="Dataset not found",
         )
 
-    db.delete(dataset)
-    db.commit()
+    existing_execution = db.scalar(
+        select(ExternalExecution.id)
+        .where(
+            ExternalExecution.dataset_id
+            == dataset_id
+        )
+        .limit(1)
+    )
+
+    if existing_execution is not None:
+
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Dataset has external execution "
+                "history and cannot be deleted"
+            ),
+        )
+
+    try:
+
+        db.delete(dataset)
+        db.commit()
+
+    except Exception:
+
+        db.rollback()
+        raise
 
     return None

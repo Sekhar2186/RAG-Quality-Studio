@@ -46,6 +46,10 @@ from app.services.run_advisor_service import (
 from app.services.assessment_snapshot_service import (
     save_assessment_snapshot,
 )
+from app.services.external_evaluation_orchestration_service import (
+    EvaluationOrchestrationError,
+    evaluate_external_run,
+)
 
 
 router = APIRouter(
@@ -265,136 +269,38 @@ def evaluate_external_rag_run(
     include_advice: bool = False,
 ):
 
-    if k < 1:
+    try:
 
-        raise HTTPException(
-            status_code=422,
-            detail="k must be at least 1",
-        )
-
-    statement = (
-        select(ExternalRAGRun)
-        .options(
-            selectinload(ExternalRAGRun.traces)
-        )
-        .where(ExternalRAGRun.id == run_id)
-    )
-
-    run = db.scalar(statement)
-
-    if run is None:
-
-        raise HTTPException(
-            status_code=404,
-            detail="External RAG run not found",
-        )
-
-    results = []
-    diagnoses = []
-
-    for trace in run.traces:
-
-        evaluated = evaluate_external_trace(
-            trace,
+        return evaluate_external_run(
+            db=db,
+            run_id=run_id,
             k=k,
             include_semantic=include_semantic,
             include_faithfulness=include_faithfulness,
+            include_diagnosis=include_diagnosis,
+            include_advice=include_advice,
+            trace_evaluator=evaluate_external_trace,
+            metric_summarizer=summarize_external_results,
+            faithfulness_summarizer=(
+                summarize_faithfulness_reliability
+            ),
+            trace_diagnoser=diagnose_external_trace,
+            diagnosis_summarizer=(
+                summarize_external_diagnoses
+            ),
+            trace_advisor=(
+                generate_unified_improvement_plan
+            ),
+            run_advisor=generate_run_improvement_plan,
+            snapshot_saver=save_assessment_snapshot,
         )
 
-        metrics = {
-            key: value
-            for key, value in evaluated.items()
-            if key not in (
-                "faithfulness_details",
-                "evaluation_errors",
-                "faithfulness_reliability",
-            )
-        }
+    except EvaluationOrchestrationError as error:
 
-        result = {
-            "trace_id": trace.id,
-            "question": trace.question,
-            "metrics": metrics,
-            "faithfulness_details": evaluated[
-                "faithfulness_details"
-            ],
-            "evaluation_errors": evaluated[
-                "evaluation_errors"
-            ],
-            "faithfulness_reliability": evaluated[
-                "faithfulness_reliability"
-            ],
-        }
-
-        if include_diagnosis or include_advice:
-
-            diagnosis = diagnose_external_trace(
-                trace,
-                evaluated,
-            )
-
-            if include_diagnosis:
-
-                result["diagnosis"] = diagnosis
-
-                diagnoses.append(diagnosis)
-
-            if include_advice:
-
-                improvement_plan = (
-                    generate_unified_improvement_plan(
-                        diagnosis=diagnosis,
-                        metrics=evaluated,
-                    )
-                )
-
-                result["improvement_plan"] = (
-                    improvement_plan
-                )
-
-        results.append(result)
-
-    response = {
-        "run_id": run.id,
-        "project_id": run.project_id,
-        "source_name": run.source_name,
-        "k": k,
-        "include_semantic": include_semantic,
-        "include_faithfulness": include_faithfulness,
-        "include_diagnosis": include_diagnosis,
-        "include_advice": include_advice,
-        "trace_count": len(results),
-        "summary": summarize_external_results(
-            [item["metrics"] for item in results]
-        ),
-        "faithfulness_summary": (
-            summarize_faithfulness_reliability(
-                results
-            )
-        ),
-        "results": results,
-    }
-
-    if include_diagnosis:
-        response["diagnosis_summary"] = (
-            summarize_external_diagnoses(diagnoses)
-        )
-
-    if include_advice:
-        response["run_improvement_plan"] = (
-            generate_run_improvement_plan(results)
-        )
-
-    report = save_assessment_snapshot(
-        db=db,
-        report_type="evaluation",
-        payload=response,
-    )
-
-    return {
-        **response,
-        "report_id": report.id,
-    }
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=str(error),
+        ) from error
 
 from app.schemas.external_comparison import (
     ExternalComparisonRequest,

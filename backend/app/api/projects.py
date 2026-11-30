@@ -14,6 +14,21 @@ from app.schemas.project import (
 )
 from app.models.assessment_report import AssessmentReport
 
+from app.models.external_connection import (
+    ExternalConnection,
+)
+
+from app.models.external_execution import (
+    ExternalExecution,
+    ExternalExecutionResult,
+)
+
+from app.models.external_rag import (
+    ExternalRAGRun,
+    ExternalRAGTraceRecord,
+)
+
+
 router = APIRouter(
     prefix="/api/projects",
     tags=["Projects"],
@@ -99,6 +114,7 @@ def delete_project(
     project_id: int,
     db: Session = Depends(get_db),
 ):
+
     project = db.get(Project, project_id)
 
     if project is None:
@@ -107,10 +123,73 @@ def delete_project(
             detail="Project not found",
         )
 
+    active_execution = db.scalar(
+        select(ExternalExecution.id)
+        .where(
+            ExternalExecution.project_id == project_id,
+            ExternalExecution.status.in_(
+                ["pending", "running"]
+            ),
+        )
+        .limit(1)
+    )
+
+    if active_execution is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Project has an active external execution",
+        )
+
+    execution_ids = select(
+        ExternalExecution.id
+    ).where(
+        ExternalExecution.project_id == project_id
+    )
+
+    external_run_ids = select(
+        ExternalRAGRun.id
+    ).where(
+        ExternalRAGRun.project_id == project_id
+    )
+
     try:
         db.execute(
             delete(AssessmentReport).where(
                 AssessmentReport.project_id == project_id
+            )
+        )
+
+        db.execute(
+            delete(ExternalExecutionResult).where(
+                ExternalExecutionResult.execution_id.in_(
+                    execution_ids
+                )
+            )
+        )
+
+        db.execute(
+            delete(ExternalExecution).where(
+                ExternalExecution.project_id == project_id
+            )
+        )
+
+        db.execute(
+            delete(ExternalConnection).where(
+                ExternalConnection.project_id == project_id
+            )
+        )
+
+        db.execute(
+            delete(ExternalRAGTraceRecord).where(
+                ExternalRAGTraceRecord.run_id.in_(
+                    external_run_ids
+                )
+            )
+        )
+
+        db.execute(
+            delete(ExternalRAGRun).where(
+                ExternalRAGRun.project_id == project_id
             )
         )
 

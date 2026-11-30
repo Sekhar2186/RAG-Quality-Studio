@@ -30,6 +30,22 @@ from app.models.external_rag import (
 )
 from app.models.assessment_report import AssessmentReport
 
+from app.models.external_connection import ExternalConnection
+
+from app.models.external_execution import (
+    ExternalExecution,
+    ExternalExecutionResult,
+)
+from app.api.external_connections import (
+    router as external_connections_router,
+)
+from app.api.external_executions import (
+    router as external_executions_router,
+)
+from app.api.external_assessments import (
+    router as external_assessments_router,
+)
+
 from app.api.projects import router as projects_router
 from app.api.datasets import router as datasets_router
 from app.api.evaluations import router as evaluations_router
@@ -87,6 +103,9 @@ app.include_router(diagnosis_router)
 app.include_router(optimization_router)
 app.include_router(external_rag_router)
 app.include_router(reports_router)
+app.include_router(external_connections_router)
+app.include_router(external_executions_router)
+app.include_router(external_assessments_router)
 
 
 @app.get("/")
