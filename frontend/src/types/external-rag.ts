@@ -161,6 +161,7 @@ export interface FaithfulnessSummary {
 }
 
 export interface ExternalEvaluationResponse {
+  report_id?: number;
   run_id: number;
   project_id: number;
   source_name: string;

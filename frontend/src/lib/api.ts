@@ -12,6 +12,30 @@ import type {
   ReadinessResponse,
 } from "@/types/readiness";
 
+
+import type {
+  ExternalConnection,
+  ExternalConnectionCreate,
+  ExternalConnectionUpdate,
+  ConnectionTestRequest,
+  ConnectionTestResponse,
+} from "@/types/external-connection";
+
+import type {
+  ExternalExecution,
+  ExternalExecutionCreate,
+  ExternalExecutionDetail,
+  ExternalExecutionFilters,
+} from "@/types/external-execution";
+
+import type {
+  ExternalAssessmentCreate,
+  ExternalAssessmentOptions,
+  ExternalAssessmentResponse,
+} from "@/types/external-assessment";
+
+
+
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ??
   "http://127.0.0.1:8000";
@@ -845,4 +869,177 @@ export const reportsApi = {
       1000,
     );
   },
+};
+
+
+export const externalConnectionsApi = {
+  list: (projectId?: number) => {
+    const params = new URLSearchParams();
+
+    if (projectId !== undefined) {
+      params.set("project_id", String(projectId));
+    }
+
+    const query = params.toString();
+
+    return request<ExternalConnection[]>(
+      `/api/external-connections/${query ? `?${query}` : ""}`
+    );
+  },
+
+  get: (connectionId: number) =>
+    request<ExternalConnection>(
+      `/api/external-connections/${connectionId}`
+    ),
+
+  create: (data: ExternalConnectionCreate) =>
+    request<ExternalConnection>(
+      "/api/external-connections/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    ),
+
+  update: (
+    connectionId: number,
+    data: ExternalConnectionUpdate
+  ) =>
+    request<ExternalConnection>(
+      `/api/external-connections/${connectionId}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    ),
+
+  remove: (connectionId: number) =>
+    request<void>(
+      `/api/external-connections/${connectionId}`,
+      {
+        method: "DELETE",
+      }
+    ),
+
+  test: (
+    connectionId: number,
+    data: ConnectionTestRequest
+  ) =>
+    request<ConnectionTestResponse>(
+      `/api/external-connections/${connectionId}/test`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    ),
+};
+
+
+export const externalExecutionsApi = {
+  list: (filters: ExternalExecutionFilters = {}) => {
+    const params = new URLSearchParams();
+
+    if (filters.project_id !== undefined) {
+      params.set(
+        "project_id",
+        String(filters.project_id)
+      );
+    }
+
+    if (filters.connection_id !== undefined) {
+      params.set(
+        "connection_id",
+        String(filters.connection_id)
+      );
+    }
+
+    if (filters.dataset_id !== undefined) {
+      params.set(
+        "dataset_id",
+        String(filters.dataset_id)
+      );
+    }
+
+    if (filters.status !== undefined) {
+      params.set("status", filters.status);
+    }
+
+    params.set(
+      "limit",
+      String(filters.limit ?? 50)
+    );
+
+    params.set(
+      "offset",
+      String(filters.offset ?? 0)
+    );
+
+    return request<ExternalExecution[]>(
+      `/api/external-executions/?${params.toString()}`
+    );
+  },
+
+  get: (executionId: number) =>
+    request<ExternalExecutionDetail>(
+      `/api/external-executions/${executionId}`
+    ),
+
+  create: (data: ExternalExecutionCreate) =>
+    request<ExternalExecutionDetail>(
+      "/api/external-executions/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    ),
+
+  persist: (executionId: number) =>
+    request<ExternalExecutionDetail>(
+      `/api/external-executions/${executionId}/persist`,
+      {
+        method: "POST",
+      }
+    ),
+};
+
+
+export const externalAssessmentsApi = {
+  create: (data: ExternalAssessmentCreate) =>
+    request<ExternalAssessmentResponse>(
+      "/api/external-assessments/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      }
+    ),
+
+  evaluate: (
+    executionId: number,
+    options: ExternalAssessmentOptions
+  ) =>
+    request<ExternalAssessmentResponse>(
+      `/api/external-assessments/${executionId}/evaluate`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(options),
+      }
+    ),
 };
