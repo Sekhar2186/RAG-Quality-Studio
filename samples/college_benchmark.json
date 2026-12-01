@@ -1,0 +1,27 @@
+
+[
+  {
+    "question": "What is the minimum attendance requirement?",
+    "reference_answer": "75%",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": ["attendance_policy"],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the library opening hours?",
+    "reference_answer": "9 AM to 8 PM",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": ["library_policy"],
+    "citation_ids": []
+  },
+  {
+    "question": "How many credits are required for graduation?",
+    "reference_answer": "160 credits",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": ["graduation_policy"],
+    "citation_ids": []
+  }
+]

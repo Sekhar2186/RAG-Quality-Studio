@@ -26,6 +26,8 @@ import {
   Server,
   ScanSearch,
   Network,
+  ClipboardCheck,
+  History,
 } from "lucide-react";
 
 const navigation = [
@@ -71,6 +73,16 @@ const navigation = [
         name: "Evaluation Studio",
         href: "/evaluation-studio",
         icon: BarChart3,
+      },
+      {
+        name: "Automated Assessment",
+        href: "/external-assessments",
+        icon: ClipboardCheck,
+      },
+      {
+        name: "Execution History",
+        href: "/external-executions",
+        icon: History,
       },
       {
         name: "Trace Inspector",
@@ -183,11 +195,10 @@ export default function Sidebar() {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex h-dvh w-64 shrink-0 flex-col bg-slate-950 text-white transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 ${
-          mobileOpen
+        className={`fixed inset-y-0 left-0 z-40 flex h-dvh w-64 shrink-0 flex-col bg-slate-950 text-white transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 ${mobileOpen
             ? "translate-x-0"
             : "-translate-x-full"
-        }`}
+          }`}
       >
         <div className="border-b border-slate-800 px-5 py-6">
           <Link
@@ -246,11 +257,10 @@ export default function Sidebar() {
                       onClick={() =>
                         setMobileOpen(false)
                       }
-                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium ${
-                        active
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium ${active
                           ? "bg-indigo-600 text-white"
                           : "text-slate-400 hover:bg-slate-800 hover:text-white"
-                      }`}
+                        }`}
                     >
                       <Icon className="h-[17px] w-[17px] shrink-0" />
 

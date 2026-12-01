@@ -1,6 +1,7 @@
 
 import type {
   EvaluationConfiguration,
+  ExternalEvaluationResponse,
 } from "@/types/external-rag";
 
 import type {
@@ -32,6 +33,11 @@ export interface ExternalAssessmentCreate
   evaluation: ExternalAssessmentOptions;
 }
 
+export interface ExternalAssessmentEvaluation
+  extends ExternalEvaluationResponse {
+  assessment_metadata?: Record<string, unknown>;
+}
+
 export interface ExternalAssessmentResponse {
   assessment_status: AssessmentStatus;
 
@@ -56,7 +62,7 @@ export interface ExternalAssessmentResponse {
 
   evaluation_options: ExternalAssessmentOptions;
 
-  evaluation: Record<string, unknown> | null;
+  evaluation: ExternalAssessmentEvaluation | null;
 
   warnings: string[];
 
