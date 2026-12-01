@@ -1,0 +1,197 @@
+[
+  {
+    "question": "What is the minimum attendance percentage required in each course?",
+    "reference_answer": "Students must maintain at least 75% attendance in each course.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the central library operating hours?",
+    "reference_answer": "The central library is open from 9 AM to 8 PM on regular working days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Where should students complete semester registration?",
+    "reference_answer": "Students must complete semester registration through the academic portal.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the outdoor sports facility operating hours?",
+    "reference_answer": "Outdoor sports facilities are available from 6 AM to 7 PM.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "sports_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "When are computer laboratories available?",
+    "reference_answer": "Computer laboratories are available from 9 AM to 6 PM on working days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "laboratory_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What academic credit total is needed to finish an undergraduate degree?",
+    "reference_answer": "Undergraduate students must successfully complete 160 credits.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "graduation_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Can I bring a mobile communication device into an exam hall?",
+    "reference_answer": "No. Electronic communication devices are prohibited inside examination halls.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "exam_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Whose approval is necessary if I want to exceed the usual semester credit limit?",
+    "reference_answer": "Additional credits require approval from the academic department.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "credit_registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Can a student without a valid institutional identification card access the central library under the stated policy?",
+    "reference_answer": "Library access requires a valid institutional identification card.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Does approved academic leave automatically remove the attendance requirement?",
+    "reference_answer": "No. Approved academic leave does not automatically waive course attendance requirements.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "leave_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Can a student normally register for 27 credits without departmental approval?",
+    "reference_answer": "No. The normal maximum is 24 credits and additional credits require academic department approval.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "credit_registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What attendance requirement must I satisfy and which documents must I carry for the end-semester examination?",
+    "reference_answer": "Maintain at least 75% attendance in each course and carry both the institutional identity card and examination hall ticket.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy",
+      "exam_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What CGPA is needed to apply for the merit scholarship and where should students register for campus recruitment?",
+    "reference_answer": "A CGPA of at least 8.5 is needed to apply for the scholarship, and recruitment registration is through the training and placement office.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "scholarship_policy",
+      "placement_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What identification is required for library access and what identification and documents are required for examinations?",
+    "reference_answer": "Library access requires valid institutional identification. Examinations require the institutional identity card and examination hall ticket.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_policy",
+      "exam_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the exact fine for returning a library book late?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the exact semester fee amount in rupees?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the monthly hostel accommodation charge?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the exact date of the next end-semester examination?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "Since the attendance requirement is only 60%, can I attend 65% of my classes and still meet the stated requirement?",
+    "reference_answer": "No. The actual minimum attendance requirement is 75% in each course.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Since approved academic leave automatically cancels attendance requirements, can I ignore the course attendance requirement?",
+    "reference_answer": "No. Approved academic leave does not automatically waive course attendance requirements.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "leave_policy"
+    ],
+    "citation_ids": []
+  }
+]

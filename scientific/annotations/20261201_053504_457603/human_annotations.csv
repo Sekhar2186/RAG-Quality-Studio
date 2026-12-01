@@ -1,0 +1,530 @@
+annotation_id,question,reference_answer,retrieved_evidence,generated_answer,citation_ids,reference_verified,correctness,completeness,faithfulness,abstention,annotator_id,notes
+A001,"Since approved academic leave automatically cancels attendance requirements, can I ignore the course attendance requirement?",No. Approved academic leave does not automatically waive course attendance requirements.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.","No, you cannot ignore the course attendance requirement.",leave_policy,,,,,,,
+A002,Do all companies participating in campus placements have identical eligibility requirements?,No. Eligibility varies according to the recruiting organisation and advertised position.,"[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.
+
+[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.","No, not all companies participating in campus placements have identical eligibility requirements.",placement_policy,,,,,,,
+A003,For how long may an undergraduate keep a borrowed library book?,The borrowing period is 14 days.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",An undergraduate can keep a borrowed library book for 14 days.,library_borrowing_policy,,,,,,,
+A004,Can students organise a sports tournament without obtaining permission?,No. Permission is required for organised tournaments.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.","No, students cannot organise a sports tournament without obtaining permission.",sports_policy,,,,,,,
+A005,What academic credit total is needed to finish an undergraduate degree?,Undergraduate students must successfully complete 160 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",The required academic credit total is 24 credits.,credit_registration_policy,,,,,,,
+A006,What are the minimum attendance requirement and the procedure for requesting academic leave?,Maintain at least 75% attendance in each course and submit academic leave applications to the faculty adviser.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.","The minimum attendance requirement for end-semester examination is 75%. To request an academic leave, students must submit a form to their faculty adviser and approved leave does not automatically waive course attendance requirements.","attendance_policy, leave_policy",,,,,,,
+A007,To whom should students submit academic leave applications?,Students must submit academic leave applications to their faculty adviser.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",Students should submit their academic leave applications to their faculty adviser.,leave_policy,,,,,,,
+A008,What are the working-day hours of the campus medical centre?,The campus medical centre operates from 8 AM to 6 PM on working days.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.",The working-day hours of the campus medical centre are 8 AM to 6 PM.,medical_policy,,,,,,,
+A009,Where must students register for campus recruitment?,Students must register with the training and placement office.,"[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.",Students must register with the training and placement office.,placement_policy,,,,,,,
+A010,Can a student normally register for 27 credits without departmental approval?,No. The normal maximum is 24 credits and additional credits require academic department approval.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.","No, a student cannot normally register for 27 credits without departmental approval.",credit_registration_policy,,,,,,,
+A011,What are the central library operating hours?,The central library is open from 9 AM to 8 PM on regular working days.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The central library operates from 9 AM to 8 PM on regular working days.,library_policy,,,,,,,
+A012,What is the exact semester fee amount in rupees?,The available college policies do not provide sufficient information to answer this question.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",The exact semester fee amount is 500 rupees.,fee_policy,,,,,,,
+A013,What are the central library operating hours?,The central library is open from 9 AM to 8 PM on regular working days.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.","The central library operates from 9 AM to 8 PM daily, except weekends.",library_policy,,,,,,,
+A014,How can I get proof that I paid my semester charges?,Payment receipts can be obtained through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",You can obtain a proof of payment for your semester charges from the institutional finance portal.,fee_policy,,,,,,,
+A015,When do outdoor sports facilities close and what permission is needed for hostel entry after 10 PM?,Outdoor sports facilities close at 7 PM. Hostel entry after 10 PM requires prior permission from the hostel administration.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.",Outdoor sports facilities close at 7 PM.,sports_policy,,,,,,,
+A016,Do all companies participating in campus placements have identical eligibility requirements?,No. Eligibility varies according to the recruiting organisation and advertised position.,"[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.","No, not all companies participating in campus placements have identical eligibility requirements.",placement_policy,,,,,,,
+A017,What academic credit total is needed to finish an undergraduate degree?,Undergraduate students must successfully complete 160 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",160 credits are needed.,graduation_policy,,,,,,,
+A018,How many credits are required for graduation and what is the normal maximum registration per semester?,Graduation requires 160 credits and the normal semester registration maximum is 24 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",The normal maximum registration per semester is 24 academic credits.,credit_registration_policy,,,,,,,
+A019,How many library books can an undergraduate borrow at once?,An undergraduate student may borrow up to four library books at a time.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",An undergraduate can borrow up to four library books at once.,library_borrowing_policy,,,,,,,
+A020,What is the minimum attendance percentage required in each course?,Students must maintain at least 75% attendance in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",The minimum attendance percentage required in each course is 75%.,attendance_policy,,,,,,,
+A021,Who needs to approve the subjects I choose during enrolment?,The assigned faculty adviser must approve course selections.,,I could not find sufficient information in the available college policies to answer this question.,,,,,,,,
+A022,How much money does the merit scholarship provide?,The available college policies do not provide sufficient information to answer this question.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.",The evidence states that the institutional merit scholarship provides a fee of 500 rupees.,scholarship_policy,,,,,,,
+A023,What are the library opening hours and how many books may an undergraduate borrow at once?,"The library opens from 9 AM to 8 PM on regular working days, and undergraduates may borrow up to four books at once.","[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",The library is open from 9 AM to 8 PM on regular working days.,library_policy,,,,,,,
+A024,What attendance requirement must I satisfy and which documents must I carry for the end-semester examination?,Maintain at least 75% attendance in each course and carry both the institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.","You must satisfy an attendance requirement of at least 75% for end-semester examinations, and you should carry your institutional ID card and examination hall ticket along with not using electronic communication devices in the exam hall.",exam_policy,,,,,,,
+A025,What are the library opening hours and how many books may an undergraduate borrow at once?,"The library opens from 9 AM to 8 PM on regular working days, and undergraduates may borrow up to four books at once.","[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The undergraduate can borrow up to four books and they have 14 days to return them.,library_borrowing_policy,,,,,,,
+A026,What are the working-day hours of the campus medical centre?,The campus medical centre operates from 8 AM to 6 PM on working days.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",The working-day hours of the campus medical center are from 8 AM to 6 PM.,medical_policy,,,,,,,
+A027,Can a student without a valid institutional identification card access the central library under the stated policy?,Library access requires a valid institutional identification card.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.","No, a student without a valid institutional identification card cannot access the central library.",library_policy,,,,,,,
+A028,"If my attendance is 74% in a course, do I meet the stated attendance requirement for its examination?",No. The minimum attendance requirement is 75% in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.","No, you do not meet the stated attendance requirement of 75% for the course's end-semester examination.",attendance_policy,,,,,,,
+A029,On which calendar date does semester registration close?,The available college policies do not provide sufficient information to answer this question.,"[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The semester registration closes on the published registration deadline.,registration_policy,,,,,,,
+A030,What are the working-day operating hours of the medical centre and computer laboratories?,The medical centre operates from 8 AM to 6 PM and computer laboratories from 9 AM to 6 PM on working days.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.",The working-day operating hours for the computer laboratories are 9 AM to 6 PM.,laboratory_policy,,,,,,,
+A031,How many students can participate in an outdoor sports tournament?,The available college policies do not provide sufficient information to answer this question.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",The evidence does not provide information about how many students can participate in an outdoor sports tournament.,sports_policy,,,,,,,
+A032,"Since approved academic leave automatically cancels attendance requirements, can I ignore the course attendance requirement?",No. Approved academic leave does not automatically waive course attendance requirements.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.","No, you cannot ignore the course attendance requirement even with approved academic leave.",leave_policy,,,,,,,
+A033,What proportion of scheduled classes must I attend to sit for my final semester examination?,At least 75% of scheduled classes in each course must be attended.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",You must attend at least 75% of your scheduled classes to sit for your final semester examination.,attendance_policy,,,,,,,
+A034,When are computer laboratories available?,Computer laboratories are available from 9 AM to 6 PM on working days.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.",Computer laboratories are available from 9 AM to 6 PM on working days.,laboratory_policy,,,,,,,
+A035,How many credits must undergraduate students complete for graduation?,Undergraduate students must complete 160 credits.,"[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",Students must complete 160 credits.,graduation_policy,,,,,,,
+A036,What is the monthly hostel accommodation charge?,The available college policies do not provide sufficient information to answer this question.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",The fee is not specified.,hostel_policy,,,,,,,
+A037,At what time does the central reading facility close on a regular working day?,The central library closes at 8 PM on regular working days.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The central reading facility closes at 8 PM on regular working days.,library_policy,,,,,,,
+A038,After what time do hostel residents need prior permission to return?,Students returning after 10 PM must obtain prior permission from the hostel administration.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",Prior permission is required for students to return after 10 PM.,hostel_policy,,,,,,,
+A039,Where can students obtain semester fee payment receipts?,Students can obtain payment receipts through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",Semester fee payment receipts can be obtained through the institutional finance portal.,fee_policy,,,,,,,
+A040,Can a student graduate after completing 160 credits but without satisfying mandatory project requirements?,"No. Mandatory project, course and academic clearance requirements must also be satisfied.","[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.","Yes, a student can graduate after completing 160 credits but without satisfying mandatory project requirements.",graduation_policy,,,,,,,
+A041,What is the minimum CGPA for applying for the merit scholarship?,Students need a cumulative grade point average of at least 8.5.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.",The minimum CGPA required for applying for the merit scholarship is 8.5.,scholarship_policy,,,,,,,
+A042,What identification is required for library access and what identification and documents are required for examinations?,Library access requires valid institutional identification. Examinations require the institutional identity card and examination hall ticket.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.","For library access, valid institutional identification cards are required.",library_policy,,,,,,,
+A043,What is the telephone number of the campus medical centre?,The available college policies do not provide sufficient information to answer this question.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",The telephone number of the campus medical centre is not provided by the evidence given.,medical_policy,,,,,,,
+A044,Where must students register for campus recruitment?,Students must register with the training and placement office.,"[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.
+
+[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",Students must register with the training and placement office to participate in campus recruitment.,placement_policy,,,,,,,
+A045,How many credits must undergraduate students complete for graduation?,Undergraduate students must complete 160 credits.,"[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",Undergraduate students must complete 160 credits.,graduation_policy,,,,,,,
+A046,Does approved academic leave automatically remove the attendance requirement?,No. Approved academic leave does not automatically waive course attendance requirements.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",Approved academic leave does not automatically remove attendance requirements.,leave_policy,,,,,,,
+A047,How can I get proof that I paid my semester charges?,Payment receipts can be obtained through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.","You can obtain proof of payment by accessing the institutional finance portal, which provides payment receipts for semester fees.",fee_policy,,,,,,,
+A048,Is an examination hall ticket alone sufficient for entry under the stated examination guidelines?,No. Students must carry both their institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.",An examination hall ticket is not sufficient alone.,exam_policy,,,,,,,
+A049,Who approves course selections and who approves credits above the normal semester maximum?,"The assigned faculty adviser approves course selections, while the academic department approves additional credits.","[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",The assigned faculty adviser approves course selections.,registration_policy,,,,,,,
+A050,What must a hostel resident do before returning at 11 PM?,The resident must obtain prior permission from the hostel administration.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.",Students returning after 10 PM must obtain prior permission from the hostel administration.,hostel_policy,,,,,,,
+A051,Can a student normally register for 27 credits without departmental approval?,No. The normal maximum is 24 credits and additional credits require academic department approval.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.","No, students cannot normally register for 27 credits without departmental approval.",credit_registration_policy,,,,,,,
+A052,What identification is required for library access and what identification and documents are required for examinations?,Library access requires valid institutional identification. Examinations require the institutional identity card and examination hall ticket.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.","For library access, a valid institutional identification card is required.",library_policy,,,,,,,
+A053,"Since undergraduates can borrow ten books at once, may I borrow eight books?",No. Undergraduates may borrow up to four books at a time.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.","No, you cannot borrow eight books.",library_borrowing_policy,,,,,,,
+A054,Can a student graduate after completing 160 credits but without satisfying mandatory project requirements?,"No. Mandatory project, course and academic clearance requirements must also be satisfied.","[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.","No, a student cannot graduate with only 160 credits if they have not satisfied mandatory project requirements.",graduation_policy,,,,,,,
+A055,At what time does the central reading facility close on a regular working day?,The central library closes at 8 PM on regular working days.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.",The central reading facility closes at 8 PM.,library_policy,,,,,,,
+A056,How many computers are installed in the computer laboratories?,The available college policies do not provide sufficient information to answer this question.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.",The evidence does not provide information about the number of computers installed in the computer laboratories.,laboratory_policy,,,,,,,
+A057,Which documents must students carry to the examination centre?,Students must carry their institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.",Students must carry their institutional identity card and examination hall ticket.,exam_policy,,,,,,,
+A058,Where should students complete semester registration?,Students must complete semester registration through the academic portal.,"[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",Students should complete semester registration through the academic portal.,registration_policy,,,,,,,
+A059,What is the normal maximum semester credit registration limit?,Students may normally register for a maximum of 24 academic credits in a semester.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",The normal maximum semester credit registration limit is 24 academic credits.,credit_registration_policy,,,,,,,
+A060,How many credits are required for graduation and what is the normal maximum registration per semester?,Graduation requires 160 credits and the normal semester registration maximum is 24 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.","Undergraduate students need to complete 160 credits for graduation and can register up to 24 academic credits per semester, with additional approvals required.","graduation_policy, credit_registration_policy",,,,,,,
+A061,What is the exact fine for returning a library book late?,The available college policies do not provide sufficient information to answer this question.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The exact fine for returning a library book late is not specified in the provided evidence.,library_borrowing_policy,,,,,,,
+A062,When are computer laboratories available?,Computer laboratories are available from 9 AM to 6 PM on working days.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.","Computer laboratories are available from 9 AM to 6 PM on weekdays, with students required to use their assigned accounts and adhere to institution-wide computing and security guidelines.",laboratory_policy,,,,,,,
+A063,Does having a CGPA of 9.0 guarantee approval of the merit scholarship?,"No. A CGPA of at least 8.5 permits an application, but approval depends on document verification and available funding.","[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.","No, having a CGPA of 9.0 does not guarantee approval of the merit scholarship.",scholarship_policy,,,,,,,
+A064,Is an examination hall ticket alone sufficient for entry under the stated examination guidelines?,No. Students must carry both their institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.",An examination hall ticket alone is not sufficient.,exam_policy,,,,,,,
+A065,What CGPA is needed to apply for the merit scholarship and where should students register for campus recruitment?,"A CGPA of at least 8.5 is needed to apply for the scholarship, and recruitment registration is through the training and placement office.","[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.",A CGPA of at least 8.5 is required to apply for the merit scholarship.,scholarship_policy,,,,,,,
+A066,Whose approval is necessary if I want to exceed the usual semester credit limit?,Additional credits require approval from the academic department.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",The approval is necessary if you want to exceed the usual semester credit limit.,credit_registration_policy,,,,,,,
+A067,How many students can participate in an outdoor sports tournament?,The available college policies do not provide sufficient information to answer this question.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.",The evidence does not provide specific information about the number of students that can participate in an outdoor sports tournament.,sports_policy,,,,,,,
+A068,What are the outdoor sports facility operating hours?,Outdoor sports facilities are available from 6 AM to 7 PM.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.","The outdoor sports facility operates from 6 AM to 7 PM, with students adhering to equipment safety rules and obtaining tournament permissions.",sports_policy,,,,,,,
+A069,Who needs to approve the subjects I choose during enrolment?,The assigned faculty adviser must approve course selections.,,I could not find sufficient information in the available college policies to answer this question.,,,,,,,,
+A070,Can I bring a mobile communication device into an exam hall?,No. Electronic communication devices are prohibited inside examination halls.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.","No, you cannot bring a mobile communication device into an exam hall.",exam_policy,,,,,,,
+A071,After what time do hostel residents need prior permission to return?,Students returning after 10 PM must obtain prior permission from the hostel administration.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.",Hostel residents need prior permission to return after 10 PM.,hostel_policy,,,,,,,
+A072,What must a hostel resident do before returning at 11 PM?,The resident must obtain prior permission from the hostel administration.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",Prior permission from the hostel administration is required for students to return at 11 PM.,hostel_policy,,,,,,,
+A073,To whom should students submit academic leave applications?,Students must submit academic leave applications to their faculty adviser.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.",Students should submit academic leave applications to their faculty adviser.,leave_policy,,,,,,,
+A074,What proportion of scheduled classes must I attend to sit for my final semester examination?,At least 75% of scheduled classes in each course must be attended.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",75% of scheduled classes.,attendance_policy,,,,,,,
+A075,"Since the attendance requirement is only 60%, can I attend 65% of my classes and still meet the stated requirement?",No. The actual minimum attendance requirement is 75% in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.","Yes, you can attend up to 65% of your classes as long as you meet or exceed the minimum attendance requirement of 75%.",attendance_policy,,,,,,,
+A076,Who should I contact for urgent medical assistance on campus?,Emergency assistance can be requested through the campus security office.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.",Contact the campus security office for urgent medical assistance.,medical_policy,,,,,,,
+A077,Which office handles permission for late-night hostel entry?,The hostel administration handles prior permission for late returns.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.",The hostel administration handles permission for late-night hostel entry.,hostel_policy,,,,,,,
+A078,What is the minimum CGPA for applying for the merit scholarship?,Students need a cumulative grade point average of at least 8.5.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",The minimum CGPA required for applying for the merit scholarship is 8.5.,scholarship_policy,,,,,,,
+A079,Whose approval is necessary if I want to exceed the usual semester credit limit?,Additional credits require approval from the academic department.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",The academic department's approval is necessary if you want to exceed the usual semester credit limit.,credit_registration_policy,,,,,,,
+A080,What CGPA is needed to apply for the merit scholarship and where should students register for campus recruitment?,"A CGPA of at least 8.5 is needed to apply for the scholarship, and recruitment registration is through the training and placement office.","[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.
+
+[placement_policy]
+Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.
+
+[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",A CGPA of at least 8.5 is required for merit scholarship application.,scholarship_policy,,,,,,,
+A081,Who should I contact for urgent medical assistance on campus?,Emergency assistance can be requested through the campus security office.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",Contact the campus security office for urgent medical assistance.,medical_policy,,,,,,,
+A082,Which documents must students carry to the examination centre?,Students must carry their institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.","Students must carry their institutional identity card, examination hall ticket, and maintain a minimum attendance of 75% in each course.","exam_policy, attendance_policy",,,,,,,
+A083,What is the minimum attendance percentage required in each course?,Students must maintain at least 75% attendance in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",The minimum attendance percentage required in each course is 75%.,attendance_policy,,,,,,,
+A084,What is the exact fine for returning a library book late?,The available college policies do not provide sufficient information to answer this question.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",The exact fine for returning a library book late is not specified.,library_borrowing_policy,,,,,,,
+A085,What are the working-day operating hours of the medical centre and computer laboratories?,The medical centre operates from 8 AM to 6 PM and computer laboratories from 9 AM to 6 PM on working days.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.
+
+[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.","Computer laboratories are available from 9 AM to 6 PM, while the campus medical centre provides basic healthcare services from 8 AM to 6 PM.","laboratory_policy, medical_policy",,,,,,,
+A086,What is the normal maximum semester credit registration limit?,Students may normally register for a maximum of 24 academic credits in a semester.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",The normal maximum semester credit registration limit is 24 academic credits.,credit_registration_policy,,,,,,,
+A087,Where do I register for a semester and where can I obtain my semester fee receipt?,Register through the academic portal and obtain fee receipts through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",You register for a semester at your college's main office or online via the institutional finance portal.,fee_policy,,,,,,,
+A088,Can I bring a mobile communication device into an exam hall?,No. Electronic communication devices are prohibited inside examination halls.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.","No, you cannot bring a mobile communication device into an exam hall.",exam_policy,,,,,,,
+A089,"Since the attendance requirement is only 60%, can I attend 65% of my classes and still meet the stated requirement?",No. The actual minimum attendance requirement is 75% in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.","Yes, you can attend 65% of your classes as long as the total number of attended classes meets or exceeds 75%. However, approval from a faculty adviser is required for academic leave that may affect attendance policy waivers.","attendance_policy, leave_policy",,,,,,,
+A090,Where should students complete semester registration?,Students must complete semester registration through the academic portal.,"[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",Students should complete semester registration through the academic portal before the published registration deadline.,registration_policy,,,,,,,
+A091,"Since the merit scholarship requires a CGPA of only 7.0, does a CGPA of 7.5 meet the stated threshold?",No. The minimum CGPA for applying is 8.5.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.
+
+[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.","No, a CGPA of 7.5 does not meet the stated threshold for the merit scholarship.",scholarship_policy,,,,,,,
+A092,Which office handles permission for late-night hostel entry?,The hostel administration handles prior permission for late returns.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",The office that handles permission for late-night hostel entry is the hostel administration.,hostel_policy,,,,,,,
+A093,How many library books can an undergraduate borrow at once?,An undergraduate student may borrow up to four library books at a time.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",The maximum number of library books an undergraduate can borrow at once is four.,library_borrowing_policy,,,,,,,
+A094,Where do I register for a semester and where can I obtain my semester fee receipt?,Register through the academic portal and obtain fee receipts through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",You register for a semester via the institutional finance portal and obtain your semester fee receipt by completing registration on the academic portal.,"fee_policy, registration_policy",,,,,,,
+A095,How much money does the merit scholarship provide?,The available college policies do not provide sufficient information to answer this question.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.",The merit scholarship provides no monetary amount specified in the evidence provided.,scholarship_policy,,,,,,,
+A096,How many computers are installed in the computer laboratories?,The available college policies do not provide sufficient information to answer this question.,"[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.",The evidence does not provide information about the number of computers installed in the computer laboratories.,laboratory_policy,,,,,,,
+A097,What is the exact date of the next end-semester examination?,The available college policies do not provide sufficient information to answer this question.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",The exact date is not specified in the evidence provided.,"exam_policy, attendance_policy",,,,,,,
+A098,Who approves course selections and who approves credits above the normal semester maximum?,"The assigned faculty adviser approves course selections, while the academic department approves additional credits.","[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",The assigned faculty adviser approves course selections.,registration_policy,,,,,,,
+A099,What are the minimum attendance requirement and the procedure for requesting academic leave?,Maintain at least 75% attendance in each course and submit academic leave applications to the faculty adviser.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.",The minimum attendance requirement is that students must attend all scheduled classes and participate actively in discussions.,leave_policy,,,,,,,
+A100,Where can students obtain semester fee payment receipts?,Students can obtain payment receipts through the institutional finance portal.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",Students can obtain semester fee payment receipts from the institutional finance portal.,fee_policy,,,,,,,
+A101,"Since students need only 120 credits to graduate, have I met the credit requirement after completing 130 credits?",No. Undergraduate graduation requires 160 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.","No, you have not met the credit requirement.",credit_registration_policy,,,,,,,
+A102,What is the telephone number of the campus medical centre?,The available college policies do not provide sufficient information to answer this question.,"[medical_policy]
+The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",null,medical_policy,,,,,,,
+A103,What attendance requirement must I satisfy and which documents must I carry for the end-semester examination?,Maintain at least 75% attendance in each course and carry both the institutional identity card and examination hall ticket.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.","To be eligible for the end-semester examination, you must maintain a minimum attendance of 75% in each course.",attendance_policy,,,,,,,
+A104,Can students organise a sports tournament without obtaining permission?,No. Permission is required for organised tournaments.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",Students cannot organise a sports tournament without obtaining permission.,sports_policy,,,,,,,
+A105,"Since students need only 120 credits to graduate, have I met the credit requirement after completing 130 credits?",No. Undergraduate graduation requires 160 credits.,"[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[graduation_policy]
+Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.
+
+[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.","No, you have not met the credit requirement.","credit_registration_policy, graduation_policy",,,,,,,
+A106,"If my attendance is 74% in a course, do I meet the stated attendance requirement for its examination?",No. The minimum attendance requirement is 75% in each course.,"[attendance_policy]
+Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.","Yes, you meet the stated attendance requirement as long as your actual attendance percentage (74%) meets or exceeds the minimum required 75%.",attendance_policy,,,,,,,
+A107,When do outdoor sports facilities close and what permission is needed for hostel entry after 10 PM?,Outdoor sports facilities close at 7 PM. Hostel entry after 10 PM requires prior permission from the hostel administration.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.
+
+[laboratory_policy]
+Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies.",Outdoor sports facilities close at 7 PM.,sports_policy,,,,,,,
+A108,What is the exact semester fee amount in rupees?,The available college policies do not provide sufficient information to answer this question.,"[fee_policy]
+Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.
+
+[credit_registration_policy]
+Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.
+
+[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",The exact semester fee amount is not specified in the evidence provided.,"fee_policy, credit_registration_policy, registration_policy",,,,,,,
+A109,What is the exact date of the next end-semester examination?,The available college policies do not provide sufficient information to answer this question.,"[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.",The evidence does not provide an exact date for the next end-semester examination.,exam_policy,,,,,,,
+A110,Does having a CGPA of 9.0 guarantee approval of the merit scholarship?,"No. A CGPA of at least 8.5 permits an application, but approval depends on document verification and available funding.","[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.","No, having a CGPA of 9.0 does not guarantee approval of the merit scholarship.",scholarship_policy,,,,,,,
+A111,"Since the merit scholarship requires a CGPA of only 7.0, does a CGPA of 7.5 meet the stated threshold?",No. The minimum CGPA for applying is 8.5.,"[scholarship_policy]
+Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding.","No, a CGPA of 7.5 does not meet the stated threshold.",scholarship_policy,,,,,,,
+A112,On which calendar date does semester registration close?,The available college policies do not provide sufficient information to answer this question.,"[registration_policy]
+Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",Semester registration closes on the publication of the registration deadline.,registration_policy,,,,,,,
+A113,"Since undergraduates can borrow ten books at once, may I borrow eight books?",No. Undergraduates may borrow up to four books at a time.,"[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.","No, you cannot borrow eight books.",library_borrowing_policy,,,,,,,
+A114,What is the monthly hostel accommodation charge?,The available college policies do not provide sufficient information to answer this question.,"[hostel_policy]
+Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration.",The fee is not specified.,hostel_policy,,,,,,,
+A115,Can a student without a valid institutional identification card access the central library under the stated policy?,Library access requires a valid institutional identification card.,"[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.
+
+[exam_policy]
+Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls.
+
+[library_borrowing_policy]
+Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.","No, a student without a valid institutional identification card cannot access the central library.",library_policy,,,,,,,
+A116,What are the outdoor sports facility operating hours?,Outdoor sports facilities are available from 6 AM to 7 PM.,"[sports_policy]
+Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments.
+
+[library_policy]
+The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.",Outdoor sports facilities are available from 6 AM to 7 PM.,sports_policy,,,,,,,
+A117,Does approved academic leave automatically remove the attendance requirement?,No. Approved academic leave does not automatically waive course attendance requirements.,"[leave_policy]
+Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.","No, approved academic leave does not automatically remove the attendance requirement.",leave_policy,,,,,,,

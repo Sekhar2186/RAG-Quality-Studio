@@ -1,0 +1,92 @@
+[
+    {
+        "id": "attendance_policy",
+        "title": "Academic Attendance Policy",
+        "category": "academics",
+        "text": "Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes."
+    },
+    {
+        "id": "library_policy",
+        "title": "Central Library Operating Hours",
+        "category": "library",
+        "text": "The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards."
+    },
+    {
+        "id": "graduation_policy",
+        "title": "Undergraduate Graduation Requirements",
+        "category": "academics",
+        "text": "Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements."
+    },
+    {
+        "id": "exam_policy",
+        "title": "End-Semester Examination Guidelines",
+        "category": "examinations",
+        "text": "Students must carry their institutional identity card and examination hall ticket to the examination centre. Electronic communication devices are prohibited inside examination halls."
+    },
+    {
+        "id": "registration_policy",
+        "title": "Semester Registration Procedure",
+        "category": "academics",
+        "text": "Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser."
+    },
+    {
+        "id": "hostel_policy",
+        "title": "Student Hostel Regulations",
+        "category": "accommodation",
+        "text": "Hostel residents must maintain cleanliness in their rooms and common areas. Students returning after 10 PM must obtain prior permission from the hostel administration."
+    },
+    {
+        "id": "fee_policy",
+        "title": "Semester Fee Payment",
+        "category": "finance",
+        "text": "Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal."
+    },
+    {
+        "id": "scholarship_policy",
+        "title": "Merit Scholarship Eligibility",
+        "category": "finance",
+        "text": "Students with a cumulative grade point average of at least 8.5 may apply for the institutional merit scholarship. Scholarship approval is subject to document verification and available funding."
+    },
+    {
+        "id": "placement_policy",
+        "title": "Campus Placement Registration",
+        "category": "careers",
+        "text": "Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position."
+    },
+    {
+        "id": "medical_policy",
+        "title": "Campus Medical Services",
+        "category": "healthcare",
+        "text": "The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office."
+    },
+    {
+        "id": "sports_policy",
+        "title": "Sports Facility Access",
+        "category": "sports",
+        "text": "Outdoor sports facilities are available from 6 AM to 7 PM. Students must follow equipment safety guidelines and obtain permission for organised tournaments."
+    },
+    {
+        "id": "laboratory_policy",
+        "title": "Computer Laboratory Access",
+        "category": "laboratories",
+        "text": "Computer laboratories are available from 9 AM to 6 PM on working days. Students must use their assigned accounts and follow institutional computing and security policies."
+    },
+    {
+        "id": "leave_policy",
+        "title": "Academic Leave Procedure",
+        "category": "academics",
+        "text": "Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements."
+    },
+    {
+        "id": "library_borrowing_policy",
+        "title": "Library Book Borrowing Rules",
+        "category": "library",
+        "text": "Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date."
+    },
+    {
+        "id": "credit_registration_policy",
+        "title": "Semester Credit Registration Limits",
+        "category": "academics",
+        "text": "Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department."
+    }
+]

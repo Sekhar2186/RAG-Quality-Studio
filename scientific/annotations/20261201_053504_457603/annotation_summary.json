@@ -1,0 +1,29 @@
+{
+  "experiment_id": "20261201_053504_457603",
+  "experiment_sha256": "afa27ff855a0c03fc6acfd3eeb6f401e454ac4b2e90ff2f2ec4cff9b2829830d",
+  "total_executions": 120,
+  "successful_executions": 117,
+  "failed_executions": 3,
+  "execution_success_rate": 0.975,
+  "annotation_eligible": 117,
+  "human_annotations_completed": 0,
+  "human_annotation_status": "pending",
+  "successful_by_configuration": {
+    "baseline": 58,
+    "candidate": 59
+  },
+  "failed_by_configuration": {
+    "baseline": 2,
+    "candidate": 1
+  },
+  "annotation_eligible_by_split": {
+    "heldout": 77,
+    "calibration": 40
+  },
+  "limitations": [
+    "Rejected responses are preserved as execution failures.",
+    "Rejected responses are not assigned fabricated human answer labels.",
+    "Human answer-quality metrics are conditional on successful execution.",
+    "Configuration names are hidden, but context counts remain visible."
+  ]
+}

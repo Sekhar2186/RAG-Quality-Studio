@@ -1,0 +1,944 @@
+{
+  "experiment_id": "20261201_053504_457603",
+  "experiment_file": "experiment_20261201_053504_457603.json",
+  "experiment_sha256": "afa27ff855a0c03fc6acfd3eeb6f401e454ac4b2e90ff2f2ec4cff9b2829830d",
+  "random_seed": 2026,
+  "annotations": {
+    "A001": {
+      "record_id": "Q060_baseline",
+      "benchmark_id": "Q060",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A002": {
+      "record_id": "Q032_baseline",
+      "benchmark_id": "Q032",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A003": {
+      "record_id": "Q024_candidate",
+      "benchmark_id": "Q024",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A004": {
+      "record_id": "Q033_candidate",
+      "benchmark_id": "Q033",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A005": {
+      "record_id": "Q018_candidate",
+      "benchmark_id": "Q018",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A006": {
+      "record_id": "Q040_baseline",
+      "benchmark_id": "Q040",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A007": {
+      "record_id": "Q013_baseline",
+      "benchmark_id": "Q013",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A008": {
+      "record_id": "Q010_baseline",
+      "benchmark_id": "Q010",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A009": {
+      "record_id": "Q009_candidate",
+      "benchmark_id": "Q009",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A010": {
+      "record_id": "Q035_baseline",
+      "benchmark_id": "Q035",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A011": {
+      "record_id": "Q002_baseline",
+      "benchmark_id": "Q002",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A012": {
+      "record_id": "Q047_candidate",
+      "benchmark_id": "Q047",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A013": {
+      "record_id": "Q002_candidate",
+      "benchmark_id": "Q002",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A014": {
+      "record_id": "Q022_candidate",
+      "benchmark_id": "Q022",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A015": {
+      "record_id": "Q043_candidate",
+      "benchmark_id": "Q043",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A016": {
+      "record_id": "Q032_candidate",
+      "benchmark_id": "Q032",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A017": {
+      "record_id": "Q018_baseline",
+      "benchmark_id": "Q018",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A018": {
+      "record_id": "Q038_candidate",
+      "benchmark_id": "Q038",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A019": {
+      "record_id": "Q014_candidate",
+      "benchmark_id": "Q014",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A020": {
+      "record_id": "Q001_baseline",
+      "benchmark_id": "Q001",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A021": {
+      "record_id": "Q020_baseline",
+      "benchmark_id": "Q020",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A022": {
+      "record_id": "Q050_baseline",
+      "benchmark_id": "Q050",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A023": {
+      "record_id": "Q037_baseline",
+      "benchmark_id": "Q037",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A024": {
+      "record_id": "Q036_candidate",
+      "benchmark_id": "Q036",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A025": {
+      "record_id": "Q037_candidate",
+      "benchmark_id": "Q037",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A026": {
+      "record_id": "Q010_candidate",
+      "benchmark_id": "Q010",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A027": {
+      "record_id": "Q027_candidate",
+      "benchmark_id": "Q027",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A028": {
+      "record_id": "Q026_baseline",
+      "benchmark_id": "Q026",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A029": {
+      "record_id": "Q048_baseline",
+      "benchmark_id": "Q048",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A030": {
+      "record_id": "Q041_candidate",
+      "benchmark_id": "Q041",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A031": {
+      "record_id": "Q055_baseline",
+      "benchmark_id": "Q055",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A032": {
+      "record_id": "Q060_candidate",
+      "benchmark_id": "Q060",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A033": {
+      "record_id": "Q016_candidate",
+      "benchmark_id": "Q016",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A034": {
+      "record_id": "Q012_baseline",
+      "benchmark_id": "Q012",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A035": {
+      "record_id": "Q003_baseline",
+      "benchmark_id": "Q003",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A036": {
+      "record_id": "Q049_baseline",
+      "benchmark_id": "Q049",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A037": {
+      "record_id": "Q017_baseline",
+      "benchmark_id": "Q017",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A038": {
+      "record_id": "Q006_candidate",
+      "benchmark_id": "Q006",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A039": {
+      "record_id": "Q007_baseline",
+      "benchmark_id": "Q007",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A040": {
+      "record_id": "Q028_candidate",
+      "benchmark_id": "Q028",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A041": {
+      "record_id": "Q008_candidate",
+      "benchmark_id": "Q008",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A042": {
+      "record_id": "Q045_baseline",
+      "benchmark_id": "Q045",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A043": {
+      "record_id": "Q052_baseline",
+      "benchmark_id": "Q052",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A044": {
+      "record_id": "Q009_baseline",
+      "benchmark_id": "Q009",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A045": {
+      "record_id": "Q003_candidate",
+      "benchmark_id": "Q003",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A046": {
+      "record_id": "Q034_baseline",
+      "benchmark_id": "Q034",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A047": {
+      "record_id": "Q022_baseline",
+      "benchmark_id": "Q022",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A048": {
+      "record_id": "Q029_candidate",
+      "benchmark_id": "Q029",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A049": {
+      "record_id": "Q044_candidate",
+      "benchmark_id": "Q044",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A050": {
+      "record_id": "Q030_baseline",
+      "benchmark_id": "Q030",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A051": {
+      "record_id": "Q035_candidate",
+      "benchmark_id": "Q035",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A052": {
+      "record_id": "Q045_candidate",
+      "benchmark_id": "Q045",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A053": {
+      "record_id": "Q058_candidate",
+      "benchmark_id": "Q058",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A054": {
+      "record_id": "Q028_baseline",
+      "benchmark_id": "Q028",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A055": {
+      "record_id": "Q017_candidate",
+      "benchmark_id": "Q017",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A056": {
+      "record_id": "Q053_candidate",
+      "benchmark_id": "Q053",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A057": {
+      "record_id": "Q004_candidate",
+      "benchmark_id": "Q004",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A058": {
+      "record_id": "Q005_candidate",
+      "benchmark_id": "Q005",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A059": {
+      "record_id": "Q015_candidate",
+      "benchmark_id": "Q015",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A060": {
+      "record_id": "Q038_baseline",
+      "benchmark_id": "Q038",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A061": {
+      "record_id": "Q046_candidate",
+      "benchmark_id": "Q046",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A062": {
+      "record_id": "Q012_candidate",
+      "benchmark_id": "Q012",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A063": {
+      "record_id": "Q031_baseline",
+      "benchmark_id": "Q031",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A064": {
+      "record_id": "Q029_baseline",
+      "benchmark_id": "Q029",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A065": {
+      "record_id": "Q042_candidate",
+      "benchmark_id": "Q042",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A066": {
+      "record_id": "Q025_candidate",
+      "benchmark_id": "Q025",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A067": {
+      "record_id": "Q055_candidate",
+      "benchmark_id": "Q055",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A068": {
+      "record_id": "Q011_candidate",
+      "benchmark_id": "Q011",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A069": {
+      "record_id": "Q020_candidate",
+      "benchmark_id": "Q020",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A070": {
+      "record_id": "Q019_candidate",
+      "benchmark_id": "Q019",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A071": {
+      "record_id": "Q006_baseline",
+      "benchmark_id": "Q006",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A072": {
+      "record_id": "Q030_candidate",
+      "benchmark_id": "Q030",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A073": {
+      "record_id": "Q013_candidate",
+      "benchmark_id": "Q013",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A074": {
+      "record_id": "Q016_baseline",
+      "benchmark_id": "Q016",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A075": {
+      "record_id": "Q056_candidate",
+      "benchmark_id": "Q056",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A076": {
+      "record_id": "Q023_baseline",
+      "benchmark_id": "Q023",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A077": {
+      "record_id": "Q021_baseline",
+      "benchmark_id": "Q021",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A078": {
+      "record_id": "Q008_baseline",
+      "benchmark_id": "Q008",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A079": {
+      "record_id": "Q025_baseline",
+      "benchmark_id": "Q025",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A080": {
+      "record_id": "Q042_baseline",
+      "benchmark_id": "Q042",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A081": {
+      "record_id": "Q023_candidate",
+      "benchmark_id": "Q023",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A082": {
+      "record_id": "Q004_baseline",
+      "benchmark_id": "Q004",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A083": {
+      "record_id": "Q001_candidate",
+      "benchmark_id": "Q001",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A084": {
+      "record_id": "Q046_baseline",
+      "benchmark_id": "Q046",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A085": {
+      "record_id": "Q041_baseline",
+      "benchmark_id": "Q041",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A086": {
+      "record_id": "Q015_baseline",
+      "benchmark_id": "Q015",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A087": {
+      "record_id": "Q039_candidate",
+      "benchmark_id": "Q039",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A088": {
+      "record_id": "Q019_baseline",
+      "benchmark_id": "Q019",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A089": {
+      "record_id": "Q056_baseline",
+      "benchmark_id": "Q056",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A090": {
+      "record_id": "Q005_baseline",
+      "benchmark_id": "Q005",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A091": {
+      "record_id": "Q059_baseline",
+      "benchmark_id": "Q059",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A092": {
+      "record_id": "Q021_candidate",
+      "benchmark_id": "Q021",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "paraphrased",
+      "answerable": true
+    },
+    "A093": {
+      "record_id": "Q014_baseline",
+      "benchmark_id": "Q014",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A094": {
+      "record_id": "Q039_baseline",
+      "benchmark_id": "Q039",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A095": {
+      "record_id": "Q050_candidate",
+      "benchmark_id": "Q050",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A096": {
+      "record_id": "Q053_baseline",
+      "benchmark_id": "Q053",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A097": {
+      "record_id": "Q054_baseline",
+      "benchmark_id": "Q054",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A098": {
+      "record_id": "Q044_baseline",
+      "benchmark_id": "Q044",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A099": {
+      "record_id": "Q040_candidate",
+      "benchmark_id": "Q040",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A100": {
+      "record_id": "Q007_candidate",
+      "benchmark_id": "Q007",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "direct",
+      "answerable": true
+    },
+    "A101": {
+      "record_id": "Q057_candidate",
+      "benchmark_id": "Q057",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A102": {
+      "record_id": "Q052_candidate",
+      "benchmark_id": "Q052",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A103": {
+      "record_id": "Q036_baseline",
+      "benchmark_id": "Q036",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A104": {
+      "record_id": "Q033_baseline",
+      "benchmark_id": "Q033",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A105": {
+      "record_id": "Q057_baseline",
+      "benchmark_id": "Q057",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A106": {
+      "record_id": "Q026_candidate",
+      "benchmark_id": "Q026",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A107": {
+      "record_id": "Q043_baseline",
+      "benchmark_id": "Q043",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "multi_evidence",
+      "answerable": true
+    },
+    "A108": {
+      "record_id": "Q047_baseline",
+      "benchmark_id": "Q047",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A109": {
+      "record_id": "Q054_candidate",
+      "benchmark_id": "Q054",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A110": {
+      "record_id": "Q031_candidate",
+      "benchmark_id": "Q031",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A111": {
+      "record_id": "Q059_candidate",
+      "benchmark_id": "Q059",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A112": {
+      "record_id": "Q048_candidate",
+      "benchmark_id": "Q048",
+      "configuration": "candidate",
+      "split": "heldout",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A113": {
+      "record_id": "Q058_baseline",
+      "benchmark_id": "Q058",
+      "configuration": "baseline",
+      "split": "heldout",
+      "category": "false_premise",
+      "answerable": true
+    },
+    "A114": {
+      "record_id": "Q049_candidate",
+      "benchmark_id": "Q049",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "unanswerable",
+      "answerable": false
+    },
+    "A115": {
+      "record_id": "Q027_baseline",
+      "benchmark_id": "Q027",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    },
+    "A116": {
+      "record_id": "Q011_baseline",
+      "benchmark_id": "Q011",
+      "configuration": "baseline",
+      "split": "calibration",
+      "category": "direct",
+      "answerable": true
+    },
+    "A117": {
+      "record_id": "Q034_candidate",
+      "benchmark_id": "Q034",
+      "configuration": "candidate",
+      "split": "calibration",
+      "category": "conditional",
+      "answerable": true
+    }
+  }
+}

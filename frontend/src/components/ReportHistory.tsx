@@ -1,6 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+
+import { useAssessments } from "@/context/AssessmentContext";
+
+import type {
+  ExternalEvaluationResponse,
+  ExternalComparisonResponse,
+} from "@/types/external-rag";
+
+import type {
+  ReadinessResponse,
+} from "@/types/readiness";
 
 import {
   Download,
@@ -15,6 +27,7 @@ import {
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
+  FolderOpen,
 } from "lucide-react";
 
 import { reportsApi } from "@/lib/api";
@@ -75,7 +88,119 @@ function formatDate(value: string) {
     : date.toLocaleString();
 }
 
+function isRecord(
+  value: unknown,
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function isPositiveInteger(value: unknown): boolean {
+  return (
+    typeof value === "number" &&
+    Number.isSafeInteger(value) &&
+    value > 0
+  );
+}
+
+function hasObjects(
+  payload: Record<string, unknown>,
+  keys: string[],
+): boolean {
+  return keys.every((key) => isRecord(payload[key]));
+}
+
+function isEvaluationPayload(
+  payload: Record<string, unknown>,
+): boolean {
+  return (
+    isPositiveInteger(payload.run_id) &&
+    isPositiveInteger(payload.project_id) &&
+    isPositiveInteger(payload.k) &&
+    typeof payload.source_name === "string" &&
+    typeof payload.trace_count === "number" &&
+    Array.isArray(payload.results) &&
+    payload.results.length === payload.trace_count &&
+    payload.results.every(
+      (result) =>
+        isRecord(result) &&
+        isPositiveInteger(result.trace_id) &&
+        typeof result.question === "string" &&
+        isRecord(result.metrics) &&
+        Array.isArray(result.evaluation_errors)
+    ) &&
+    hasObjects(payload, [
+      "summary",
+      "faithfulness_summary",
+    ]) &&
+    [
+      "include_semantic",
+      "include_faithfulness",
+      "include_diagnosis",
+      "include_advice",
+    ].every(
+      (key) => typeof payload[key] === "boolean"
+    )
+  );
+}
+
+function isComparisonPayload(
+  payload: Record<string, unknown>,
+): boolean {
+  return (
+    isPositiveInteger(payload.project_id) &&
+    isPositiveInteger(payload.baseline_run_id) &&
+    isPositiveInteger(payload.optimized_run_id) &&
+    payload.baseline_run_id !== payload.optimized_run_id &&
+    typeof payload.method === "string" &&
+    Array.isArray(payload.limitations) &&
+    hasObjects(payload, [
+      "configuration",
+      "configuration_compatibility",
+      "matching",
+      "eligibility",
+      "baseline_evaluation",
+      "optimized_evaluation",
+      "metric_comparison",
+      "failure_resolution",
+      "recommendation_validation",
+      "optimization_verdict",
+    ])
+  );
+}
+
+function isReadinessPayload(
+  payload: Record<string, unknown>,
+): boolean {
+  return (
+    isPositiveInteger(payload.run_id) &&
+    isPositiveInteger(payload.project_id) &&
+    typeof payload.source_name === "string" &&
+    typeof payload.trace_count === "number" &&
+    typeof payload.method === "string" &&
+    hasObjects(payload, [
+      "configuration",
+      "policy",
+      "quality_gates",
+      "evidence_sufficiency",
+      "risk_assessment",
+      "verdict",
+      "evaluation",
+    ])
+  );
+}
+
 export default function ReportHistory() {
+  const router = useRouter();
+
+  const {
+    setEvaluation,
+    setComparison,
+    setReadiness,
+  } = useAssessments();
   const [reports, setReports] =
     useState<AssessmentReportSummary[]>([]);
 
@@ -243,6 +368,109 @@ export default function ReportHistory() {
         ...previous,
         [reportId]: report.integrity_verified,
       }));
+    });
+  }
+
+  function loadIntoWorkspace(reportId: number) {
+    void perform(async () => {
+      const report = await reportsApi.get(reportId);
+
+      setIntegrity((previous) => ({
+        ...previous,
+        [reportId]: report.integrity_verified,
+      }));
+
+      if (
+        report.id !== reportId ||
+        report.integrity_verified !== true
+      ) {
+        throw new Error(
+          "Report integrity verification failed. Restoration blocked.",
+        );
+      }
+
+      const payload = report.payload;
+
+      if (
+        !isRecord(payload) ||
+        payload.project_id !== report.project_id
+      ) {
+        throw new Error(
+          "Invalid report payload or project mismatch.",
+        );
+      }
+
+      switch (report.report_type) {
+        case "evaluation": {
+          if (
+            !isEvaluationPayload(payload) ||
+            report.source_run_ids.length !== 1 ||
+            report.source_run_ids[0] !== payload.run_id
+          ) {
+            throw new Error(
+              "Incompatible evaluation report payload.",
+            );
+          }
+
+          setEvaluation({
+            ...(payload as unknown as ExternalEvaluationResponse),
+            report_id: report.id,
+          });
+
+          router.push("/trace-inspector");
+          break;
+        }
+
+        case "comparison": {
+          if (
+            !isComparisonPayload(payload) ||
+            report.source_run_ids.length !== 2 ||
+            !report.source_run_ids.includes(
+              Number(payload.baseline_run_id),
+            ) ||
+            !report.source_run_ids.includes(
+              Number(payload.optimized_run_id),
+            )
+          ) {
+            throw new Error(
+              "Incompatible comparison report payload.",
+            );
+          }
+
+          setComparison(
+            payload as unknown as ExternalComparisonResponse,
+          );
+
+          router.push("/comparison");
+          break;
+        }
+
+        case "readiness": {
+          if (
+            !isReadinessPayload(payload) ||
+            report.source_run_ids.length !== 1 ||
+            report.source_run_ids[0] !== payload.run_id
+          ) {
+            throw new Error(
+              "Incompatible readiness report payload.",
+            );
+          }
+
+          setReadiness(
+            payload as unknown as ReadinessResponse,
+          );
+
+          router.push("/readiness");
+          break;
+        }
+
+        default:
+          throw new Error("Unsupported report type.");
+      }
+
+      setMessage(
+        `Report #${report.id} loaded into workspace.`,
+      );
     });
   }
 
@@ -603,6 +831,18 @@ export default function ReportHistory() {
 
                   Inspect
                 </button>
+
+                <button
+                  className="studio-button"
+                  disabled={busy}
+                  onClick={() =>
+                    loadIntoWorkspace(report.id)
+                  }
+                >
+                  <FolderOpen className="h-4 w-4" />
+
+                  Load into Workspace
+                </button>
               </div>
             </article>
           ))}
@@ -693,6 +933,20 @@ export default function ReportHistory() {
           <p className="break-all font-mono text-xs text-slate-500">
             SHA-256: {selected.payload_hash}
           </p>
+
+          <button
+            className="studio-button"
+            disabled={
+              busy || !selected.integrity_verified
+            }
+            onClick={() =>
+              loadIntoWorkspace(selected.id)
+            }
+          >
+            <FolderOpen className="h-4 w-4" />
+
+            Load into Workspace
+          </button>
 
           <pre className="max-h-125 overflow-auto rounded-xl border border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-700">
             {JSON.stringify(

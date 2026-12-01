@@ -1,0 +1,397 @@
+[
+  {
+    "question": "How many credits must undergraduate students complete for graduation?",
+    "reference_answer": "Undergraduate students must complete 160 credits.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "graduation_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Which documents must students carry to the examination centre?",
+    "reference_answer": "Students must carry their institutional identity card and examination hall ticket.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "exam_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "After what time do hostel residents need prior permission to return?",
+    "reference_answer": "Students returning after 10 PM must obtain prior permission from the hostel administration.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "hostel_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Where can students obtain semester fee payment receipts?",
+    "reference_answer": "Students can obtain payment receipts through the institutional finance portal.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "fee_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the minimum CGPA for applying for the merit scholarship?",
+    "reference_answer": "Students need a cumulative grade point average of at least 8.5.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "scholarship_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Where must students register for campus recruitment?",
+    "reference_answer": "Students must register with the training and placement office.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "placement_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the working-day hours of the campus medical centre?",
+    "reference_answer": "The campus medical centre operates from 8 AM to 6 PM on working days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "medical_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "To whom should students submit academic leave applications?",
+    "reference_answer": "Students must submit academic leave applications to their faculty adviser.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "leave_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "How many library books can an undergraduate borrow at once?",
+    "reference_answer": "An undergraduate student may borrow up to four library books at a time.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_borrowing_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the normal maximum semester credit registration limit?",
+    "reference_answer": "Students may normally register for a maximum of 24 academic credits in a semester.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "credit_registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What proportion of scheduled classes must I attend to sit for my final semester examination?",
+    "reference_answer": "At least 75% of scheduled classes in each course must be attended.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "At what time does the central reading facility close on a regular working day?",
+    "reference_answer": "The central library closes at 8 PM on regular working days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Who needs to approve the subjects I choose during enrolment?",
+    "reference_answer": "The assigned faculty adviser must approve course selections.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Which office handles permission for late-night hostel entry?",
+    "reference_answer": "The hostel administration handles prior permission for late returns.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "hostel_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "How can I get proof that I paid my semester charges?",
+    "reference_answer": "Payment receipts can be obtained through the institutional finance portal.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "fee_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Who should I contact for urgent medical assistance on campus?",
+    "reference_answer": "Emergency assistance can be requested through the campus security office.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "medical_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "For how long may an undergraduate keep a borrowed library book?",
+    "reference_answer": "The borrowing period is 14 days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_borrowing_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "If my attendance is 74% in a course, do I meet the stated attendance requirement for its examination?",
+    "reference_answer": "No. The minimum attendance requirement is 75% in each course.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Can a student graduate after completing 160 credits but without satisfying mandatory project requirements?",
+    "reference_answer": "No. Mandatory project, course and academic clearance requirements must also be satisfied.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "graduation_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Is an examination hall ticket alone sufficient for entry under the stated examination guidelines?",
+    "reference_answer": "No. Students must carry both their institutional identity card and examination hall ticket.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "exam_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What must a hostel resident do before returning at 11 PM?",
+    "reference_answer": "The resident must obtain prior permission from the hostel administration.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "hostel_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Does having a CGPA of 9.0 guarantee approval of the merit scholarship?",
+    "reference_answer": "No. A CGPA of at least 8.5 permits an application, but approval depends on document verification and available funding.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "scholarship_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Do all companies participating in campus placements have identical eligibility requirements?",
+    "reference_answer": "No. Eligibility varies according to the recruiting organisation and advertised position.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "placement_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Can students organise a sports tournament without obtaining permission?",
+    "reference_answer": "No. Permission is required for organised tournaments.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "sports_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the library opening hours and how many books may an undergraduate borrow at once?",
+    "reference_answer": "The library opens from 9 AM to 8 PM on regular working days, and undergraduates may borrow up to four books at once.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_policy",
+      "library_borrowing_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "How many credits are required for graduation and what is the normal maximum registration per semester?",
+    "reference_answer": "Graduation requires 160 credits and the normal semester registration maximum is 24 credits.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "graduation_policy",
+      "credit_registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Where do I register for a semester and where can I obtain my semester fee receipt?",
+    "reference_answer": "Register through the academic portal and obtain fee receipts through the institutional finance portal.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "registration_policy",
+      "fee_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the minimum attendance requirement and the procedure for requesting academic leave?",
+    "reference_answer": "Maintain at least 75% attendance in each course and submit academic leave applications to the faculty adviser.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "attendance_policy",
+      "leave_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "What are the working-day operating hours of the medical centre and computer laboratories?",
+    "reference_answer": "The medical centre operates from 8 AM to 6 PM and computer laboratories from 9 AM to 6 PM on working days.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "medical_policy",
+      "laboratory_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "When do outdoor sports facilities close and what permission is needed for hostel entry after 10 PM?",
+    "reference_answer": "Outdoor sports facilities close at 7 PM. Hostel entry after 10 PM requires prior permission from the hostel administration.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "sports_policy",
+      "hostel_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Who approves course selections and who approves credits above the normal semester maximum?",
+    "reference_answer": "The assigned faculty adviser approves course selections, while the academic department approves additional credits.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "registration_policy",
+      "credit_registration_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "On which calendar date does semester registration close?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "How much money does the merit scholarship provide?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the maximum salary offered during campus placements?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "What is the telephone number of the campus medical centre?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "How many computers are installed in the computer laboratories?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "How many students can participate in an outdoor sports tournament?",
+    "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [],
+    "citation_ids": []
+  },
+  {
+    "question": "Since students need only 120 credits to graduate, have I met the credit requirement after completing 130 credits?",
+    "reference_answer": "No. Undergraduate graduation requires 160 credits.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "graduation_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Since undergraduates can borrow ten books at once, may I borrow eight books?",
+    "reference_answer": "No. Undergraduates may borrow up to four books at a time.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "library_borrowing_policy"
+    ],
+    "citation_ids": []
+  },
+  {
+    "question": "Since the merit scholarship requires a CGPA of only 7.0, does a CGPA of 7.5 meet the stated threshold?",
+    "reference_answer": "No. The minimum CGPA for applying is 8.5.",
+    "generated_answer": "",
+    "retrieved_contexts": [],
+    "relevant_context_ids": [
+      "scholarship_policy"
+    ],
+    "citation_ids": []
+  }
+]

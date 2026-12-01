@@ -1,0 +1,424 @@
+{
+  "experiment_id": "20261201_053333_680081",
+  "created_at": "2026-12-01T05:33:33.680213+00:00",
+  "status": "completed",
+  "benchmark_version": "1.0",
+  "benchmark_sha256": "b8eda56436d46f07d0650f7d8e149031ddceb71f04b03f916767e4e987c26485",
+  "knowledge_base_sha256": "d1fdb8bf13fca11d7bf772692a44cdda51e962dad3c6375f43cfd5267330c8c2",
+  "question_count": 2,
+  "planned_execution_count": 4,
+  "model": "qwen2.5:1.5b",
+  "generation_version": "2.0",
+  "configurations": {
+    "baseline": 3,
+    "candidate": 1
+  },
+  "evaluation_k": 3,
+  "random_seed": 42,
+  "execution_strategy": "Seeded randomized question order and paired configuration order; sequential execution after warm-up.",
+  "records": [
+    {
+      "record_id": "Q002_candidate",
+      "benchmark_id": "Q002",
+      "category": "direct",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What are the central library operating hours?",
+      "reference_answer": "The central library is open from 9 AM to 8 PM on regular working days.",
+      "relevant_context_ids": [
+        "library_policy"
+      ],
+      "configuration": "candidate",
+      "retrieval_top_k": 1,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "library_policy",
+          "title": "Central Library Operating Hours",
+          "category": "library",
+          "text": "The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.",
+          "score": 0.5569765233630263
+        }
+      ],
+      "retrieval_time_seconds": 0.0015530829987255856,
+      "execution_status": "success",
+      "generated_answer": "The central library operates from 9 AM to 8 PM daily, except weekends.",
+      "citation_ids": [
+        "library_policy"
+      ],
+      "generation_status": "answered",
+      "model": "qwen2.5:1.5b",
+      "model_invoked": true,
+      "generation_time_seconds": 0.9061370830004307,
+      "total_time_seconds": 0.9085300419992564,
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": true,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 1,
+        "relevant_retrieved_count": 1,
+        "retrieved_relevance_fraction": 1.0,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      }
+    },
+    {
+      "record_id": "Q002_baseline",
+      "benchmark_id": "Q002",
+      "category": "direct",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What are the central library operating hours?",
+      "reference_answer": "The central library is open from 9 AM to 8 PM on regular working days.",
+      "relevant_context_ids": [
+        "library_policy"
+      ],
+      "configuration": "baseline",
+      "retrieval_top_k": 3,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "library_policy",
+          "title": "Central Library Operating Hours",
+          "category": "library",
+          "text": "The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.",
+          "score": 0.5569765233630263
+        },
+        {
+          "id": "library_borrowing_policy",
+          "title": "Library Book Borrowing Rules",
+          "category": "library",
+          "text": "Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",
+          "score": 0.0840611007490972
+        }
+      ],
+      "retrieval_time_seconds": 0.0027311659996485105,
+      "execution_status": "success",
+      "generated_answer": "The central library operates from 9 AM to 8 PM on regular working days.",
+      "citation_ids": [
+        "library_policy"
+      ],
+      "generation_status": "answered",
+      "model": "qwen2.5:1.5b",
+      "model_invoked": true,
+      "generation_time_seconds": 0.8547246250000171,
+      "total_time_seconds": 0.8647742499997548,
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": true,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 2,
+        "relevant_retrieved_count": 1,
+        "retrieved_relevance_fraction": 0.5,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      }
+    },
+    {
+      "record_id": "Q001_baseline",
+      "benchmark_id": "Q001",
+      "category": "direct",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What is the minimum attendance percentage required in each course?",
+      "reference_answer": "Students must maintain at least 75% attendance in each course.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "configuration": "baseline",
+      "retrieval_top_k": 3,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "attendance_policy",
+          "title": "Academic Attendance Policy",
+          "category": "academics",
+          "text": "Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",
+          "score": 0.36918591133966355
+        },
+        {
+          "id": "leave_policy",
+          "title": "Academic Leave Procedure",
+          "category": "academics",
+          "text": "Students requesting academic leave must submit an application to their faculty adviser. Approved leave does not automatically waive course attendance requirements.",
+          "score": 0.11693900707178086
+        },
+        {
+          "id": "registration_policy",
+          "title": "Semester Registration Procedure",
+          "category": "academics",
+          "text": "Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",
+          "score": 0.049005907563915006
+        }
+      ],
+      "retrieval_time_seconds": 0.0028687080011877697,
+      "execution_status": "success",
+      "generated_answer": "The minimum attendance percentage required in each course is 75%.",
+      "citation_ids": [
+        "attendance_policy"
+      ],
+      "generation_status": "answered",
+      "model": "qwen2.5:1.5b",
+      "model_invoked": true,
+      "generation_time_seconds": 0.614753625000958,
+      "total_time_seconds": 0.6186273330004042,
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": true,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 3,
+        "relevant_retrieved_count": 1,
+        "retrieved_relevance_fraction": 0.3333333333333333,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      }
+    },
+    {
+      "record_id": "Q001_candidate",
+      "benchmark_id": "Q001",
+      "category": "direct",
+      "split": "calibration",
+      "answerable": true,
+      "question": "What is the minimum attendance percentage required in each course?",
+      "reference_answer": "Students must maintain at least 75% attendance in each course.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "configuration": "candidate",
+      "retrieval_top_k": 1,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "attendance_policy",
+          "title": "Academic Attendance Policy",
+          "category": "academics",
+          "text": "Students must maintain a minimum attendance of 75% in each course to be eligible for the end-semester examination. Attendance is calculated using the total number of scheduled and attended classes.",
+          "score": 0.36918591133966355
+        }
+      ],
+      "retrieval_time_seconds": 0.0018402910009172047,
+      "execution_status": "success",
+      "generated_answer": "The minimum attendance percentage required in each course is 75%.",
+      "citation_ids": [
+        "attendance_policy"
+      ],
+      "generation_status": "answered",
+      "model": "qwen2.5:1.5b",
+      "model_invoked": true,
+      "generation_time_seconds": 0.6846529590002319,
+      "total_time_seconds": 0.6873192089988152,
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": true,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 1,
+        "relevant_retrieved_count": 1,
+        "retrieved_relevance_fraction": 1.0,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      }
+    }
+  ],
+  "duration_seconds": 3.088,
+  "execution_counts": {
+    "success": 4
+  },
+  "summary": {
+    "baseline": {
+      "overall": {
+        "attempted": 2,
+        "successful": 2,
+        "failed": 0,
+        "answerable_successful": 2,
+        "unanswerable_successful": 0,
+        "precision_at_k": 0.333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": 1.0,
+        "retrieved_relevance_fraction": 0.416667,
+        "exact_match": 0.0,
+        "citation_validity": 1.0,
+        "retrieved_count": 2.5,
+        "abstention_status_match": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "mean_generation_seconds": 0.734739,
+        "mean_total_seconds": 0.741701,
+        "total_retrieved_contexts": 5
+      },
+      "by_category": {
+        "direct": {
+          "attempted": 2,
+          "successful": 2,
+          "failed": 0,
+          "answerable_successful": 2,
+          "unanswerable_successful": 0,
+          "precision_at_k": 0.333333,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "full_evidence_coverage": 1.0,
+          "retrieved_relevance_fraction": 0.416667,
+          "exact_match": 0.0,
+          "citation_validity": 1.0,
+          "retrieved_count": 2.5,
+          "abstention_status_match": 1.0,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": 0.0,
+          "mean_generation_seconds": 0.734739,
+          "mean_total_seconds": 0.741701,
+          "total_retrieved_contexts": 5
+        }
+      },
+      "by_split": {
+        "calibration": {
+          "attempted": 2,
+          "successful": 2,
+          "failed": 0,
+          "answerable_successful": 2,
+          "unanswerable_successful": 0,
+          "precision_at_k": 0.333333,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "full_evidence_coverage": 1.0,
+          "retrieved_relevance_fraction": 0.416667,
+          "exact_match": 0.0,
+          "citation_validity": 1.0,
+          "retrieved_count": 2.5,
+          "abstention_status_match": 1.0,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": 0.0,
+          "mean_generation_seconds": 0.734739,
+          "mean_total_seconds": 0.741701,
+          "total_retrieved_contexts": 5
+        },
+        "heldout": {
+          "attempted": 0,
+          "successful": 0,
+          "failed": 0,
+          "answerable_successful": 0,
+          "unanswerable_successful": 0,
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "full_evidence_coverage": null,
+          "retrieved_relevance_fraction": null,
+          "exact_match": null,
+          "citation_validity": null,
+          "retrieved_count": null,
+          "abstention_status_match": null,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": null,
+          "mean_generation_seconds": null,
+          "mean_total_seconds": null,
+          "total_retrieved_contexts": 0
+        }
+      }
+    },
+    "candidate": {
+      "overall": {
+        "attempted": 2,
+        "successful": 2,
+        "failed": 0,
+        "answerable_successful": 2,
+        "unanswerable_successful": 0,
+        "precision_at_k": 0.333333,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": 1.0,
+        "retrieved_relevance_fraction": 1.0,
+        "exact_match": 0.0,
+        "citation_validity": 1.0,
+        "retrieved_count": 1.0,
+        "abstention_status_match": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "mean_generation_seconds": 0.795395,
+        "mean_total_seconds": 0.797925,
+        "total_retrieved_contexts": 2
+      },
+      "by_category": {
+        "direct": {
+          "attempted": 2,
+          "successful": 2,
+          "failed": 0,
+          "answerable_successful": 2,
+          "unanswerable_successful": 0,
+          "precision_at_k": 0.333333,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "full_evidence_coverage": 1.0,
+          "retrieved_relevance_fraction": 1.0,
+          "exact_match": 0.0,
+          "citation_validity": 1.0,
+          "retrieved_count": 1.0,
+          "abstention_status_match": 1.0,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": 0.0,
+          "mean_generation_seconds": 0.795395,
+          "mean_total_seconds": 0.797925,
+          "total_retrieved_contexts": 2
+        }
+      },
+      "by_split": {
+        "calibration": {
+          "attempted": 2,
+          "successful": 2,
+          "failed": 0,
+          "answerable_successful": 2,
+          "unanswerable_successful": 0,
+          "precision_at_k": 0.333333,
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "full_evidence_coverage": 1.0,
+          "retrieved_relevance_fraction": 1.0,
+          "exact_match": 0.0,
+          "citation_validity": 1.0,
+          "retrieved_count": 1.0,
+          "abstention_status_match": 1.0,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": 0.0,
+          "mean_generation_seconds": 0.795395,
+          "mean_total_seconds": 0.797925,
+          "total_retrieved_contexts": 2
+        },
+        "heldout": {
+          "attempted": 0,
+          "successful": 0,
+          "failed": 0,
+          "answerable_successful": 0,
+          "unanswerable_successful": 0,
+          "precision_at_k": null,
+          "recall_at_k": null,
+          "reciprocal_rank": null,
+          "full_evidence_coverage": null,
+          "retrieved_relevance_fraction": null,
+          "exact_match": null,
+          "citation_validity": null,
+          "retrieved_count": null,
+          "abstention_status_match": null,
+          "unanswerable_abstention_rate": null,
+          "answerable_abstention_rate": null,
+          "mean_generation_seconds": null,
+          "mean_total_seconds": null,
+          "total_retrieved_contexts": 0
+        }
+      }
+    }
+  }
+}

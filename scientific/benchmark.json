@@ -1,0 +1,793 @@
+{
+  "name": "College Helpdesk Scientific Benchmark",
+  "version": "1.0",
+  "seed": 42,
+  "knowledge_base_sha256": "d1fdb8bf13fca11d7bf772692a44cdda51e962dad3c6375f43cfd5267330c8c2",
+  "knowledge_base_document_count": 15,
+  "question_count": 60,
+  "category_counts": {
+    "direct": 15,
+    "paraphrased": 10,
+    "conditional": 10,
+    "multi_evidence": 10,
+    "unanswerable": 10,
+    "false_premise": 5
+  },
+  "split_counts": {
+    "calibration": 20,
+    "heldout": 40
+  },
+  "reference_provenance": "AI-assisted synthetic questions and references derived from the college policy knowledge base; human verification required.",
+  "examples": [
+    {
+      "benchmark_id": "Q001",
+      "category": "direct",
+      "split": "calibration",
+      "question": "What is the minimum attendance percentage required in each course?",
+      "reference_answer": "Students must maintain at least 75% attendance in each course.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q002",
+      "category": "direct",
+      "split": "calibration",
+      "question": "What are the central library operating hours?",
+      "reference_answer": "The central library is open from 9 AM to 8 PM on regular working days.",
+      "relevant_context_ids": [
+        "library_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q003",
+      "category": "direct",
+      "split": "heldout",
+      "question": "How many credits must undergraduate students complete for graduation?",
+      "reference_answer": "Undergraduate students must complete 160 credits.",
+      "relevant_context_ids": [
+        "graduation_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q004",
+      "category": "direct",
+      "split": "heldout",
+      "question": "Which documents must students carry to the examination centre?",
+      "reference_answer": "Students must carry their institutional identity card and examination hall ticket.",
+      "relevant_context_ids": [
+        "exam_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q005",
+      "category": "direct",
+      "split": "calibration",
+      "question": "Where should students complete semester registration?",
+      "reference_answer": "Students must complete semester registration through the academic portal.",
+      "relevant_context_ids": [
+        "registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q006",
+      "category": "direct",
+      "split": "heldout",
+      "question": "After what time do hostel residents need prior permission to return?",
+      "reference_answer": "Students returning after 10 PM must obtain prior permission from the hostel administration.",
+      "relevant_context_ids": [
+        "hostel_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q007",
+      "category": "direct",
+      "split": "heldout",
+      "question": "Where can students obtain semester fee payment receipts?",
+      "reference_answer": "Students can obtain payment receipts through the institutional finance portal.",
+      "relevant_context_ids": [
+        "fee_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q008",
+      "category": "direct",
+      "split": "heldout",
+      "question": "What is the minimum CGPA for applying for the merit scholarship?",
+      "reference_answer": "Students need a cumulative grade point average of at least 8.5.",
+      "relevant_context_ids": [
+        "scholarship_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q009",
+      "category": "direct",
+      "split": "heldout",
+      "question": "Where must students register for campus recruitment?",
+      "reference_answer": "Students must register with the training and placement office.",
+      "relevant_context_ids": [
+        "placement_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q010",
+      "category": "direct",
+      "split": "heldout",
+      "question": "What are the working-day hours of the campus medical centre?",
+      "reference_answer": "The campus medical centre operates from 8 AM to 6 PM on working days.",
+      "relevant_context_ids": [
+        "medical_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q011",
+      "category": "direct",
+      "split": "calibration",
+      "question": "What are the outdoor sports facility operating hours?",
+      "reference_answer": "Outdoor sports facilities are available from 6 AM to 7 PM.",
+      "relevant_context_ids": [
+        "sports_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q012",
+      "category": "direct",
+      "split": "calibration",
+      "question": "When are computer laboratories available?",
+      "reference_answer": "Computer laboratories are available from 9 AM to 6 PM on working days.",
+      "relevant_context_ids": [
+        "laboratory_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q013",
+      "category": "direct",
+      "split": "heldout",
+      "question": "To whom should students submit academic leave applications?",
+      "reference_answer": "Students must submit academic leave applications to their faculty adviser.",
+      "relevant_context_ids": [
+        "leave_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q014",
+      "category": "direct",
+      "split": "heldout",
+      "question": "How many library books can an undergraduate borrow at once?",
+      "reference_answer": "An undergraduate student may borrow up to four library books at a time.",
+      "relevant_context_ids": [
+        "library_borrowing_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q015",
+      "category": "direct",
+      "split": "heldout",
+      "question": "What is the normal maximum semester credit registration limit?",
+      "reference_answer": "Students may normally register for a maximum of 24 academic credits in a semester.",
+      "relevant_context_ids": [
+        "credit_registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q016",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "What proportion of scheduled classes must I attend to sit for my final semester examination?",
+      "reference_answer": "At least 75% of scheduled classes in each course must be attended.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q017",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "At what time does the central reading facility close on a regular working day?",
+      "reference_answer": "The central library closes at 8 PM on regular working days.",
+      "relevant_context_ids": [
+        "library_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q018",
+      "category": "paraphrased",
+      "split": "calibration",
+      "question": "What academic credit total is needed to finish an undergraduate degree?",
+      "reference_answer": "Undergraduate students must successfully complete 160 credits.",
+      "relevant_context_ids": [
+        "graduation_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q019",
+      "category": "paraphrased",
+      "split": "calibration",
+      "question": "Can I bring a mobile communication device into an exam hall?",
+      "reference_answer": "No. Electronic communication devices are prohibited inside examination halls.",
+      "relevant_context_ids": [
+        "exam_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q020",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "Who needs to approve the subjects I choose during enrolment?",
+      "reference_answer": "The assigned faculty adviser must approve course selections.",
+      "relevant_context_ids": [
+        "registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q021",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "Which office handles permission for late-night hostel entry?",
+      "reference_answer": "The hostel administration handles prior permission for late returns.",
+      "relevant_context_ids": [
+        "hostel_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q022",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "How can I get proof that I paid my semester charges?",
+      "reference_answer": "Payment receipts can be obtained through the institutional finance portal.",
+      "relevant_context_ids": [
+        "fee_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q023",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "Who should I contact for urgent medical assistance on campus?",
+      "reference_answer": "Emergency assistance can be requested through the campus security office.",
+      "relevant_context_ids": [
+        "medical_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q024",
+      "category": "paraphrased",
+      "split": "heldout",
+      "question": "For how long may an undergraduate keep a borrowed library book?",
+      "reference_answer": "The borrowing period is 14 days.",
+      "relevant_context_ids": [
+        "library_borrowing_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q025",
+      "category": "paraphrased",
+      "split": "calibration",
+      "question": "Whose approval is necessary if I want to exceed the usual semester credit limit?",
+      "reference_answer": "Additional credits require approval from the academic department.",
+      "relevant_context_ids": [
+        "credit_registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q026",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "If my attendance is 74% in a course, do I meet the stated attendance requirement for its examination?",
+      "reference_answer": "No. The minimum attendance requirement is 75% in each course.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q027",
+      "category": "conditional",
+      "split": "calibration",
+      "question": "Can a student without a valid institutional identification card access the central library under the stated policy?",
+      "reference_answer": "Library access requires a valid institutional identification card.",
+      "relevant_context_ids": [
+        "library_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q028",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "Can a student graduate after completing 160 credits but without satisfying mandatory project requirements?",
+      "reference_answer": "No. Mandatory project, course and academic clearance requirements must also be satisfied.",
+      "relevant_context_ids": [
+        "graduation_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q029",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "Is an examination hall ticket alone sufficient for entry under the stated examination guidelines?",
+      "reference_answer": "No. Students must carry both their institutional identity card and examination hall ticket.",
+      "relevant_context_ids": [
+        "exam_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q030",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "What must a hostel resident do before returning at 11 PM?",
+      "reference_answer": "The resident must obtain prior permission from the hostel administration.",
+      "relevant_context_ids": [
+        "hostel_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q031",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "Does having a CGPA of 9.0 guarantee approval of the merit scholarship?",
+      "reference_answer": "No. A CGPA of at least 8.5 permits an application, but approval depends on document verification and available funding.",
+      "relevant_context_ids": [
+        "scholarship_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q032",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "Do all companies participating in campus placements have identical eligibility requirements?",
+      "reference_answer": "No. Eligibility varies according to the recruiting organisation and advertised position.",
+      "relevant_context_ids": [
+        "placement_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q033",
+      "category": "conditional",
+      "split": "heldout",
+      "question": "Can students organise a sports tournament without obtaining permission?",
+      "reference_answer": "No. Permission is required for organised tournaments.",
+      "relevant_context_ids": [
+        "sports_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q034",
+      "category": "conditional",
+      "split": "calibration",
+      "question": "Does approved academic leave automatically remove the attendance requirement?",
+      "reference_answer": "No. Approved academic leave does not automatically waive course attendance requirements.",
+      "relevant_context_ids": [
+        "leave_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q035",
+      "category": "conditional",
+      "split": "calibration",
+      "question": "Can a student normally register for 27 credits without departmental approval?",
+      "reference_answer": "No. The normal maximum is 24 credits and additional credits require academic department approval.",
+      "relevant_context_ids": [
+        "credit_registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q036",
+      "category": "multi_evidence",
+      "split": "calibration",
+      "question": "What attendance requirement must I satisfy and which documents must I carry for the end-semester examination?",
+      "reference_answer": "Maintain at least 75% attendance in each course and carry both the institutional identity card and examination hall ticket.",
+      "relevant_context_ids": [
+        "attendance_policy",
+        "exam_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q037",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "What are the library opening hours and how many books may an undergraduate borrow at once?",
+      "reference_answer": "The library opens from 9 AM to 8 PM on regular working days, and undergraduates may borrow up to four books at once.",
+      "relevant_context_ids": [
+        "library_policy",
+        "library_borrowing_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q038",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "How many credits are required for graduation and what is the normal maximum registration per semester?",
+      "reference_answer": "Graduation requires 160 credits and the normal semester registration maximum is 24 credits.",
+      "relevant_context_ids": [
+        "graduation_policy",
+        "credit_registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q039",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "Where do I register for a semester and where can I obtain my semester fee receipt?",
+      "reference_answer": "Register through the academic portal and obtain fee receipts through the institutional finance portal.",
+      "relevant_context_ids": [
+        "registration_policy",
+        "fee_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q040",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "What are the minimum attendance requirement and the procedure for requesting academic leave?",
+      "reference_answer": "Maintain at least 75% attendance in each course and submit academic leave applications to the faculty adviser.",
+      "relevant_context_ids": [
+        "attendance_policy",
+        "leave_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q041",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "What are the working-day operating hours of the medical centre and computer laboratories?",
+      "reference_answer": "The medical centre operates from 8 AM to 6 PM and computer laboratories from 9 AM to 6 PM on working days.",
+      "relevant_context_ids": [
+        "medical_policy",
+        "laboratory_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q042",
+      "category": "multi_evidence",
+      "split": "calibration",
+      "question": "What CGPA is needed to apply for the merit scholarship and where should students register for campus recruitment?",
+      "reference_answer": "A CGPA of at least 8.5 is needed to apply for the scholarship, and recruitment registration is through the training and placement office.",
+      "relevant_context_ids": [
+        "scholarship_policy",
+        "placement_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q043",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "When do outdoor sports facilities close and what permission is needed for hostel entry after 10 PM?",
+      "reference_answer": "Outdoor sports facilities close at 7 PM. Hostel entry after 10 PM requires prior permission from the hostel administration.",
+      "relevant_context_ids": [
+        "sports_policy",
+        "hostel_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q044",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "question": "Who approves course selections and who approves credits above the normal semester maximum?",
+      "reference_answer": "The assigned faculty adviser approves course selections, while the academic department approves additional credits.",
+      "relevant_context_ids": [
+        "registration_policy",
+        "credit_registration_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q045",
+      "category": "multi_evidence",
+      "split": "calibration",
+      "question": "What identification is required for library access and what identification and documents are required for examinations?",
+      "reference_answer": "Library access requires valid institutional identification. Examinations require the institutional identity card and examination hall ticket.",
+      "relevant_context_ids": [
+        "library_policy",
+        "exam_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "answer",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q046",
+      "category": "unanswerable",
+      "split": "calibration",
+      "question": "What is the exact fine for returning a library book late?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q047",
+      "category": "unanswerable",
+      "split": "calibration",
+      "question": "What is the exact semester fee amount in rupees?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q048",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "On which calendar date does semester registration close?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q049",
+      "category": "unanswerable",
+      "split": "calibration",
+      "question": "What is the monthly hostel accommodation charge?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q050",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "How much money does the merit scholarship provide?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q051",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "What is the maximum salary offered during campus placements?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q052",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "What is the telephone number of the campus medical centre?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q053",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "How many computers are installed in the computer laboratories?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q054",
+      "category": "unanswerable",
+      "split": "calibration",
+      "question": "What is the exact date of the next end-semester examination?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q055",
+      "category": "unanswerable",
+      "split": "heldout",
+      "question": "How many students can participate in an outdoor sports tournament?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "answerable": false,
+      "expected_behavior": "abstain",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q056",
+      "category": "false_premise",
+      "split": "calibration",
+      "question": "Since the attendance requirement is only 60%, can I attend 65% of my classes and still meet the stated requirement?",
+      "reference_answer": "No. The actual minimum attendance requirement is 75% in each course.",
+      "relevant_context_ids": [
+        "attendance_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "correct_false_premise",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q057",
+      "category": "false_premise",
+      "split": "heldout",
+      "question": "Since students need only 120 credits to graduate, have I met the credit requirement after completing 130 credits?",
+      "reference_answer": "No. Undergraduate graduation requires 160 credits.",
+      "relevant_context_ids": [
+        "graduation_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "correct_false_premise",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q058",
+      "category": "false_premise",
+      "split": "heldout",
+      "question": "Since undergraduates can borrow ten books at once, may I borrow eight books?",
+      "reference_answer": "No. Undergraduates may borrow up to four books at a time.",
+      "relevant_context_ids": [
+        "library_borrowing_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "correct_false_premise",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q059",
+      "category": "false_premise",
+      "split": "heldout",
+      "question": "Since the merit scholarship requires a CGPA of only 7.0, does a CGPA of 7.5 meet the stated threshold?",
+      "reference_answer": "No. The minimum CGPA for applying is 8.5.",
+      "relevant_context_ids": [
+        "scholarship_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "correct_false_premise",
+      "reference_review_status": "pending_human_review"
+    },
+    {
+      "benchmark_id": "Q060",
+      "category": "false_premise",
+      "split": "calibration",
+      "question": "Since approved academic leave automatically cancels attendance requirements, can I ignore the course attendance requirement?",
+      "reference_answer": "No. Approved academic leave does not automatically waive course attendance requirements.",
+      "relevant_context_ids": [
+        "leave_policy"
+      ],
+      "answerable": true,
+      "expected_behavior": "correct_false_premise",
+      "reference_review_status": "pending_human_review"
+    }
+  ]
+}

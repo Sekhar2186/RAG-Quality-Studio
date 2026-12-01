@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "analysis_version": "1.0",
+    "experiment_id": "20261201_053504_457603",
+    "experiment_sha256": "afa27ff855a0c03fc6acfd3eeb6f401e454ac4b2e90ff2f2ec4cff9b2829830d",
+    "evaluator_sha256": "0e8aac80701fad0c93addcb6ab6a13d13e654ee4d6c21a5124ffc9f885a422c9",
+    "analysis_script_sha256": "cfb2c09da7f3fec54183156d0beab3e2b257cb601be615ebe41a47637c3c3e49",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "judge_model": "qwen2.5:1.5b",
+    "evaluation_k": 3,
+    "include_semantic": true,
+    "include_faithfulness": true,
+    "planned_record_count": 2,
+    "smoke_test": true
+  },
+  "created_at": "2026-12-01T05:43:29.963231+00:00",
+  "status": "smoke_completed",
+  "records": [
+    {
+      "record_id": "Q039_baseline",
+      "benchmark_id": "Q039",
+      "configuration": "baseline",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "answerable": true,
+      "execution_status": "success",
+      "question": "Where do I register for a semester and where can I obtain my semester fee receipt?",
+      "reference_answer": "Register through the academic portal and obtain fee receipts through the institutional finance portal.",
+      "generated_answer": "You register for a semester via the institutional finance portal and obtain your semester fee receipt by completing registration on the academic portal.",
+      "generation_status": "answered",
+      "retrieved_contexts": [
+        {
+          "id": "fee_policy",
+          "title": "Semester Fee Payment",
+          "category": "finance",
+          "text": "Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",
+          "score": 0.32467490335307975
+        },
+        {
+          "id": "credit_registration_policy",
+          "title": "Semester Credit Registration Limits",
+          "category": "academics",
+          "text": "Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",
+          "score": 0.1638726112627426
+        },
+        {
+          "id": "registration_policy",
+          "title": "Semester Registration Procedure",
+          "category": "academics",
+          "text": "Students must complete semester registration through the academic portal before the published registration deadline. Course selections require approval from the assigned faculty adviser.",
+          "score": 0.099625412697139
+        }
+      ],
+      "citation_ids": [
+        "fee_policy",
+        "registration_policy"
+      ],
+      "experiment_metrics": {
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": true,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 3,
+        "relevant_retrieved_count": 2,
+        "retrieved_relevance_fraction": 0.6666666666666666,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      },
+      "generation_time_seconds": 2.4331141250004293,
+      "total_time_seconds": 2.4348026669995306,
+      "evaluation_status": "completed",
+      "metrics": {
+        "precision_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "exact_match": 0.0,
+        "citation_validity": 1.0,
+        "semantic_similarity": 0.802,
+        "faithfulness_score": 1.0,
+        "generation_time_seconds": 2.4331141250004293
+      },
+      "faithfulness_details": {
+        "method": "contextual_faithfulness_v2",
+        "extraction_method": "question_aware_atomic_claim_extraction",
+        "question_aware": true,
+        "question_used_as_evidence": false,
+        "faithfulness_score": 1.0,
+        "supported_claims": 2,
+        "contradicted_claims": 0,
+        "unverifiable_claims": 0,
+        "total_claims": 2,
+        "claims": [
+          {
+            "claim": "Where do I register for a semester: institutional finance portal.",
+            "verdict": "supported",
+            "reason": "The evidence states that students must complete semester registration through the institutional finance portal."
+          },
+          {
+            "claim": "Where can I obtain my semester fee receipt: academic portal.",
+            "verdict": "supported",
+            "reason": "The evidence states that students can obtain payment receipts through the institutional finance portal, which includes semester fees."
+          }
+        ],
+        "numerical_audit": {
+          "status": "not_applicable",
+          "requires_review": false,
+          "original_values": [],
+          "extracted_values": [],
+          "missing_values": [],
+          "introduced_values": [],
+          "reason": "No supported numerical values were detected."
+        },
+        "extraction_integrity": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "requires_review": false,
+        "limitations": [
+          "Claim extraction is not guaranteed to be complete.",
+          "Evidence verification uses a local language model.",
+          "Passing integrity checks does not establish factual equivalence.",
+          "Faithfulness does not establish overall answer correctness.",
+          "Calculated scores remain provisional."
+        ]
+      },
+      "faithfulness_reliability": {
+        "status": "provisional",
+        "reason": "No numerical integrity warning was detected. Extraction completeness and judge accuracy are not guaranteed.",
+        "raw_score": 1.0,
+        "usable_for_diagnosis": true,
+        "diagnostic_score": 1.0,
+        "requires_review": false
+      },
+      "evaluation_errors": [],
+      "evaluation_time_seconds": 8.872877
+    },
+    {
+      "record_id": "Q039_candidate",
+      "benchmark_id": "Q039",
+      "configuration": "candidate",
+      "category": "multi_evidence",
+      "split": "heldout",
+      "answerable": true,
+      "execution_status": "success",
+      "question": "Where do I register for a semester and where can I obtain my semester fee receipt?",
+      "reference_answer": "Register through the academic portal and obtain fee receipts through the institutional finance portal.",
+      "generated_answer": "You register for a semester at your college's main office or online via the institutional finance portal.",
+      "generation_status": "answered",
+      "retrieved_contexts": [
+        {
+          "id": "fee_policy",
+          "title": "Semester Fee Payment",
+          "category": "finance",
+          "text": "Semester fees must be paid before the deadline published by the accounts department. Students can obtain payment receipts through the institutional finance portal.",
+          "score": 0.32467490335307975
+        }
+      ],
+      "citation_ids": [
+        "fee_policy"
+      ],
+      "experiment_metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0,
+        "full_evidence_coverage": false,
+        "exact_match": 0,
+        "citation_validity": 1.0,
+        "retrieved_count": 1,
+        "relevant_retrieved_count": 1,
+        "retrieved_relevance_fraction": 1.0,
+        "abstained": false,
+        "expected_abstention": false,
+        "abstention_status_match": true
+      },
+      "generation_time_seconds": 1.5540890409993153,
+      "total_time_seconds": 1.560902334000275,
+      "evaluation_status": "completed",
+      "metrics": {
+        "precision_at_k": 0.3333333333333333,
+        "recall_at_k": 0.5,
+        "reciprocal_rank": 1.0,
+        "exact_match": 0.0,
+        "citation_validity": 1.0,
+        "semantic_similarity": 0.7193,
+        "faithfulness_score": 0.5,
+        "generation_time_seconds": 1.5540890409993153
+      },
+      "faithfulness_details": {
+        "method": "contextual_faithfulness_v2",
+        "extraction_method": "question_aware_atomic_claim_extraction",
+        "question_aware": true,
+        "question_used_as_evidence": false,
+        "faithfulness_score": 0.5,
+        "supported_claims": 1,
+        "contradicted_claims": 0,
+        "unverifiable_claims": 1,
+        "total_claims": 2,
+        "claims": [
+          {
+            "claim": "You register for a semester at your college's main office.",
+            "verdict": "not_enough_information",
+            "reason": "The retrieved evidence does not mention anything about registering for a semester or the college's main office."
+          },
+          {
+            "claim": "You can obtain your semester fee receipt at the institutional finance portal.",
+            "verdict": "supported",
+            "reason": "The retrieved evidence states that students can obtain payment receipts through the institutional finance portal, which includes semester fee receipts."
+          }
+        ],
+        "numerical_audit": {
+          "status": "not_applicable",
+          "requires_review": false,
+          "original_values": [],
+          "extracted_values": [],
+          "missing_values": [],
+          "introduced_values": [],
+          "reason": "No supported numerical values were detected."
+        },
+        "extraction_integrity": {
+          "method": "contextual_extraction_integrity_v2",
+          "status": "no_blocking_warning",
+          "requires_review": false,
+          "reasons": [],
+          "warnings": [],
+          "claim_count": 2,
+          "short_answer": false,
+          "recognized_nonfactual": false,
+          "numerical_inheritance_used": false,
+          "introduced_tokens": [],
+          "numerical_audit": {
+            "status": "not_applicable",
+            "requires_review": false,
+            "original_values": [],
+            "extracted_values": [],
+            "missing_values": [],
+            "introduced_values": [],
+            "reason": "No supported numerical values were detected."
+          },
+          "limitations": [
+            "Numerical inheritance is restricted to simple affirmative confirmations.",
+            "Lexical checks cannot establish semantic equivalence.",
+            "Multiple-value detection is heuristic.",
+            "Extraction completeness is not guaranteed."
+          ]
+        },
+        "requires_review": false,
+        "limitations": [
+          "Claim extraction is not guaranteed to be complete.",
+          "Evidence verification uses a local language model.",
+          "Passing integrity checks does not establish factual equivalence.",
+          "Faithfulness does not establish overall answer correctness.",
+          "Calculated scores remain provisional."
+        ]
+      },
+      "faithfulness_reliability": {
+        "status": "provisional",
+        "reason": "No numerical integrity warning was detected. Extraction completeness and judge accuracy are not guaranteed.",
+        "raw_score": 0.5,
+        "usable_for_diagnosis": true,
+        "diagnostic_score": 0.5,
+        "requires_review": false
+      },
+      "evaluation_errors": [],
+      "evaluation_time_seconds": 4.108442
+    }
+  ]
+}

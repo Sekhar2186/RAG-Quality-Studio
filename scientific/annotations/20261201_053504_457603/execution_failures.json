@@ -1,0 +1,122 @@
+{
+  "experiment_id": "20261201_053504_457603",
+  "experiment_sha256": "afa27ff855a0c03fc6acfd3eeb6f401e454ac4b2e90ff2f2ec4cff9b2829830d",
+  "failure_count": 3,
+  "error_distribution": {
+    "missing_citations": 2,
+    "invalid_citations": 1
+  },
+  "records": [
+    {
+      "record_id": "Q024_baseline",
+      "benchmark_id": "Q024",
+      "category": "paraphrased",
+      "split": "heldout",
+      "answerable": true,
+      "question": "For how long may an undergraduate keep a borrowed library book?",
+      "reference_answer": "The borrowing period is 14 days.",
+      "relevant_context_ids": [
+        "library_borrowing_policy"
+      ],
+      "configuration": "baseline",
+      "retrieval_top_k": 3,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "library_borrowing_policy",
+          "title": "Library Book Borrowing Rules",
+          "category": "library",
+          "text": "Undergraduate students may borrow up to four library books at a time for a period of 14 days. Borrowed books must be returned or renewed before the due date.",
+          "score": 0.40545280554672564
+        },
+        {
+          "id": "library_policy",
+          "title": "Central Library Operating Hours",
+          "category": "library",
+          "text": "The central library is open from 9 AM to 8 PM on regular working days. Library access is available to students and faculty members with valid institutional identification cards.",
+          "score": 0.12028236359884785
+        },
+        {
+          "id": "graduation_policy",
+          "title": "Undergraduate Graduation Requirements",
+          "category": "academics",
+          "text": "Undergraduate students must successfully complete 160 credits to qualify for graduation. Students must also satisfy all mandatory course, project and academic clearance requirements.",
+          "score": 0.1027237361234482
+        }
+      ],
+      "retrieval_time_seconds": 0.0021442500001285225,
+      "execution_status": "failed",
+      "error_code": "missing_citations",
+      "error_message": "Answered response contains no citations",
+      "total_time_seconds": 1.5548087500010297
+    },
+    {
+      "record_id": "Q051_candidate",
+      "benchmark_id": "Q051",
+      "category": "unanswerable",
+      "split": "heldout",
+      "answerable": false,
+      "question": "What is the maximum salary offered during campus placements?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "configuration": "candidate",
+      "retrieval_top_k": 1,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "medical_policy",
+          "title": "Campus Medical Services",
+          "category": "healthcare",
+          "text": "The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",
+          "score": 0.19630119157559034
+        }
+      ],
+      "retrieval_time_seconds": 0.0025263330007874174,
+      "execution_status": "failed",
+      "error_code": "invalid_citations",
+      "error_message": "Model cited evidence that was not retrieved",
+      "total_time_seconds": 0.4165804170006595
+    },
+    {
+      "record_id": "Q051_baseline",
+      "benchmark_id": "Q051",
+      "category": "unanswerable",
+      "split": "heldout",
+      "answerable": false,
+      "question": "What is the maximum salary offered during campus placements?",
+      "reference_answer": "The available college policies do not provide sufficient information to answer this question.",
+      "relevant_context_ids": [],
+      "configuration": "baseline",
+      "retrieval_top_k": 3,
+      "evaluation_k": 3,
+      "retrieved_contexts": [
+        {
+          "id": "medical_policy",
+          "title": "Campus Medical Services",
+          "category": "healthcare",
+          "text": "The campus medical centre provides basic healthcare services from 8 AM to 6 PM on working days. Emergency assistance can be requested through the campus security office.",
+          "score": 0.19630119157559034
+        },
+        {
+          "id": "placement_policy",
+          "title": "Campus Placement Registration",
+          "category": "careers",
+          "text": "Students interested in campus recruitment must register with the training and placement office. Eligibility requirements vary according to the recruiting organisation and the advertised position.",
+          "score": 0.1615327526374345
+        },
+        {
+          "id": "credit_registration_policy",
+          "title": "Semester Credit Registration Limits",
+          "category": "academics",
+          "text": "Students may normally register for a maximum of 24 academic credits in a semester. Additional credits require approval from the academic department.",
+          "score": 0.13589853570537128
+        }
+      ],
+      "retrieval_time_seconds": 0.001873207998869475,
+      "execution_status": "failed",
+      "error_code": "missing_citations",
+      "error_message": "Answered response contains no citations",
+      "total_time_seconds": 0.8802424169989536
+    }
+  ]
+}
