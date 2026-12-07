@@ -193,16 +193,16 @@ export default function OptimizationPage() {
       : null;
 
   return (
-    <main className="mx-auto max-w-7xl space-y-8 p-6">
+    <main className="space-y-8">
       <header>
         <div className="flex items-center gap-3">
-          <BarChart3 className="h-8 w-8 text-slate-900" />
-          <h1 className="text-3xl font-bold text-gray-900">
+          <BarChart3 className="h-7 w-7 text-slate-900" />
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
             RAG Optimization Studio
           </h1>
         </div>
 
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">
           Compare saved RAG evaluations, identify tradeoffs,
           and select promising retrieval configurations.
         </p>
@@ -217,16 +217,16 @@ export default function OptimizationPage() {
         </div>
       )}
 
-      <section className="rounded-xl border bg-white p-6 shadow-sm">
+      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-semibold">
+          <h2 className="text-lg font-semibold text-slate-900">
             Select Evaluation Runs
           </h2>
 
           <button
             onClick={() => void loadData()}
             disabled={loading || comparing}
-            className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
           >
             <RefreshCw className="h-4 w-4" />
             Refresh

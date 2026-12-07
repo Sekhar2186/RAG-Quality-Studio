@@ -306,17 +306,17 @@ export default function RelevancePage() {
 
 
   return (
-    <main className="mx-auto max-w-7xl space-y-8 p-6">
-      <header className="space-y-2">
+    <main className="space-y-8">
+      <header>
         <div className="flex items-center gap-3">
-          <BookOpen className="h-8 w-8 text-slate-900" />
+          <BookOpen className="h-7 w-7 text-slate-900" />
 
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
             Retrieval Relevance Labeling
           </h1>
         </div>
 
-        <p className="text-gray-600">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">
           Review document chunks and create human
           relevance labels for your RAG benchmark.
         </p>

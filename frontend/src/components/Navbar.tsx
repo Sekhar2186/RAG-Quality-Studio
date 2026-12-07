@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   Activity,
@@ -171,11 +171,45 @@ function isItemActive(pathname: string, href: string) {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [status, setStatus] =
     useState<ConnectionStatus>("checking");
   const navRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const allItems = useMemo(
+    () =>
+      navigation.flatMap((section) =>
+        section.items.map((item) => ({
+          ...item,
+          section: section.label,
+        }))
+      ),
+    []
+  );
+
+  const activeItem = useMemo(
+    () =>
+      allItems.find((item) =>
+        isItemActive(pathname, item.href)
+      ),
+    [allItems, pathname]
+  );
+
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return allItems;
+    return allItems.filter(
+      (item) =>
+        item.name.toLowerCase().includes(q) ||
+        item.section.toLowerCase().includes(q)
+    );
+  }, [allItems, query]);
 
   async function checkConnection() {
     setStatus("checking");
@@ -215,46 +249,87 @@ export default function Navbar() {
       }
     }
 
-    function handleEscape(event: KeyboardEvent) {
+    function handleKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpenMenu(null);
+        setMobileOpen(false);
+        setQuery("");
+        setSelectedIndex(0);
+        setPaletteOpen((current) => !current);
+        return;
+      }
+
       if (event.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setPaletteOpen(false);
       }
     }
 
     document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.removeEventListener(
         "mousedown",
         handleClickOutside
       );
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (paletteOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [paletteOpen]);
+
+  function openPalette() {
+    setOpenMenu(null);
+    setMobileOpen(false);
+    setQuery("");
+    setSelectedIndex(0);
+    setPaletteOpen(true);
+  }
+
+  function navigateTo(href: string) {
+    setPaletteOpen(false);
+    setOpenMenu(null);
+    setMobileOpen(false);
+    router.push(href);
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] xl:px-8">
-        <Link
-          href="/"
-          onClick={() => {
-            setOpenMenu(null);
-            setMobileOpen(false);
-          }}
-          className="flex shrink-0 items-center gap-2.5 lg:justify-self-start"
-        >
-          <div className="rounded-lg bg-slate-900 p-2 text-white">
-            <BrainCircuit className="h-5 w-5" />
-          </div>
+        <div className="flex shrink-0 items-center gap-2.5 lg:justify-self-start">
+          <Link
+            href="/"
+            onClick={() => {
+              setOpenMenu(null);
+              setMobileOpen(false);
+            }}
+            className="flex items-center gap-2.5"
+          >
+            <div className="rounded-lg bg-slate-900 p-2 text-white">
+              <BrainCircuit className="h-5 w-5" />
+            </div>
 
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-slate-900">
+            <span className="text-sm font-semibold text-slate-900">
               RAG Quality Studio
-            </p>
-          </div>
-        </Link>
+            </span>
+          </Link>
+
+          {activeItem && (
+            <div className="hidden items-center gap-2 xl:flex">
+              <span className="text-slate-300">/</span>
+              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                {activeItem.name}
+              </span>
+            </div>
+          )}
+        </div>
 
         <nav
           ref={navRef}
@@ -329,6 +404,20 @@ export default function Navbar() {
           </nav>
 
         <div className="flex items-center gap-2 lg:justify-self-end">
+          <button
+            type="button"
+            onClick={openPalette}
+            title="Quick jump (⌘K)"
+            aria-label="Quick jump to page"
+            className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 sm:flex"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Jump</span>
+            <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+              ⌘K
+            </kbd>
+          </button>
+
           <div
             role="status"
             className="hidden items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 sm:flex"
@@ -442,6 +531,111 @@ export default function Navbar() {
               </div>
             ))}
           </nav>
+        </div>
+      )}
+
+      {paletteOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick jump navigation"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/40 px-4 pt-20 backdrop-blur-xs"
+          onClick={() => setPaletteOpen(false)}
+        >
+          <div
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
+              <Search className="h-4 w-4 shrink-0 text-slate-400" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setSelectedIndex(0);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowDown") {
+                    event.preventDefault();
+                    setSelectedIndex((current) =>
+                      filteredItems.length === 0
+                        ? 0
+                        : (current + 1) % filteredItems.length
+                    );
+                  } else if (event.key === "ArrowUp") {
+                    event.preventDefault();
+                    setSelectedIndex((current) =>
+                      filteredItems.length === 0
+                        ? 0
+                        : (current - 1 + filteredItems.length) %
+                          filteredItems.length
+                    );
+                  } else if (
+                    event.key === "Enter" &&
+                    filteredItems[selectedIndex]
+                  ) {
+                    event.preventDefault();
+                    navigateTo(filteredItems[selectedIndex].href);
+                  }
+                }}
+                placeholder="Jump to page or section..."
+                className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(false)}
+                className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] font-medium text-slate-500 hover:bg-slate-100"
+              >
+                Esc
+              </button>
+            </div>
+
+            <div className="max-h-80 overflow-y-auto p-2">
+              {filteredItems.length === 0 ? (
+                <p className="px-3 py-6 text-center text-sm text-slate-500">
+                  No matching pages found.
+                </p>
+              ) : (
+                filteredItems.map((item, index) => {
+                  const Icon = item.icon;
+                  const active = isItemActive(pathname, item.href);
+                  const highlighted = index === selectedIndex;
+
+                  return (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onMouseEnter={() => setSelectedIndex(index)}
+                      onClick={() => navigateTo(item.href)}
+                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                        highlighted
+                          ? "bg-slate-900 text-white"
+                          : "text-slate-700 hover:bg-slate-100"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3 font-medium">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span>{item.name}</span>
+                      </span>
+
+                      <span
+                        className={`text-xs ${
+                          highlighted
+                            ? "text-slate-300"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        {active ? "Current · " : ""}
+                        {item.section}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
         </div>
       )}
     </header>

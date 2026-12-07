@@ -574,19 +574,19 @@ export default function LiveEvaluationsPage() {
   // ----------------------------------------
 
   return (
-    <main className="mx-auto max-w-7xl space-y-8 p-6">
+    <main className="space-y-8">
       {/* HEADER */}
 
       <header className="space-y-3">
         <div className="flex items-center gap-3">
-          <BrainCircuit className="h-8 w-8 text-slate-900" />
+          <BrainCircuit className="h-7 w-7 text-slate-900" />
 
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
             Live RAG Evaluation
           </h1>
         </div>
 
-        <p className="text-gray-600">
+        <p className="max-w-3xl text-sm leading-6 text-slate-500">
           Evaluate locally generated RAG answers
           with retrieval metrics, semantic
           similarity, faithfulness, and automatic
