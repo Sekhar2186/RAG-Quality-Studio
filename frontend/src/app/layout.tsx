@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import Sidebar from "@/components/Sidebar";
-import StudioHeader from "@/components/layout/StudioHeader";
 
 import {
   AssessmentProvider,
@@ -28,16 +27,12 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <AssessmentProvider>
-          <div className="min-h-screen lg:flex">
+          <div className="min-h-screen flex flex-col">
             <Sidebar />
 
-            <div className="min-w-0 flex-1">
-              <StudioHeader />
-
-              <main className="mx-auto min-h-[calc(100vh-64px)] max-w-[1800px] p-4 md:p-6 xl:p-8">
-                {children}
-              </main>
-            </div>
+            <main className="mx-auto w-full min-h-[calc(100vh-64px)] max-w-[1800px] flex-1 p-4 md:p-6 xl:p-8">
+              {children}
+            </main>
           </div>
         </AssessmentProvider>
       </body>
