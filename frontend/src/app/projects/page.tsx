@@ -3,8 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { api, Project } from "@/lib/api";
+import { useToast } from "@/context/ToastContext";
 
 export default function ProjectsPage() {
+  const toast = useToast();
   const [projects, setProjects] = useState<Project[]>([]);
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -33,10 +35,12 @@ export default function ProjectsPage() {
 
       setName("");
       setDescription("");
+      toast.success("Project created.");
 
       await loadProjects();
     } catch {
       setError("Failed to create project.");
+      toast.error("Failed to create project.");
     }
   }
 

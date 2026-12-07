@@ -26,6 +26,7 @@ import type {
 import {
   useAssessments,
 } from "@/context/AssessmentContext";
+import { useToast } from "@/context/ToastContext";
 
 import RunSelector from "@/components/ui/RunSelector";
 
@@ -102,6 +103,7 @@ export default function ReadinessPage() {
   const { readiness, setReadiness } =
     useAssessments();
 
+  const toast = useToast();
   const [projects, setProjects] =
     useState<Project[]>([]);
 
@@ -124,6 +126,67 @@ export default function ReadinessPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [customProfiles, setCustomProfiles] = useState<
+    ReadinessPolicy[]
+  >([]);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(
+        "rag_readiness_profiles"
+      );
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setCustomProfiles(parsed);
+        }
+      }
+    } catch {
+      // Ignore malformed localStorage
+    }
+  }, []);
+
+  function saveCustomProfile() {
+    const next = [
+      ...customProfiles.filter(
+        (p) => p.policy_name !== policy.policy_name
+      ),
+      structuredClone(policy),
+    ];
+    setCustomProfiles(next);
+    try {
+      window.localStorage.setItem(
+        "rag_readiness_profiles",
+        JSON.stringify(next)
+      );
+    } catch {
+      // Ignore quota errors
+    }
+    toast.success(`Saved profile "${policy.policy_name}"`);
+  }
+
+  async function copyReadinessMarkdown() {
+    if (!readiness) return;
+    const lines = [
+      `# Deployment Readiness: ${readiness.policy.policy_name}`,
+      `- **Run ID:** ${readiness.run_id}`,
+      `- **Verdict:** ${readiness.verdict.readiness_verdict.toUpperCase()}`,
+      `- **Production Safety Certified:** ${readiness.verdict.production_safety_certified ? "Yes" : "No"}`,
+      `- **Summary:** ${readiness.verdict.explanation}`,
+      "",
+      "## Quality Gates",
+      ...readiness.quality_gates.gates.map(
+        (gate) =>
+          `- **${label(gate.metric)}:** ${percentage(gate.actual_mean)} (threshold ${percentage(gate.threshold)}) — ${gate.status.toUpperCase()}`
+      ),
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join("\n"));
+      toast.success("Readiness summary copied as Markdown.");
+    } catch {
+      toast.error("Unable to copy to clipboard.");
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -290,33 +353,82 @@ export default function ReadinessPage() {
                 onRunChange={setRunId}
               />
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   className="studio-button-secondary"
-                  onClick={() =>
-                    setPolicy(
-                      structuredClone(defaultPolicy)
-                    )
-                  }
+                  onClick={() => {
+                    setPolicy(structuredClone(defaultPolicy));
+                    toast.info("Loaded Strict Production profile.");
+                  }}
                 >
-                  Standard policy
+                  Strict Production
                 </button>
 
                 <button
                   type="button"
                   className="studio-button-secondary"
-                  onClick={() =>
+                  onClick={() => {
                     setPolicy({
                       ...structuredClone(defaultPolicy),
-                      policy_name:
-                        "Synthetic Demonstration Policy",
+                      policy_name: "Internal Prototype Policy",
+                      minimum_trace_count: 10,
+                      minimum_unique_questions: 10,
+                      maximum_critical_failure_rate: 0.1,
+                      require_human_review: false,
+                      metric_requirements:
+                        defaultPolicy.metric_requirements.map(
+                          (m) => ({
+                            ...m,
+                            threshold: Math.max(0.65, m.threshold - 0.15),
+                          })
+                        ),
+                    });
+                    toast.info("Loaded Internal Prototype profile.");
+                  }}
+                >
+                  Internal Prototype
+                </button>
+
+                <button
+                  type="button"
+                  className="studio-button-secondary"
+                  onClick={() => {
+                    setPolicy({
+                      ...structuredClone(defaultPolicy),
+                      policy_name: "Fast Experiment Policy",
                       minimum_trace_count: 6,
                       minimum_unique_questions: 6,
-                    })
-                  }
+                      minimum_diagnosis_coverage: 0.7,
+                      maximum_critical_failure_rate: 0.2,
+                      require_human_review: false,
+                    });
+                    toast.info("Loaded Fast Experiment profile.");
+                  }}
                 >
-                  Six-trace demo policy
+                  Fast Experiment
+                </button>
+
+                {customProfiles.map((saved) => (
+                  <button
+                    key={saved.policy_name}
+                    type="button"
+                    className="studio-button-secondary"
+                    onClick={() => {
+                      setPolicy(structuredClone(saved));
+                      toast.info(`Loaded "${saved.policy_name}"`);
+                    }}
+                  >
+                    {saved.policy_name}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  className="studio-button-secondary"
+                  onClick={saveCustomProfile}
+                >
+                  Save as profile
                 </button>
               </div>
 
@@ -995,17 +1107,27 @@ export default function ReadinessPage() {
           </Panel>
 
           <Panel title="Export readiness assessment">
-            <button
-              className="studio-button-primary"
-              onClick={() =>
-                downloadJSON(
-                  `readiness-run-${readiness.run_id}.json`,
-                  readiness
-                )
-              }
-            >
-              Download assessment JSON
-            </button>
+            <div className="flex flex-wrap gap-3">
+              <button
+                className="studio-button-primary"
+                onClick={() =>
+                  downloadJSON(
+                    `readiness-run-${readiness.run_id}.json`,
+                    readiness
+                  )
+                }
+              >
+                Download assessment JSON
+              </button>
+
+              <button
+                type="button"
+                className="studio-button-secondary"
+                onClick={() => void copyReadinessMarkdown()}
+              >
+                Copy Markdown summary
+              </button>
+            </div>
 
             <div className="mt-4">
               <EvidenceDetails

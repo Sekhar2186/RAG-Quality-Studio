@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import Link from "next/link";
 
 import {
   Activity,
@@ -403,8 +404,22 @@ export default function LiveEvaluationsPage() {
 
   const [loading, setLoading] = useState(true);
   const [running, setRunning] = useState(false);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [selectedForCompare, setSelectedForCompare] =
+    useState<number[]>([]);
   const [viewLoading, setViewLoading] =
     useState(false);
+
+  useEffect(() => {
+    if (!running) {
+      setElapsedSeconds(0);
+      return;
+    }
+    const interval = window.setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [running]);
 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -751,6 +766,48 @@ export default function LiveEvaluationsPage() {
             loaded automatically.
           </p>
         </div>
+
+        {running && (
+          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+            <div className="mb-3 flex items-center justify-between text-xs">
+              <span className="font-semibold text-slate-900">
+                Running live evaluation pipeline...
+              </span>
+              <span className="font-mono text-slate-500">
+                {elapsedSeconds}s elapsed
+              </span>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-4">
+              {[
+                "1. Retrieving chunks",
+                "2. Generating answers",
+                "3. Scoring faithfulness",
+                "4. Diagnosing failures",
+              ].map((stepLabel, idx) => {
+                const activeStage = Math.min(
+                  3,
+                  Math.floor(elapsedSeconds / 4)
+                );
+                const done = idx < activeStage;
+                const current = idx === activeStage;
+                return (
+                  <div
+                    key={stepLabel}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${
+                      current
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : done
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                          : "border-slate-200 bg-slate-50 text-slate-500"
+                    }`}
+                  >
+                    {stepLabel}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* EVALUATION HISTORY */}
@@ -761,15 +818,38 @@ export default function LiveEvaluationsPage() {
             Live Evaluation History
           </h2>
 
-          <button
-            type="button"
-            onClick={() => void loadData()}
-            disabled={running || loading}
-            className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
-          >
-            <RefreshCw className="h-4 w-4" />
-            Refresh
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {selectedForCompare.length === 2 && (() => {
+              const first = runs.find(
+                (r) => r.id === selectedForCompare[0]
+              );
+              const query = new URLSearchParams({
+                runs: selectedForCompare.join(","),
+                ...(first
+                  ? { datasetId: String(first.dataset_id) }
+                  : {}),
+              }).toString();
+
+              return (
+                <Link
+                  href={`/optimization?${query}`}
+                  className="rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                >
+                  Compare Selected (2) →
+                </Link>
+              );
+            })()}
+
+            <button
+              type="button"
+              onClick={() => void loadData()}
+              disabled={running || loading}
+              className="flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {loading ? (
@@ -783,8 +863,11 @@ export default function LiveEvaluationsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b bg-gray-50">
+              <thead className="border-b bg-slate-50">
                 <tr>
+                  <th className="w-10 p-3">
+                    <span className="sr-only">Compare</span>
+                  </th>
                   <th className="p-3">Run</th>
                   <th className="p-3">Dataset</th>
                   <th className="p-3">Model</th>
@@ -805,12 +888,28 @@ export default function LiveEvaluationsPage() {
                 {runs.map((run) => (
                   <tr
                     key={run.id}
-                    className={`border-b hover:bg-gray-50 ${
+                    className={`border-b hover:bg-slate-50 ${
                       selectedRun?.id === run.id
-                        ? "bg-blue-50"
+                        ? "bg-slate-100"
                         : ""
                     }`}
                   >
+                    <td className="p-3">
+                      <input
+                        type="checkbox"
+                        aria-label={`Select run ${run.id} for comparison`}
+                        checked={selectedForCompare.includes(run.id)}
+                        onChange={(event) => {
+                          setSelectedForCompare((prev) => {
+                            if (event.target.checked) {
+                              return [...prev.slice(-1), run.id];
+                            }
+                            return prev.filter((id) => id !== run.id);
+                          });
+                        }}
+                        className="h-4 w-4 accent-slate-900"
+                      />
+                    </td>
                     <td className="p-3 font-semibold">
                       #{run.id}
                     </td>
@@ -899,10 +998,77 @@ export default function LiveEvaluationsPage() {
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-100 px-3 py-2 text-xs font-semibold text-blue-800">
+            <span className="rounded-full bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-800">
               Saved Evaluation
             </span>
           </div>
+
+          {/* TOKEN & CONTEXT FOOTPRINT */}
+
+          {selectedRun.results.length > 0 && (() => {
+            const totalContextWords = selectedRun.results.reduce(
+              (acc, r) =>
+                acc +
+                r.retrieved_contexts.reduce(
+                  (cAcc, ctx) =>
+                    cAcc + (ctx.text?.split(/\s+/).filter(Boolean).length ?? 0),
+                  0
+                ),
+              0
+            );
+            const totalAnswerWords = selectedRun.results.reduce(
+              (acc, r) =>
+                acc +
+                (r.generated_answer?.split(/\s+/).filter(Boolean).length ?? 0),
+              0
+            );
+            const avgContextTokens = Math.round(
+              (totalContextWords / selectedRun.results.length) * 1.3
+            );
+            const avgAnswerTokens = Math.round(
+              (totalAnswerWords / selectedRun.results.length) * 1.3
+            );
+
+            return (
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-medium text-slate-500">
+                    Avg Context Footprint
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-900">
+                    ~{avgContextTokens} tokens
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Per question retrieved input
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-medium text-slate-500">
+                    Avg Answer Length
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-900">
+                    ~{avgAnswerTokens} tokens
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Per generated response
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <p className="text-xs font-medium text-slate-500">
+                    Est. Run Token Volume
+                  </p>
+                  <p className="mt-1 text-xl font-semibold text-slate-900">
+                    ~{(avgContextTokens + avgAnswerTokens) * selectedRun.results.length}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Across {selectedRun.results.length} questions
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* EXISTING RETRIEVAL METRICS */}
 
@@ -914,7 +1080,7 @@ export default function LiveEvaluationsPage() {
 
           <section>
             <div className="mb-4 flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-blue-600" />
+              <Sparkles className="h-5 w-5 text-slate-900" />
 
               <h3 className="text-xl font-semibold">
                 Advanced Answer Quality

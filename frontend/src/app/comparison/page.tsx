@@ -22,6 +22,7 @@ import type {
 import {
   useAssessments,
 } from "@/context/AssessmentContext";
+import { useToast } from "@/context/ToastContext";
 
 import RunSelector from "@/components/ui/RunSelector";
 
@@ -49,6 +50,7 @@ import {
 export default function ComparisonPage() {
   const { comparison, setComparison } =
     useAssessments();
+  const toast = useToast();
 
   const [projects, setProjects] =
     useState<Project[]>([]);
@@ -292,8 +294,86 @@ export default function ComparisonPage() {
         />
       )}
 
-      {comparison && verdict && (
+      {comparison && verdict && (() => {
+        const regressions = Object.entries(metricSummary)
+          .map(([metric, raw]) => {
+            const data = asRecord(raw);
+            const baseline =
+              data.baseline_mean ?? data.baseline_value;
+            const optimized =
+              data.optimized_mean ?? data.optimized_value;
+            if (
+              metric === "generation_time_seconds" ||
+              typeof baseline !== "number" ||
+              typeof optimized !== "number"
+            ) {
+              return null;
+            }
+            const delta = optimized - baseline;
+            if (delta < -0.05) {
+              return { metric, baseline, optimized, delta };
+            }
+            return null;
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null);
+
+        async function copyComparisonMarkdown() {
+          if (!comparison || !verdict) return;
+          const lines = [
+            `# Version Comparison: Baseline #${comparison.baseline_run_id} → Optimized #${comparison.optimized_run_id}`,
+            `- **Verdict:** ${verdict.verdict}`,
+            `- **Matched pairs:** ${comparison.matching.matched_count}`,
+            `- **Explanation:** ${verdict.explanation}`,
+            "",
+            ...(regressions.length > 0
+              ? [
+                  "## Regression Alerts (>5% drop)",
+                  ...regressions.map(
+                    (r) =>
+                      `- **${label(r.metric)}:** ${percentage(r.baseline)} → ${percentage(r.optimized)} (${percentage(r.delta)})`
+                  ),
+                  "",
+                ]
+              : []),
+            "## Metric Comparison",
+            ...Object.entries(metricSummary).map(([m, raw]) => {
+              const data = asRecord(raw);
+              const b = data.baseline_mean ?? data.baseline_value;
+              const o = data.optimized_mean ?? data.optimized_value;
+              return `- **${label(m)}:** ${typeof b === "number" ? b.toFixed(3) : "-"} → ${typeof o === "number" ? o.toFixed(3) : "-"}`;
+            }),
+          ];
+          try {
+            await navigator.clipboard.writeText(lines.join("\n"));
+            toast.success("Comparison summary copied as Markdown.");
+          } catch {
+            toast.error("Unable to copy to clipboard.");
+          }
+        }
+
+        return (
         <>
+          {regressions.length > 0 && (
+            <div
+              role="alert"
+              className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+            >
+              <p className="font-semibold">
+                Regression Alert: {regressions.length}{" "}
+                {regressions.length === 1 ? "metric" : "metrics"} dropped by
+                more than 5%
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-amber-800">
+                {regressions.map((r) => (
+                  <li key={r.metric}>
+                    <span className="font-medium">{label(r.metric)}</span>:{" "}
+                    {percentage(r.baseline)} → {percentage(r.optimized)} (
+                    {percentage(r.delta)})
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Panel
             title="Optimization verdict"
             description={`Baseline #${comparison.baseline_run_id} → Optimized #${comparison.optimized_run_id}`}
@@ -561,6 +641,14 @@ export default function ComparisonPage() {
                 Export comparison
               </button>
 
+              <button
+                type="button"
+                className="studio-button-secondary"
+                onClick={() => void copyComparisonMarkdown()}
+              >
+                Copy Markdown summary
+              </button>
+
               <Link
                 href="/readiness"
                 className="studio-button-primary"
@@ -570,7 +658,8 @@ export default function ComparisonPage() {
             </div>
           </Panel>
         </>
-      )}
+        );
+      })()}
     </div>
   );
 }

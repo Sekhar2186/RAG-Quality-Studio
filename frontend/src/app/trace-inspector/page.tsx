@@ -15,6 +15,7 @@ import {
 import {
   externalApi,
 } from "@/lib/api";
+import GroundingHighlighter from "@/components/ui/GroundingHighlighter";
 
 import type {
   ExternalRunDetail,
@@ -230,6 +231,19 @@ function TraceInspectorContent() {
           />
         ))}
       </div>
+
+      {trace && (
+        <GroundingHighlighter
+          answer={trace.generated_answer ?? ""}
+          contexts={(trace.retrieved_contexts ?? []).map(
+            (ctx, idx) => ({
+              title: ctx.id || `Chunk ${idx + 1}`,
+              text: ctx.text ?? "",
+              score: ctx.score,
+            })
+          )}
+        />
+      )}
 
       <Panel
         title="Retrieved evidence"

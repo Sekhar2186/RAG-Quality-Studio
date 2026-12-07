@@ -337,6 +337,116 @@ export default function Dashboard() {
         )}
       </Panel>
 
+      {data.evaluations.length > 0 && (
+        <Panel
+          title="Quality trend"
+          description="Recent dataset evaluation runs (Precision@K, Recall@K, Exact Match)"
+        >
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-slate-900" />
+                  Precision@K
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-slate-600" />
+                  Recall@K
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-slate-400" />
+                  Exact Match
+                </span>
+              </div>
+
+              <Link
+                href="/evaluations"
+                className="text-xs font-medium text-slate-700 hover:text-slate-950"
+              >
+                View all runs →
+              </Link>
+            </div>
+
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {data.evaluations.slice(0, 6).map((run) => {
+                const precision = Math.round(
+                  (run.summary?.precision_at_k ?? 0) * 100
+                );
+                const recall = Math.round(
+                  (run.summary?.recall_at_k ?? 0) * 100
+                );
+                const exact = Math.round(
+                  (run.summary?.exact_match ?? 0) * 100
+                );
+
+                return (
+                  <div
+                    key={run.id}
+                    className="rounded-xl border border-slate-200 p-4"
+                  >
+                    <div className="mb-3 flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-900">
+                        Run #{run.id}
+                      </span>
+                      <span className="text-slate-500">
+                        {formatDate(run.created_at)}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 text-slate-500">
+                          Precision
+                        </span>
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-slate-900"
+                            style={{ width: `${precision}%` }}
+                          />
+                        </div>
+                        <span className="w-9 text-right font-medium text-slate-700">
+                          {precision}%
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 text-slate-500">
+                          Recall
+                        </span>
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-slate-600"
+                            style={{ width: `${recall}%` }}
+                          />
+                        </div>
+                        <span className="w-9 text-right font-medium text-slate-700">
+                          {recall}%
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span className="w-20 text-slate-500">
+                          Exact Match
+                        </span>
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-slate-400"
+                            style={{ width: `${exact}%` }}
+                          />
+                        </div>
+                        <span className="w-9 text-right font-medium text-slate-700">
+                          {exact}%
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Panel>
+      )}
+
       <Panel
         title="Quick actions"
         description="Independent evaluation workflow"

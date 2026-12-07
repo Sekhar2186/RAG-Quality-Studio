@@ -66,19 +66,43 @@ export default function OptimizationPage() {
       setDatasets(datasetList);
       setRuns(runList);
 
+      const params =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search)
+          : null;
+      const paramDatasetId = params?.get("datasetId")
+        ? Number(params.get("datasetId"))
+        : null;
+      const paramRunIds = params?.get("runs")
+        ? params
+            .get("runs")!
+            .split(",")
+            .map((v) => Number(v))
+            .filter((v) => !Number.isNaN(v))
+        : [];
+
       const nextDatasetId =
-        datasetId !== null &&
-        datasetList.some((item) => item.id === datasetId)
-          ? datasetId
-          : datasetList[0]?.id ?? null;
+        paramDatasetId !== null &&
+        datasetList.some((item) => item.id === paramDatasetId)
+          ? paramDatasetId
+          : datasetId !== null &&
+              datasetList.some((item) => item.id === datasetId)
+            ? datasetId
+            : datasetList[0]?.id ?? null;
 
       setDatasetId(nextDatasetId);
 
+      const datasetRuns = runList
+        .filter((run) => run.dataset_id === nextDatasetId)
+        .sort((a, b) => b.id - a.id)
+        .map((run) => run.id);
+
+      const validParamRuns = paramRunIds.filter((id) =>
+        datasetRuns.includes(id)
+      );
+
       setSelectedIds(
-        runList
-          .filter((run) => run.dataset_id === nextDatasetId)
-          .sort((a, b) => b.id - a.id)
-          .map((run) => run.id)
+        validParamRuns.length > 0 ? validParamRuns : datasetRuns
       );
 
       setComparison(null);

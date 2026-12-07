@@ -19,6 +19,7 @@ import type {
   RAGDiagnosis,
   FaithfulnessClaim,
 } from "@/lib/api";
+import GroundingHighlighter from "@/components/ui/GroundingHighlighter";
 
 interface Props {
   results: LiveEvaluationResult[];
@@ -518,6 +519,22 @@ export default function LiveQuestionAnalysis({
                   original evidence.
                 </p>
               </section>
+
+              {/* SIDE-BY-SIDE GROUNDING */}
+
+              <GroundingHighlighter
+                answer={result.generated_answer ?? ""}
+                contexts={result.retrieved_contexts.map(
+                  (ctx, idx) => ({
+                    title:
+                      ctx.id ??
+                      ctx.vector_id ??
+                      `Chunk ${idx + 1}`,
+                    text: ctx.text ?? "",
+                    score: ctx.similarity,
+                  })
+                )}
+              />
 
               {/* RETRIEVED EVIDENCE */}
 
