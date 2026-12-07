@@ -108,7 +108,7 @@ export default function DownloadOptimizationReport({
           datasetId === null ||
           runIds.length === 0
         }
-        className="flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {downloading ? (
           <Loader2 className="h-5 w-5 animate-spin" />

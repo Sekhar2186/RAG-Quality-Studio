@@ -169,7 +169,7 @@ function isItemActive(pathname: string, href: string) {
   );
 }
 
-export default function Sidebar() {
+export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
@@ -236,32 +236,31 @@ export default function Sidebar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4 md:px-6 xl:px-8">
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            onClick={() => {
-              setOpenMenu(null);
-              setMobileOpen(false);
-            }}
-            className="flex items-center gap-2.5 shrink-0"
-          >
-            <div className="rounded-lg bg-slate-900 p-2 text-white">
-              <BrainCircuit className="h-5 w-5" />
-            </div>
+      <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between gap-4 px-4 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] xl:px-8">
+        <Link
+          href="/"
+          onClick={() => {
+            setOpenMenu(null);
+            setMobileOpen(false);
+          }}
+          className="flex shrink-0 items-center gap-2.5 lg:justify-self-start"
+        >
+          <div className="rounded-lg bg-slate-900 p-2 text-white">
+            <BrainCircuit className="h-5 w-5" />
+          </div>
 
-            <div className="leading-tight">
-              <p className="text-sm font-semibold text-slate-900">
-                RAG Quality Studio
-              </p>
-            </div>
-          </Link>
+          <div className="leading-tight">
+            <p className="text-sm font-semibold text-slate-900">
+              RAG Quality Studio
+            </p>
+          </div>
+        </Link>
 
-          <nav
-            ref={navRef}
-            aria-label="Main navigation"
-            className="hidden items-center gap-1 lg:flex"
-          >
+        <nav
+          ref={navRef}
+          aria-label="Main navigation"
+          className="hidden items-center gap-1 lg:flex lg:justify-self-center"
+        >
             {navigation.map((section) => {
               const sectionActive = section.items.some((item) =>
                 isItemActive(pathname, item.href)
@@ -328,9 +327,8 @@ export default function Sidebar() {
               );
             })}
           </nav>
-        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:justify-self-end">
           <div
             role="status"
             className="hidden items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 sm:flex"

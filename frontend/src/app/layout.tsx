@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import Sidebar from "@/components/Sidebar";
+import Navbar from "@/components/Navbar";
 
 import {
   AssessmentProvider,
@@ -28,7 +28,7 @@ export default function RootLayout({
       <body>
         <AssessmentProvider>
           <div className="min-h-screen flex flex-col">
-            <Sidebar />
+            <Navbar />
 
             <main className="mx-auto w-full min-h-[calc(100vh-64px)] max-w-[1800px] flex-1 p-4 md:p-6 xl:p-8">
               {children}
