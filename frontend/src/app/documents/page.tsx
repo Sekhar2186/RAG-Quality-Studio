@@ -344,7 +344,7 @@ export default function DocumentsPage() {
                         <div className="flex gap-4">
                           <button
                             disabled={busy}
-                            className="text-indigo-600"
+                            className="text-slate-900"
                             onClick={() =>
                               inspect(Number(document.id))
                             }

@@ -142,7 +142,7 @@ export default function SettingsPage() {
             href={`${backendUrl}/docs`}
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-medium text-indigo-600"
+            className="text-sm font-medium text-slate-900"
           >
             Open backend API documentation →
           </a>

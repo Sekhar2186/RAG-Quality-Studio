@@ -405,7 +405,7 @@ export default function ComparisonPage() {
                           {
                             title: "Optimized",
                             value: optimized,
-                            color: "bg-indigo-600",
+                            color: "bg-slate-900",
                           },
                         ].map((item) => (
                           <div key={item.title}>

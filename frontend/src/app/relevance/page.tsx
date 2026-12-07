@@ -304,6 +304,46 @@ export default function RelevancePage() {
     void loadLabelingData(datasetId);
   }
 
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        if (!saving && currentExample && currentExample.chunks.length > 0) {
+          void saveLabels();
+        }
+        return;
+      }
+
+      if (event.key === "ArrowLeft" && questionIndex > 0 && !saving) {
+        event.preventDefault();
+        changeQuestion(questionIndex - 1);
+      } else if (
+        event.key === "ArrowRight" &&
+        questionIndex < examples.length - 1 &&
+        !saving
+      ) {
+        event.preventDefault();
+        changeQuestion(questionIndex + 1);
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  });
+
 
   return (
     <main className="space-y-8">
@@ -659,9 +699,12 @@ export default function RelevancePage() {
                 Previous
               </button>
 
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-slate-500">
                 Question {questionIndex + 1} /{" "}
                 {examples.length}
+                <span className="ml-2 hidden text-xs text-slate-400 sm:inline">
+                  (←/→ to navigate · ⌘S to save)
+                </span>
               </span>
 
               <button

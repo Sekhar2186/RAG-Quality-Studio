@@ -207,7 +207,7 @@ function EvaluationStudioContent() {
           />
 
           {selectedRun && (
-            <div className="rounded-lg border border-indigo-100 bg-indigo-50 p-4 text-sm text-indigo-800">
+            <div className="rounded-lg border border-slate-200 bg-slate-100 p-4 text-sm text-slate-800">
               Selected run:{" "}
               <strong>
                 {selectedRun.source_name}
@@ -514,7 +514,7 @@ function EvaluationStudioContent() {
                         <td>
                           <Link
                             href={`/trace-inspector?trace=${result.trace_id}`}
-                            className="font-medium text-indigo-600"
+                            className="font-medium text-slate-900"
                           >
                             Inspect
                           </Link>

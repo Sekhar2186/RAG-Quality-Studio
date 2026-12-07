@@ -267,7 +267,7 @@ function TraceInspectorContent() {
                         Rank {index + 1}
                       </span>
 
-                      <span className="break-all text-xs font-medium text-indigo-600">
+                      <span className="break-all text-xs font-medium text-slate-900">
                         {context.id}
                       </span>
 
@@ -513,7 +513,7 @@ function TraceInspectorContent() {
                   )}
 
                   <details className="mt-3">
-                    <summary className="cursor-pointer text-xs text-indigo-600">
+                    <summary className="cursor-pointer text-xs text-slate-900">
                       Inspect finding evidence
                     </summary>
 

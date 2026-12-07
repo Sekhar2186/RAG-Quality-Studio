@@ -238,7 +238,7 @@ function RecommendationCard({
     <article className="space-y-3 rounded-lg border border-slate-200 p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-2">
-          <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+          <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-slate-900" />
 
           <p className="break-words text-sm font-semibold text-slate-900">
             {title}
@@ -857,7 +857,7 @@ export default function AssessmentResults({
                     className="h-2.5 overflow-hidden rounded-full bg-slate-100"
                   >
                     <div
-                      className="h-full rounded-full bg-indigo-600"
+                      className="h-full rounded-full bg-slate-900"
                       style={{
                         width: `${value * 100}%`,
                       }}
@@ -1273,7 +1273,7 @@ export default function AssessmentResults({
                   <td>
                     <button
                       type="button"
-                      className="text-sm font-medium text-indigo-600"
+                      className="text-sm font-medium text-slate-900"
                       onClick={() =>
                         setSelectedTraceId(
                           result.trace_id

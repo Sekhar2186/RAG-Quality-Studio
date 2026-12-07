@@ -281,7 +281,7 @@ export default function ExternalRAGPage() {
                     {projects.length === 0 && (
                         <Link
                             href="/projects"
-                            className="text-sm font-medium text-indigo-600"
+                            className="text-sm font-medium text-slate-900"
                         >
                             Create a project before importing traces.
                         </Link>
@@ -291,7 +291,7 @@ export default function ExternalRAGPage() {
                         <div className="flex items-center gap-2">
                             <FileJson
                                 size={18}
-                                className="text-indigo-600"
+                                className="text-slate-900"
                             />
 
                             <p className="text-sm font-medium">
@@ -470,7 +470,7 @@ export default function ExternalRAGPage() {
                                                         key={context.id}
                                                         className="mb-2 rounded-lg border border-slate-200 p-3"
                                                     >
-                                                        <p className="text-xs font-medium text-indigo-600">
+                                                        <p className="text-xs font-medium text-slate-900">
                                                             {context.id}
                                                         </p>
 

@@ -446,7 +446,7 @@ export default function ExternalConnectionsPage() {
 
       {!workspace && !loadingError && (
         <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+          <Loader2 className="h-5 w-5 animate-spin text-slate-900" />
           Loading external connections...
         </div>
       )}
@@ -536,7 +536,7 @@ export default function ExternalConnectionsPage() {
 
               <Link
                 href="/projects"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-600"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-slate-900"
               >
                 Open projects
                 <ArrowRight className="h-4 w-4" />

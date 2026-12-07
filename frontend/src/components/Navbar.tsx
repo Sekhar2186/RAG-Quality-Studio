@@ -409,11 +409,11 @@ export default function Navbar() {
             onClick={openPalette}
             title="Quick jump (⌘K)"
             aria-label="Quick jump to page"
-            className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 sm:flex"
+            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900"
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Jump</span>
-            <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+            <kbd className="hidden rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 sm:inline">
               ⌘K
             </kbd>
           </button>

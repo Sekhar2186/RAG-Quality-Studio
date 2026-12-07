@@ -173,7 +173,7 @@ export default function FailuresPage() {
 
                       <div className="h-3 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-indigo-600"
+                          className="h-full rounded-full bg-slate-900"
                           style={{
                             width: `${
                               (count / diagnosed.length) *
@@ -200,7 +200,7 @@ export default function FailuresPage() {
 
                       <div className="h-3 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-indigo-500"
+                          className="h-full rounded-full bg-slate-700"
                           style={{
                             width: `${
                               (count /
@@ -386,7 +386,7 @@ export default function FailuresPage() {
 
                     <Link
                       href={`/trace-inspector?trace=${result.trace_id}`}
-                      className="text-sm font-medium text-indigo-600"
+                      className="text-sm font-medium text-slate-900"
                     >
                       Inspect complete trace →
                     </Link>

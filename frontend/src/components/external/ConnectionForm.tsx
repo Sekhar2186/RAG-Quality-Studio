@@ -148,7 +148,7 @@ export default function ConnectionForm({
       >
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Network className="h-5 w-5 text-indigo-600" />
+            <Network className="h-5 w-5 text-slate-900" />
 
             <h3 className="font-semibold text-slate-900">
               Connection details
@@ -260,7 +260,7 @@ export default function ConnectionForm({
 
         <section className="space-y-4 border-t border-slate-200 pt-6">
           <div className="flex items-center gap-2">
-            <ArrowRightLeft className="h-5 w-5 text-indigo-600" />
+            <ArrowRightLeft className="h-5 w-5 text-slate-900" />
 
             <h3 className="font-semibold text-slate-900">
               Request mapping

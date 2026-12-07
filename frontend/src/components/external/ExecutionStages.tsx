@@ -41,7 +41,7 @@ function StageIcon({
 
   if (status === "running") {
     return (
-      <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+      <Loader2 className="h-5 w-5 animate-spin text-slate-900" />
     );
   }
 
@@ -73,7 +73,7 @@ function statusStyle(status: string) {
   }
 
   if (status === "running") {
-    return "bg-indigo-50 text-indigo-700";
+    return "bg-slate-100 text-slate-700";
   }
 
   return "bg-slate-100 text-slate-600";
@@ -127,16 +127,16 @@ export default function ExecutionStages({
       {busy && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-lg border border-indigo-200 bg-indigo-50 p-4"
+          className="flex items-start gap-3 rounded-lg border border-slate-200 bg-slate-100 p-4"
         >
-          <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-indigo-600" />
+          <Loader2 className="mt-0.5 h-5 w-5 shrink-0 animate-spin text-slate-900" />
 
           <div>
-            <p className="text-sm font-semibold text-indigo-900">
+            <p className="text-sm font-semibold text-slate-900">
               Assessment request in progress
             </p>
 
-            <p className="mt-1 text-xs leading-5 text-indigo-700">
+            <p className="mt-1 text-xs leading-5 text-slate-700">
               Waiting for the backend to complete
               the assessment. Individual stage
               statuses will be available when the

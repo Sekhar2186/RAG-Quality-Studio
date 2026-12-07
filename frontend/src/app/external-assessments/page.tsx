@@ -387,7 +387,7 @@ export default function ExternalAssessmentsPage() {
 
       {!workspace && !loadingError && (
         <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-6 text-sm text-slate-500">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+          <Loader2 className="h-5 w-5 animate-spin text-slate-900" />
           Loading assessment workspace...
         </div>
       )}
@@ -482,7 +482,7 @@ export default function ExternalAssessmentsPage() {
                 {connections.length === 0 && (
                   <Link
                     href="/external-connections"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-900"
                   >
                     Register an external connection
                     <ArrowRight className="h-4 w-4" />
@@ -549,7 +549,7 @@ export default function ExternalAssessmentsPage() {
                 ) && (
                   <Link
                     href="/datasets"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-slate-900"
                   >
                     Prepare a benchmark dataset
                     <ArrowRight className="h-4 w-4" />
@@ -642,7 +642,7 @@ export default function ExternalAssessmentsPage() {
               )}
 
               {config.include_semantic && (
-                <div className="mt-3 rounded-lg border border-indigo-100 bg-indigo-50 p-4 text-xs leading-5 text-indigo-700">
+                <div className="mt-3 rounded-lg border border-slate-200 bg-slate-100 p-4 text-xs leading-5 text-slate-700">
                   Semantic evaluation uses local
                   embeddings. Model initialization
                   may increase processing time.
@@ -798,7 +798,7 @@ export default function ExternalAssessmentsPage() {
           <Panel title="Assessment outcome">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <ClipboardCheck className="h-6 w-6 text-indigo-600" />
+                <ClipboardCheck className="h-6 w-6 text-slate-900" />
 
                 <div>
                   <p className="font-semibold text-slate-900">
@@ -945,7 +945,7 @@ export default function ExternalAssessmentsPage() {
 
           <Panel title="Assessment response">
             <details>
-              <summary className="cursor-pointer text-sm font-medium text-indigo-600">
+              <summary className="cursor-pointer text-sm font-medium text-slate-900">
                 Inspect complete response JSON
               </summary>
 

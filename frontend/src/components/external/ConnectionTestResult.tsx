@@ -108,7 +108,7 @@ export default function ConnectionTestResult({
 
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-indigo-600" />
+              <FileText className="h-4 w-4 text-slate-900" />
 
               <h3 className="font-semibold">
                 Retrieved contexts
@@ -132,7 +132,7 @@ export default function ConnectionTestResult({
                     className="rounded-lg border border-slate-200 bg-slate-50 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="break-all text-xs font-semibold text-indigo-700">
+                      <p className="break-all text-xs font-semibold text-slate-700">
                         {context.id}
                       </p>
 
@@ -154,7 +154,7 @@ export default function ConnectionTestResult({
 
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <Quote className="h-4 w-4 text-indigo-600" />
+              <Quote className="h-4 w-4 text-slate-900" />
 
               <h3 className="font-semibold">
                 Citation IDs
@@ -175,7 +175,7 @@ export default function ConnectionTestResult({
                   (citation, index) => (
                     <span
                       key={`${citation}-${index}`}
-                      className="break-all rounded-md border border-indigo-100 bg-indigo-50 px-3 py-1 text-xs text-indigo-700"
+                      className="break-all rounded-md border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-700"
                     >
                       {citation}
                     </span>
