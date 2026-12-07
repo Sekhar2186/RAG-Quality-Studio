@@ -196,7 +196,7 @@ export default function OptimizationPage() {
     <main className="mx-auto max-w-7xl space-y-8 p-6">
       <header>
         <div className="flex items-center gap-3">
-          <BarChart3 className="h-8 w-8 text-blue-600" />
+          <BarChart3 className="h-8 w-8 text-slate-900" />
           <h1 className="text-3xl font-bold text-gray-900">
             RAG Optimization Studio
           </h1>
@@ -309,7 +309,7 @@ export default function OptimizationPage() {
                 selectedIds.length === 0 ||
                 datasetId === null
               }
-              className="mt-5 flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+              className="mt-5 flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
             >
               {comparing ? (
                 <Loader2 className="h-5 w-5 animate-spin" />

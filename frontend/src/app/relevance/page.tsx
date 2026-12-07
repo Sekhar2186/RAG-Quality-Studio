@@ -309,7 +309,7 @@ export default function RelevancePage() {
     <main className="mx-auto max-w-7xl space-y-8 p-6">
       <header className="space-y-2">
         <div className="flex items-center gap-3">
-          <BookOpen className="h-8 w-8 text-blue-600" />
+          <BookOpen className="h-8 w-8 text-slate-900" />
 
           <h1 className="text-3xl font-bold text-gray-900">
             Retrieval Relevance Labeling
@@ -456,7 +456,7 @@ export default function RelevancePage() {
 
               <div className="h-3 overflow-hidden rounded-full bg-gray-100">
                 <div
-                  className="h-full rounded-full bg-blue-600 transition-all"
+                  className="h-full rounded-full bg-slate-900 transition-all"
                   style={{
                     width: `${
                       examples.length
@@ -492,8 +492,8 @@ export default function RelevancePage() {
               </div>
 
               <div className="space-y-4">
-                <div className="rounded-lg bg-blue-50 p-5">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-blue-700">
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-600">
                     Benchmark Question
                   </p>
 
@@ -518,7 +518,7 @@ export default function RelevancePage() {
             <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mb-5">
                 <div className="flex items-center gap-2">
-                  <Database className="h-5 w-5 text-blue-600" />
+                  <Database className="h-5 w-5 text-slate-900" />
 
                   <h2 className="text-xl font-semibold">
                     Review Document Chunks
@@ -552,8 +552,8 @@ export default function RelevancePage() {
                           key={chunk.vector_id}
                           className={`block cursor-pointer rounded-xl border p-5 transition-colors ${
                             checked
-                              ? "border-blue-500 bg-blue-50"
-                              : "border-gray-200 bg-white hover:border-blue-300"
+                              ? "border-slate-900 bg-slate-50"
+                              : "border-gray-200 bg-white hover:border-slate-400"
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -567,7 +567,7 @@ export default function RelevancePage() {
                                   event.target.checked
                                 )
                               }
-                              className="mt-1 h-5 w-5 accent-blue-600"
+                              className="mt-1 h-5 w-5 accent-slate-900"
                             />
 
                             <div className="min-w-0 flex-1">
@@ -627,7 +627,7 @@ export default function RelevancePage() {
                     saving ||
                     currentExample.chunks.length === 0
                   }
-                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {saving ? (
                     <>

@@ -89,7 +89,7 @@ export function MetricCard({
         </p>
 
         {icon && (
-          <div className="text-indigo-600">
+          <div className="text-slate-900">
             {icon}
           </div>
         )}
@@ -176,7 +176,7 @@ export function LoadingState({
       role="status"
       className="flex min-h-52 flex-col items-center justify-center rounded-xl border border-slate-200 bg-white p-6 text-center"
     >
-      <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+      <Loader2 className="h-8 w-8 animate-spin text-slate-900" />
 
       <p className="mt-4 font-medium text-slate-800">
         {message}
@@ -290,7 +290,7 @@ export function CoverageBar({
         className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"
       >
         <div
-          className="h-full rounded-full bg-indigo-600"
+          className="h-full rounded-full bg-slate-900"
           style={{
             width: `${percentage}%`,
           }}

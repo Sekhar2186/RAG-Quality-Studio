@@ -579,7 +579,7 @@ export default function LiveEvaluationsPage() {
 
       <header className="space-y-3">
         <div className="flex items-center gap-3">
-          <BrainCircuit className="h-8 w-8 text-blue-600" />
+          <BrainCircuit className="h-8 w-8 text-slate-900" />
 
           <h1 className="text-3xl font-bold text-gray-900">
             Live RAG Evaluation
@@ -634,7 +634,7 @@ export default function LiveEvaluationsPage() {
 
       <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex items-center gap-2">
-          <Activity className="h-5 w-5 text-blue-600" />
+          <Activity className="h-5 w-5 text-slate-900" />
 
           <h2 className="text-xl font-semibold">
             Run Advanced Live Evaluation
@@ -717,7 +717,7 @@ export default function LiveEvaluationsPage() {
                 loading ||
                 datasetId === null
               }
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-3 font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {running ? (
                 <>
@@ -734,8 +734,8 @@ export default function LiveEvaluationsPage() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg bg-blue-50 p-4">
-          <p className="text-sm text-blue-800">
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <p className="text-sm text-slate-700">
             Each benchmark question is processed
             through semantic retrieval, local
             answer generation, semantic similarity,
@@ -743,7 +743,7 @@ export default function LiveEvaluationsPage() {
             diagnosis.
           </p>
 
-          <p className="mt-2 text-xs text-blue-700">
+          <p className="mt-2 text-xs text-slate-500">
             Evaluations may take longer on an
             8 GB MacBook because the local model
             runs for both generation and judging.
@@ -863,7 +863,7 @@ export default function LiveEvaluationsPage() {
                         onClick={() =>
                           void viewRun(run.id)
                         }
-                        className="font-medium text-blue-600 hover:underline disabled:opacity-50"
+                        className="font-medium text-slate-900 hover:underline disabled:opacity-50"
                       >
                         View Results
                       </button>

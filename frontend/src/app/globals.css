@@ -3,7 +3,7 @@
 :root {
   --background: #f8fafc;
   --foreground: #0f172a;
-  --primary: #4f46e5;
+  --primary: #0f172a;
   --border: #e2e8f0;
   --muted: #64748b;
 }
@@ -63,8 +63,8 @@ textarea:focus-visible {
 }
 
 ::selection {
-  background: #e0e7ff;
-  color: #312e81;
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
 ::-webkit-scrollbar {
@@ -93,9 +93,9 @@ textarea:focus-visible {
 }
 
 .studio-input:focus {
-  border-color: #6366f1;
+  border-color: #0f172a;
   outline: none;
-  box-shadow: 0 0 0 3px #e0e7ff;
+  box-shadow: 0 0 0 3px #e2e8f0;
 }
 
 .studio-label {
@@ -106,22 +106,24 @@ textarea:focus-visible {
   color: #334155;
 }
 
-.studio-button {
+.studio-button,
+.studio-button-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: #4f46e5;
+  background: #0f172a;
   color: white;
   padding: 10px 16px;
   font-size: 14px;
   font-weight: 500;
 }
 
-.studio-button:hover:not(:disabled) {
-  background: #4338ca;
+.studio-button:hover:not(:disabled),
+.studio-button-primary:hover:not(:disabled) {
+  background: #1e293b;
 }
 
 .studio-button-secondary {

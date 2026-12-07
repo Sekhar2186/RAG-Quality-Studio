@@ -161,7 +161,7 @@ export default function DatasetsPage() {
           className="bg-white border rounded-2xl p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <Plus className="text-blue-600" />
+            <Plus className="text-slate-900" />
             <h2 className="text-xl font-semibold">
               Create Dataset
             </h2>
@@ -199,7 +199,7 @@ export default function DatasetsPage() {
           <button
             type="submit"
             disabled={busy}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg disabled:opacity-50"
+            className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-lg disabled:opacity-50"
           >
             Create Dataset
           </button>
@@ -210,7 +210,7 @@ export default function DatasetsPage() {
           className="bg-white border rounded-2xl p-6 space-y-4"
         >
           <div className="flex items-center gap-2">
-            <Upload className="text-blue-600" />
+            <Upload className="text-slate-900" />
             <h2 className="text-xl font-semibold">
               Upload Evaluation File
             </h2>
@@ -231,10 +231,10 @@ export default function DatasetsPage() {
             ))}
           </select>
 
-          <label className="block border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-blue-500">
+          <label className="block border-2 border-dashed border-slate-300 rounded-xl p-8 text-center cursor-pointer hover:border-slate-900">
             <FileJson
               size={32}
-              className="mx-auto text-blue-600 mb-3"
+              className="mx-auto text-slate-900 mb-3"
             />
 
             <p className="font-medium">
@@ -258,7 +258,7 @@ export default function DatasetsPage() {
           <button
             type="submit"
             disabled={!selectedId || !file || busy}
-            className="bg-blue-600 text-white px-5 py-3 rounded-lg disabled:opacity-50"
+            className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-lg disabled:opacity-50"
           >
             {busy ? "Processing..." : "Import Examples"}
           </button>
@@ -267,7 +267,7 @@ export default function DatasetsPage() {
 
       <div className="bg-white border rounded-2xl p-6">
         <div className="flex items-center gap-2 mb-5">
-          <Database className="text-blue-600" />
+          <Database className="text-slate-900" />
           <h2 className="text-xl font-semibold">
             Dataset Overview
           </h2>

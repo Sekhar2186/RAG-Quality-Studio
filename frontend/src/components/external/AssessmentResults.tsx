@@ -1339,10 +1339,10 @@ export default function AssessmentResults({
                 key={item.href}
                 href={item.href}
                 onClick={publishEvaluation}
-                className="group rounded-lg border border-slate-200 p-4 transition-colors hover:border-indigo-300 hover:bg-indigo-50"
+                className="group rounded-lg border border-slate-200 p-4 transition-colors hover:border-slate-300 hover:bg-slate-50"
               >
                 <div className="flex items-center gap-3">
-                  <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
+                  <div className="rounded-lg bg-slate-100 p-2 text-slate-900">
                     <Icon className="h-5 w-5" />
                   </div>
 
@@ -1350,7 +1350,7 @@ export default function AssessmentResults({
                     {item.title}
                   </p>
 
-                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-indigo-600" />
+                  <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-slate-900" />
                 </div>
 
                 <p className="mt-3 text-xs leading-5 text-slate-500">

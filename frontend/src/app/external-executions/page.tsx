@@ -565,8 +565,8 @@ export default function ExternalExecutionsPage() {
                             }
                             className={`w-full rounded-lg border p-4 text-left transition-colors disabled:opacity-60 ${selectedId ===
                                 execution.id
-                                ? "border-indigo-400 bg-indigo-50"
-                                : "border-slate-200 bg-white hover:border-indigo-200"
+                                ? "border-slate-900 bg-slate-50"
+                                : "border-slate-200 bg-white hover:border-slate-300"
                               }`}
                           >
                             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -647,7 +647,7 @@ export default function ExternalExecutionsPage() {
                               </div>
                             </div>
 
-                            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-indigo-600">
+                            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-900">
                               Inspect execution
                               <ArrowRight className="h-3.5 w-3.5" />
                             </div>

@@ -619,8 +619,8 @@ export default function ExternalConnectionsPage() {
                         className="min-w-0 space-y-4 rounded-xl border border-slate-200 p-5"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="rounded-lg bg-indigo-50 p-3">
-                            <Network className="h-5 w-5 text-indigo-600" />
+                          <div className="rounded-lg bg-slate-100 p-3">
+                            <Network className="h-5 w-5 text-slate-900" />
                           </div>
 
                           <div className="min-w-0 flex-1">

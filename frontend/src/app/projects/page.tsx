@@ -82,7 +82,7 @@ export default function ProjectsPage() {
 
         <button
           type="submit"
-          className="bg-blue-600 text-white px-5 py-3 rounded-lg"
+          className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-lg"
         >
           Create Project
         </button>

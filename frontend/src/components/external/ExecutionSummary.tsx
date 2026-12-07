@@ -126,7 +126,7 @@ export default function ExecutionSummary({
       <Panel title="Execution details">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="rounded-lg bg-indigo-50 p-3 text-indigo-600">
+            <div className="rounded-lg bg-slate-100 p-3 text-slate-900">
               <FileSearch className="h-5 w-5" />
             </div>
 

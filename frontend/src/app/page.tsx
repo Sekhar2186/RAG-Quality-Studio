@@ -349,16 +349,16 @@ export default function Dashboard() {
               <Link
                 key={action.href}
                 href={action.href}
-                className="group rounded-xl border border-slate-200 p-4 hover:border-indigo-300 hover:bg-indigo-50/40"
+                className="group rounded-xl border border-slate-200 p-4 hover:border-slate-300 hover:bg-slate-50"
               >
                 <div className="flex items-center justify-between">
-                  <div className="rounded-lg bg-indigo-50 p-2.5 text-indigo-600">
+                  <div className="rounded-lg bg-slate-100 p-2.5 text-slate-900">
                     <Icon size={20} />
                   </div>
 
                   <ArrowRight
                     size={16}
-                    className="text-slate-400 group-hover:text-indigo-600"
+                    className="text-slate-400 group-hover:text-slate-900"
                   />
                 </div>
 

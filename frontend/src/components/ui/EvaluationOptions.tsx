@@ -85,7 +85,7 @@ export default function EvaluationOptions({
             <input
               type="checkbox"
               checked={config[option.key]}
-              className="mt-1 h-4 w-4 accent-indigo-600"
+              className="mt-1 h-4 w-4 accent-slate-900"
               onChange={(event) => {
                 const next = {
                   ...config,

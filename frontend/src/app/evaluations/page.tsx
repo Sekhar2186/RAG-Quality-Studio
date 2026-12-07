@@ -163,7 +163,7 @@ export default function EvaluationsPage() {
             loading || !datasetId || !Number.isInteger(k) ||
             k < 1 || k > 100
           }
-          className="bg-blue-600 text-white px-5 py-3 rounded-lg disabled:opacity-50"
+          className="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-lg disabled:opacity-50"
         >
           {loading ? "Processing..." : "Run Evaluation"}
         </button>
@@ -219,7 +219,7 @@ export default function EvaluationsPage() {
                       <button
                         onClick={() => viewRun(run.id)}
                         disabled={loading}
-                        className="text-blue-600 font-medium hover:underline disabled:opacity-50"
+                        className="text-slate-900 font-medium hover:underline disabled:opacity-50"
                       >
                         View Results
                       </button>
