@@ -12,6 +12,10 @@ from app.services.question_aware_safeguard_service import (
     ABSTENTION_RESPONSES,
 )
 
+from app.services.abstention_service import (
+    is_full_abstention_answer,
+)
+
 
 def normalize_text(text: str) -> str:
     return " ".join(
@@ -88,6 +92,7 @@ def assess_extraction_integrity(
 
     recognized_nonfactual = (
         normalized_answer in nonfactual_responses
+        or is_full_abstention_answer(answer)
     )
 
     if not answer.strip() and claims:

@@ -181,6 +181,7 @@ def evaluate_external_run(
         results.append(result)
 
     response = {
+        "evaluator_version": "phase18_v1",
         "run_id": run.id,
         "project_id": run.project_id,
         "source_name": run.source_name,

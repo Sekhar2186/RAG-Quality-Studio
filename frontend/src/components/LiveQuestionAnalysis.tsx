@@ -70,6 +70,9 @@ function diagnosisStyle(
       return "border-orange-200 bg-orange-50 text-orange-800";
 
     case "no_detected_failure":
+      if (diagnosis.answer_status === "review_recommended") {
+        return "border-amber-200 bg-amber-50 text-amber-800";
+      }
       return "border-emerald-200 bg-emerald-50 text-emerald-800";
 
     default:
@@ -314,7 +317,8 @@ export default function LiveQuestionAnalysis({
               >
                 <div className="mb-3 flex items-center gap-2">
                   {diagnosis?.failure_type ===
-                  "no_detected_failure" ? (
+                  "no_detected_failure" &&
+                  diagnosis.answer_status !== "review_recommended" ? (
                     <CheckCircle2 className="h-6 w-6" />
                   ) : diagnosis ? (
                     <AlertCircle className="h-6 w-6" />
@@ -344,7 +348,7 @@ export default function LiveQuestionAnalysis({
                         </p>
 
                         <p className="mt-1 font-semibold capitalize">
-                          {diagnosis.retrieval_status}
+                          {diagnosis.retrieval_status.replace(/_/g, " ")}
                         </p>
                       </div>
 
@@ -354,7 +358,7 @@ export default function LiveQuestionAnalysis({
                         </p>
 
                         <p className="mt-1 font-semibold capitalize">
-                          {diagnosis.answer_status}
+                          {diagnosis.answer_status.replace(/_/g, " ")}
                         </p>
                       </div>
                     </div>
@@ -534,6 +538,13 @@ export default function LiveQuestionAnalysis({
                     score: ctx.similarity,
                   })
                 )}
+                claims={result.faithfulness_claims}
+                verificationReliable={
+                  result.faithfulness_score !== null &&
+                  result.faithfulness_score !== undefined
+                }
+                semanticSimilarity={result.semantic_similarity}
+                faithfulnessScore={result.faithfulness_score}
               />
 
               {/* RETRIEVED EVIDENCE */}

@@ -5,6 +5,10 @@ from app.services.diagnosis_service import (
     diagnose_rag_failure,
 )
 
+from app.services.abstention_service import (
+    assess_abstention,
+)
+
 
 def classify_external_failures(
     base: dict,
@@ -28,6 +32,7 @@ def classify_external_failures(
         base["answer_status"] == "poor"
         or "contradicted_claim" in finding_codes
         or "unsupported_claim" in finding_codes
+        or "inappropriate_abstention" in finding_codes
     )
 
     citation_validity = metrics.get(
@@ -193,6 +198,45 @@ def diagnose_external_trace(trace, metrics: dict) -> dict:
             faithfulness_score = None
             details = {}
 
+    contexts = trace.retrieved_contexts
+    relevant_ids = trace.relevant_context_ids
+    citation_ids = trace.citation_ids
+
+    retrieved_ids = (
+        [context["id"] for context in contexts]
+        if contexts is not None
+        else None
+    )
+
+    missing_ids = (
+        sorted(set(relevant_ids) - set(retrieved_ids))
+        if retrieved_ids is not None and relevant_ids
+        else []
+    )
+    required_count = (
+        len(set(relevant_ids))
+        if relevant_ids is not None
+        else None
+    )
+    retrieved_relevant_count = (
+        len(set(relevant_ids) & set(retrieved_ids))
+        if retrieved_ids is not None and relevant_ids is not None
+        else None
+    )
+    unanswerable = bool(
+        relevant_ids is not None and len(relevant_ids) == 0
+    )
+
+    abstention_info = (
+        details.get("abstention_analysis")
+        or assess_abstention(
+            question=getattr(trace, "question", "") or "",
+            answer=getattr(trace, "generated_answer", "") or "",
+            retrieved_contexts=contexts,
+            relevant_context_ids=relevant_ids,
+        )
+    )
+
     base = diagnose_rag_failure(
         recall_at_k=metrics.get("recall_at_k"),
         reciprocal_rank=metrics.get("reciprocal_rank"),
@@ -206,25 +250,17 @@ def diagnose_external_trace(trace, metrics: dict) -> dict:
         unverifiable_claims=details.get(
             "unverifiable_claims", 0
         ),
+        required_relevant_count=required_count,
+        retrieved_relevant_count=retrieved_relevant_count,
+        missing_relevant_ids=missing_ids,
+        unanswerable=unanswerable,
+        citation_validity=metrics.get("citation_validity"),
+        abstention_status=abstention_info.get("classification"),
     )
 
     findings = []
 
-    contexts = trace.retrieved_contexts
-    relevant_ids = trace.relevant_context_ids
-    citation_ids = trace.citation_ids
-
-    retrieved_ids = (
-        [context["id"] for context in contexts]
-        if contexts is not None
-        else None
-    )
-
     if retrieved_ids is not None and relevant_ids:
-
-        missing_ids = sorted(
-            set(relevant_ids) - set(retrieved_ids)
-        )
 
         if missing_ids:
 
@@ -293,6 +329,83 @@ def diagnose_external_trace(trace, metrics: dict) -> dict:
             "recommendation": (
                 "Review semantic similarity and compare "
                 "the answer against the reference."
+            ),
+        })
+
+    if base.get("answer_status") == "review_recommended":
+
+        findings.append({
+            "category": "answer",
+            "code": "semantic_similarity_warning",
+            "severity": "info",
+            "evidence": {
+                "semantic_similarity": metrics.get(
+                    "semantic_similarity"
+                ),
+                "threshold": base["thresholds"][
+                    "semantic_similarity"
+                ],
+                "faithfulness_score": faithfulness_score,
+            },
+            "explanation": (
+                "Semantic similarity is below the configured "
+                "threshold, but grounding checks did not fail. "
+                "This may reflect a valid concise or paraphrased answer."
+            ),
+            "recommendation": (
+                "Review the generated answer against the "
+                "reference answer rather than treating low "
+                "similarity alone as a generation failure."
+            ),
+        })
+
+    if abstention_info.get("classification") == "inappropriate_full_abstention":
+        findings.append({
+            "category": "answer",
+            "code": "inappropriate_abstention",
+            "severity": "high",
+            "evidence": {
+                "generated_answer": getattr(trace, "generated_answer", ""),
+                "abstention_sentences": abstention_info.get(
+                    "abstention_sentences", []
+                ),
+            },
+            "explanation": (
+                "The generated answer abstained even though "
+                "relevant evidence appears to be present in the "
+                "retrieved contexts."
+            ),
+            "recommendation": (
+                "Review answer generation prompts so available "
+                "retrieved evidence is not ignored."
+            ),
+        })
+    elif (
+        abstention_info.get("is_full_abstention")
+        and retrieved_relevant_count
+        and retrieved_relevant_count > 0
+        and missing_ids
+    ):
+        findings.append({
+            "category": "answer",
+            "code": "incomplete_partial_response",
+            "severity": "medium",
+            "evidence": {
+                "retrieved_relevant_count": retrieved_relevant_count,
+                "missing_context_ids": missing_ids,
+                "abstention_sentences": abstention_info.get(
+                    "abstention_sentences", []
+                ),
+            },
+            "explanation": (
+                "The answer appropriately acknowledged missing "
+                "evidence, but omitted information available in "
+                "other retrieved relevant contexts."
+            ),
+            "recommendation": (
+                "Ensure the generator answers the supported part "
+                "of multi-part questions while abstaining only on "
+                "the missing part."
             ),
         })
 

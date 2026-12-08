@@ -362,6 +362,10 @@ from app.services.question_aware_safeguard_service import (
     ABSTENTION_RESPONSES,
 )
 
+from app.services.abstention_service import (
+    assess_abstention,
+)
+
 
 def evaluate_contextual_faithfulness(
     question: str,
@@ -392,12 +396,26 @@ def evaluate_contextual_faithfulness(
         in recognized_responses
     )
 
-    if not answer or recognized_nonfactual:
+    abstention_analysis = assess_abstention(
+        question=question,
+        answer=answer,
+        retrieved_contexts=retrieved_contexts,
+    )
+
+    if (
+        not answer
+        or recognized_nonfactual
+        or abstention_analysis["is_full_abstention"]
+    ):
 
         atomic_claims = []
 
         extraction_method = (
-            "deterministic_nonfactual_detection"
+            "deterministic_abstention_detection"
+            if abstention_analysis["is_full_abstention"]
+            and not recognized_nonfactual
+            and bool(answer)
+            else "deterministic_nonfactual_detection"
         )
 
     else:
@@ -407,9 +425,15 @@ def evaluate_contextual_faithfulness(
                 "Retrieved evidence is required."
             )
 
+        extraction_target = (
+            abstention_analysis["substantive_text"]
+            if abstention_analysis["is_partial_abstention"]
+            else answer
+        )
+
         atomic_claims = extract_question_aware_claims(
             question,
-            answer,
+            extraction_target,
         )
 
         extraction_method = (
@@ -483,6 +507,7 @@ def evaluate_contextual_faithfulness(
         "claims": claims,
         "numerical_audit": integrity["numerical_audit"],
         "extraction_integrity": integrity,
+        "abstention_analysis": abstention_analysis,
         "requires_review": integrity["requires_review"],
         "limitations": [
             "Claim extraction is not guaranteed to be complete.",

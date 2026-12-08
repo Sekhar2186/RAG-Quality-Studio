@@ -412,7 +412,6 @@ export default function LiveEvaluationsPage() {
 
   useEffect(() => {
     if (!running) {
-      setElapsedSeconds(0);
       return;
     }
     const interval = window.setInterval(() => {
@@ -484,6 +483,7 @@ export default function LiveEvaluationsPage() {
     }
 
     setRunning(true);
+    setElapsedSeconds(0);
     setError("");
     setNotice("");
 

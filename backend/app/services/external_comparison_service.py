@@ -479,6 +479,7 @@ def compare_external_runs(
     )
 
     return {
+        "evaluator_version": "phase18_v1",
         "method": (
             "independent_external_rag_comparison"
         ),
