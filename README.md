@@ -424,7 +424,9 @@ RAG-Quality-Studio/
 │   ├── methodology.md
 │   └── findings.md
 ├── docs/
-│   └── DEMO.md
+│   ├── DEMO.md
+│   ├── PHASE18_EVALUATION_RELIABILITY.md
+│   └── PHASE19_FINAL_VERIFICATION.md
 ├── README.md
 └── .gitignore
 ```
@@ -454,6 +456,16 @@ The application is intended for local development and academic evaluation. It is
 - Browser workspace persistence is subject to storage limits.
 - Dependency ranges and model tags do not guarantee identical environments.
 - Saved local database records are not distributed with the repository.
+
+## Evaluation Reliability Updates (Phases 18–19)
+
+- **Grounding UI:** Separates lexical overlap from claim-level verification verdicts (`Supported`, `Contradicted`, `Insufficient evidence`, `Mixed evidence support`, `Verification unavailable`, `Evaluator review required`, `Abstention`).
+- **Retrieval Consistency:** Distinguishes `complete_retrieval`, `partial_retrieval`, `retrieval_failure`, `unknown`, and `not_applicable` separately from recall threshold pass/fail.
+- **Evidence-Aware Generation Diagnosis:** Treats semantic similarity as a diagnostic signal rather than standalone failure proof, emitting `review_recommended` and `semantic_similarity_warning` when grounding passes.
+- **Abstention & Scope Preservation:** Deterministically separates explicit abstentions from substantive factual claims and marks pure abstentions as `not_applicable` for faithfulness.
+- **Evaluator Versioning:** Tracks `evaluator_version` (`phase18_v1`) and blocks incompatible cross-version comparisons.
+
+Detailed verification notes are recorded in `docs/PHASE18_EVALUATION_RELIABILITY.md` and `docs/PHASE19_FINAL_VERIFICATION.md`. Human evaluation and threshold calibration remain pending.
 
 ## Future Scope
 

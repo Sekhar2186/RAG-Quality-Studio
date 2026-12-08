@@ -35,15 +35,18 @@ RULES:
 4. Do not add explanations, background facts,
    definitions, examples or general knowledge.
 5. Preserve numbers, dates, names, units,
-   conditions, uncertainty and negations.
+   conditions, quantifiers, evidence-scope
+   qualifiers (e.g., "in the evidence provided"),
+   uncertainty and negations.
 6. A short factual answer normally produces
    exactly one contextualized claim.
 7. Split multiple independent factual assertions.
 8. Preserve collective and relational assertions.
 9. Do not repeat equivalent claims.
-10. Greetings, uncertainty without factual
-    assertions, and requests for clarification
-    produce an empty list.
+10. Greetings, explicit abstentions, statements
+    about missing evidence (e.g., "not specified
+    in the evidence provided"), and requests for
+    clarification produce an empty list.
 11. Do not judge whether a claim is true.
 12. Return at most 10 claims.
 13. Return only JSON containing a claims list

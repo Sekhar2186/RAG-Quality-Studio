@@ -128,9 +128,8 @@ export default function ReadinessPage() {
   const [error, setError] = useState("");
   const [customProfiles, setCustomProfiles] = useState<
     ReadinessPolicy[]
-  >([]);
-
-  useEffect(() => {
+  >(() => {
+    if (typeof window === "undefined") return [];
     try {
       const raw = window.localStorage.getItem(
         "rag_readiness_profiles"
@@ -138,13 +137,14 @@ export default function ReadinessPage() {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setCustomProfiles(parsed);
+          return parsed;
         }
       }
     } catch {
       // Ignore malformed localStorage
     }
-  }, []);
+    return [];
+  });
 
   function saveCustomProfile() {
     const next = [

@@ -163,6 +163,8 @@ function requiresReview(
 ) {
   return Boolean(
     result.diagnosis?.requires_evaluator_review ||
+      result.diagnosis?.answer_status ===
+        "review_recommended" ||
       result.faithfulness_reliability
         ?.requires_review ||
       result.improvement_plan

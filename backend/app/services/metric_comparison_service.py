@@ -130,6 +130,20 @@ def assess_configuration_compatibility(
         )
     )
 
+    has_evaluator_version = (
+        baseline_config.get("evaluator_version") is not None
+        or optimized_config.get("evaluator_version") is not None
+    )
+
+    same_evaluator_version = (
+        True
+        if not has_evaluator_version
+        else same_verified_identifier(
+            baseline_config.get("evaluator_version"),
+            optimized_config.get("evaluator_version"),
+        )
+    )
+
     metric_reasons = {}
 
     for metric in METRIC_NAMES:
@@ -142,6 +156,12 @@ def assess_configuration_compatibility(
 
                 reasons.append(
                     "metric_implementation_unverified"
+                )
+
+            if not same_evaluator_version:
+
+                reasons.append(
+                    "incompatible_evaluator_version"
                 )
 
         if metric in RETRIEVAL_METRICS:
@@ -184,6 +204,9 @@ def assess_configuration_compatibility(
         "same_evaluation_top_k": same_k,
         "same_metric_implementation": (
             same_metric_implementation
+        ),
+        "same_evaluator_version": (
+            same_evaluator_version
         ),
         "same_semantic_evaluator": (
             same_semantic_evaluator

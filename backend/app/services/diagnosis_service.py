@@ -14,6 +14,13 @@ def diagnose_rag_failure(
     faithfulness_score: float | None,
     contradicted_claims: int = 0,
     unverifiable_claims: int = 0,
+    required_relevant_count: int | None = None,
+    retrieved_relevant_count: int | None = None,
+    missing_relevant_ids: list[str] | None = None,
+    unanswerable: bool | None = None,
+    recall_threshold: float = RETRIEVAL_RECALL_THRESHOLD,
+    citation_validity: float | None = None,
+    abstention_status: str | None = None,
 ) -> dict[str, Any]:
     """
     Diagnose possible RAG failures using
@@ -27,15 +34,31 @@ def diagnose_rag_failure(
     recommendations = []
 
     retrieval_status = "unknown"
+    retrieval_coverage_status = "unknown"
     answer_status = "unknown"
+    missing_ids = list(missing_relevant_ids or [])
 
     # ----------------------------------------
     # RETRIEVAL QUALITY
     # ----------------------------------------
 
-    if recall_at_k is not None:
-        if recall_at_k < RETRIEVAL_RECALL_THRESHOLD:
+    has_missing_relevant = bool(missing_ids) or (
+        required_relevant_count is not None
+        and retrieved_relevant_count is not None
+        and retrieved_relevant_count < required_relevant_count
+    )
+
+    if unanswerable is True and (required_relevant_count or 0) == 0:
+        retrieval_status = "not_applicable"
+        retrieval_coverage_status = "not_applicable"
+    elif recall_at_k is not None:
+        if recall_at_k < recall_threshold:
             retrieval_status = "poor"
+            retrieval_coverage_status = (
+                "retrieval_failure"
+                if recall_at_k == 0.0
+                else "partial_retrieval"
+            )
 
             signals.append(
                 "Retrieval recall is below the "
@@ -46,8 +69,22 @@ def diagnose_rag_failure(
                 "Improve chunking, embedding quality, "
                 "or retrieval configuration."
             )
+        elif has_missing_relevant:
+            retrieval_status = "partial"
+            retrieval_coverage_status = "partial_retrieval"
+
+            signals.append(
+                "Some required relevant contexts are missing "
+                "even though recall met the configured threshold."
+            )
+
+            recommendations.append(
+                "Improve retrieval coverage to recover all "
+                "required relevant contexts."
+            )
         else:
             retrieval_status = "adequate"
+            retrieval_coverage_status = "complete_retrieval"
 
     if (
         reciprocal_rank is not None
@@ -66,7 +103,17 @@ def diagnose_rag_failure(
     # ANSWER QUALITY
     # ----------------------------------------
 
-    if faithfulness_score is not None:
+    if (
+        abstention_status == "appropriate_full_abstention"
+        and contradicted_claims == 0
+        and unverifiable_claims == 0
+    ):
+        answer_status = "adequate"
+        signals.append(
+            "The answer appropriately abstained because "
+            "the requested information was not in the evidence."
+        )
+    elif faithfulness_score is not None:
         if faithfulness_score < FAITHFULNESS_THRESHOLD:
             answer_status = "poor"
 
@@ -83,21 +130,58 @@ def diagnose_rag_failure(
             answer_status = "adequate"
 
     if (
-        semantic_similarity is not None
+        abstention_status != "appropriate_full_abstention"
+        and semantic_similarity is not None
         and semantic_similarity
         < SEMANTIC_SIMILARITY_THRESHOLD
     ):
-        answer_status = "poor"
-
-        signals.append(
-            "The generated answer has low semantic "
-            "similarity to the reference answer."
+        faithfulness_passed = (
+            faithfulness_score is not None
+            and faithfulness_score >= FAITHFULNESS_THRESHOLD
+            and contradicted_claims == 0
+            and unverifiable_claims == 0
         )
 
-        recommendations.append(
-            "Review the generated answer against "
-            "the benchmark reference."
-        )
+        if faithfulness_passed:
+            if answer_status == "adequate":
+                answer_status = "review_recommended"
+
+            signals.append(
+                "Semantic similarity is below the configured "
+                "threshold, but faithfulness checks passed. "
+                "Possible reference wording mismatch; review recommended."
+            )
+
+            recommendations.append(
+                "Review whether the generated answer is a valid "
+                "paraphrase or concise equivalent of the reference."
+            )
+        elif faithfulness_score is None and semantic_similarity >= 0.5:
+            if answer_status == "unknown":
+                answer_status = "review_recommended"
+
+            signals.append(
+                "Semantic similarity is moderately below the "
+                "threshold and faithfulness is unavailable; "
+                "manual review recommended."
+            )
+
+            recommendations.append(
+                "Review the generated answer against the "
+                "benchmark reference."
+            )
+        else:
+            answer_status = "poor"
+
+            signals.append(
+                "The generated answer has low semantic "
+                "similarity to the reference answer."
+            )
+
+            recommendations.append(
+                "Review the generated answer against "
+                "the benchmark reference."
+            )
 
     if contradicted_claims > 0:
         answer_status = "poor"
@@ -127,11 +211,14 @@ def diagnose_rag_failure(
     # FAILURE CLASSIFICATION
     # ----------------------------------------
 
-    if retrieval_status == "poor":
+    if retrieval_status in ("poor", "partial"):
         failure_type = "retrieval_failure"
 
         explanation = (
             "The retrieval stage did not recover "
+            "all of the labeled relevant evidence."
+            if retrieval_status == "partial"
+            else "The retrieval stage did not recover "
             "enough of the labeled relevant evidence."
         )
 
@@ -148,7 +235,7 @@ def diagnose_rag_failure(
         )
 
     elif (
-        retrieval_status == "unknown"
+        retrieval_status in ("unknown", "not_applicable")
         and answer_status == "poor"
     ):
         failure_type = "answer_quality_issue"
@@ -160,13 +247,16 @@ def diagnose_rag_failure(
         )
 
     elif (
-        retrieval_status == "adequate"
-        and answer_status == "adequate"
+        retrieval_status in ("adequate", "not_applicable")
+        and answer_status in ("adequate", "review_recommended")
     ):
         failure_type = "no_detected_failure"
 
         explanation = (
-            "Retrieval and answer-quality metrics "
+            "Grounding and retrieval checks passed, with a "
+            "semantic similarity warning for review."
+            if answer_status == "review_recommended"
+            else "Retrieval and answer-quality metrics "
             "met the configured thresholds. "
             "This does not guarantee correctness."
         )
@@ -205,14 +295,29 @@ def diagnose_rag_failure(
     )
 
     return {
+        "evaluator_version": "phase18_v1",
         "failure_type": failure_type,
         "retrieval_status": retrieval_status,
+        "retrieval_coverage_status": retrieval_coverage_status,
+        "retrieval_assessment": {
+            "coverage_status": retrieval_coverage_status,
+            "required_relevant_count": required_relevant_count,
+            "retrieved_relevant_count": retrieved_relevant_count,
+            "missing_relevant_ids": missing_ids,
+            "recall_score": recall_at_k,
+            "recall_threshold": recall_threshold,
+            "threshold_passed": (
+                recall_at_k >= recall_threshold
+                if recall_at_k is not None
+                else None
+            ),
+        },
         "answer_status": answer_status,
         "explanation": explanation,
         "signals": signals,
         "recommendations": recommendations,
         "thresholds": {
-            "recall_at_k": RETRIEVAL_RECALL_THRESHOLD,
+            "recall_at_k": recall_threshold,
             "semantic_similarity":
                 SEMANTIC_SIMILARITY_THRESHOLD,
             "faithfulness": FAITHFULNESS_THRESHOLD,

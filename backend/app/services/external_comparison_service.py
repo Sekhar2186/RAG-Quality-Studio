@@ -65,6 +65,8 @@ def build_evaluation_configuration(
 
         "k": k,
 
+        "evaluator_version": "phase18_v1",
+
         "include_semantic": include_semantic,
 
         "include_faithfulness": include_faithfulness,
@@ -479,6 +481,7 @@ def compare_external_runs(
     )
 
     return {
+        "evaluator_version": "phase18_v1",
         "method": (
             "independent_external_rag_comparison"
         ),

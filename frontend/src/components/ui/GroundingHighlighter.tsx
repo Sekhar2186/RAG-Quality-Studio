@@ -1,109 +1,187 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, AlertTriangle, Link2 } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  HelpCircle,
+  Info,
+  Link2,
+  XCircle,
+} from "lucide-react";
 
-export interface GroundingContextItem {
-  title?: string;
-  text: string;
-  score?: number | null;
+import {
+  analyzeSentenceGrounding,
+  type GroundingClaimItem,
+  type GroundingContextItem,
+  type LexicalMatchStatus,
+  type SentenceVerificationStatus,
+} from "@/lib/groundingAnalysis";
+
+export type { GroundingClaimItem, GroundingContextItem };
+
+function verificationBadge(status: SentenceVerificationStatus) {
+  switch (status) {
+    case "supported":
+      return {
+        label: "Supported (provisional)",
+        cardTone: "border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50",
+        pillTone: "border-emerald-200 bg-emerald-100 text-emerald-800",
+        Icon: CheckCircle2,
+        iconTone: "text-emerald-600",
+      };
+    case "contradicted":
+      return {
+        label: "Contradicted (provisional)",
+        cardTone: "border-red-200 bg-red-50/60 hover:bg-red-50",
+        pillTone: "border-red-200 bg-red-100 text-red-800",
+        Icon: XCircle,
+        iconTone: "text-red-600",
+      };
+    case "mixed_evidence_support":
+      return {
+        label: "Mixed evidence support (provisional)",
+        cardTone: "border-amber-200 bg-amber-50/60 hover:bg-amber-50",
+        pillTone: "border-amber-200 bg-amber-100 text-amber-800",
+        Icon: AlertTriangle,
+        iconTone: "text-amber-600",
+      };
+    case "insufficient_evidence":
+      return {
+        label: "Insufficient evidence (provisional)",
+        cardTone: "border-amber-200 bg-amber-50/60 hover:bg-amber-50",
+        pillTone: "border-amber-200 bg-amber-100 text-amber-800",
+        Icon: AlertTriangle,
+        iconTone: "text-amber-600",
+      };
+    case "evaluator_review_required":
+      return {
+        label: "Evaluator review required",
+        cardTone: "border-amber-200 bg-amber-50/50 hover:bg-amber-50",
+        pillTone: "border-amber-200 bg-amber-100 text-amber-800",
+        Icon: AlertTriangle,
+        iconTone: "text-amber-600",
+      };
+    case "abstention":
+      return {
+        label: "Abstention / evidence scope",
+        cardTone: "border-slate-200 bg-slate-100/70 hover:bg-slate-100",
+        pillTone: "border-slate-200 bg-slate-200 text-slate-700",
+        Icon: Info,
+        iconTone: "text-slate-600",
+      };
+    case "verification_unavailable":
+    default:
+      return {
+        label: "Verification unavailable",
+        cardTone: "border-slate-200 bg-white hover:bg-slate-50",
+        pillTone: "border-slate-200 bg-slate-100 text-slate-700",
+        Icon: HelpCircle,
+        iconTone: "text-slate-500",
+      };
+  }
 }
 
-const STOPWORDS = new Set([
-  "the", "a", "an", "and", "or", "but", "in", "on", "at", "to", "for",
-  "of", "with", "by", "from", "is", "are", "was", "were", "be", "been",
-  "being", "have", "has", "had", "do", "does", "did", "will", "would",
-  "could", "should", "may", "might", "that", "this", "these", "those",
-  "it", "its", "as", "if", "not", "no", "can", "into", "than", "then",
-]);
-
-function tokenize(text: string): string[] {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s]/g, " ")
-    .split(/\s+/)
-    .filter((word) => word.length > 2 && !STOPWORDS.has(word));
-}
-
-function splitSentences(text: string): string[] {
-  const parts = text
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  return parts.length > 0 ? parts : text.trim() ? [text.trim()] : [];
+function lexicalLabel(status: LexicalMatchStatus): string {
+  switch (status) {
+    case "potential_evidence_match":
+      return "Potential evidence match";
+    case "low_lexical_overlap":
+      return "Low lexical overlap";
+    case "no_candidate_evidence_match":
+    default:
+      return "No candidate evidence match";
+  }
 }
 
 export default function GroundingHighlighter({
   answer,
   contexts,
+  claims,
+  verificationReliable = true,
+  semanticSimilarity,
+  faithfulnessScore,
 }: {
   answer: string;
   contexts: GroundingContextItem[];
+  claims?: GroundingClaimItem[] | null;
+  verificationReliable?: boolean;
+  semanticSimilarity?: number | null;
+  faithfulnessScore?: number | null;
 }) {
   const [selectedSentence, setSelectedSentence] = useState<number | null>(null);
 
-  const analysis = useMemo(() => {
-    const contextTokens = contexts.map((ctx) => new Set(tokenize(ctx.text)));
-    const sentences = splitSentences(answer);
-
-    return sentences.map((sentence) => {
-      const tokens = tokenize(sentence);
-      if (tokens.length === 0) {
-        return {
-          sentence,
-          grounded: true,
-          bestChunkIndex: contexts.length > 0 ? 0 : -1,
-          overlap: 1,
-        };
-      }
-
-      let bestChunkIndex = -1;
-      let bestOverlap = 0;
-
-      contextTokens.forEach((ctxSet, idx) => {
-        const matches = tokens.filter((token) => ctxSet.has(token)).length;
-        const ratio = matches / tokens.length;
-        if (ratio > bestOverlap) {
-          bestOverlap = ratio;
-          bestChunkIndex = idx;
-        }
-      });
-
-      return {
-        sentence,
-        grounded: bestOverlap >= 0.35,
-        bestChunkIndex,
-        overlap: bestOverlap,
-      };
-    });
-  }, [answer, contexts]);
+  const analysis = useMemo(
+    () =>
+      analyzeSentenceGrounding({
+        answer,
+        contexts,
+        claims,
+        verificationReliable,
+      }),
+    [answer, contexts, claims, verificationReliable]
+  );
 
   const highlightedChunk =
     selectedSentence !== null
       ? analysis[selectedSentence]?.bestChunkIndex ?? -1
       : -1;
 
-  const groundedCount = analysis.filter((s) => s.grounded).length;
+  const supportedSentences = analysis.filter(
+    (item) => item.verificationStatus === "supported"
+  ).length;
+  const lexicalCandidates = analysis.filter(
+    (item) => item.lexicalStatus === "potential_evidence_match"
+  ).length;
+  const hasVerifiedClaims =
+    verificationReliable && Array.isArray(claims) && claims.length > 0;
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Link2 className="h-4 w-4 text-slate-900" />
           <h4 className="text-sm font-semibold text-slate-900">
-            Side-by-side grounding check
+            Side-by-side evidence &amp; grounding view
           </h4>
+          <span
+            title="Lexical overlap identifies potentially relevant evidence by shared words, but does not prove factual correctness or entailment."
+            className="inline-flex cursor-help items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600"
+          >
+            <Info className="h-3 w-3" />
+            Lexical ≠ factual support
+          </span>
         </div>
 
-        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-700">
-          {groundedCount}/{analysis.length} sentences supported
-        </span>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {typeof semanticSimilarity === "number" && (
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
+              Semantic similarity: {(semanticSimilarity * 100).toFixed(1)}%
+            </span>
+          )}
+          {typeof faithfulnessScore === "number" && (
+            <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
+              Diagnostic faithfulness: {(faithfulnessScore * 100).toFixed(1)}%
+            </span>
+          )}
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-medium text-slate-700">
+            {hasVerifiedClaims
+              ? `${supportedSentences}/${analysis.length} sentences supported (claim-verified)`
+              : `${lexicalCandidates}/${analysis.length} lexical candidate matches (unverified)`}
+          </span>
+        </div>
       </div>
+
+      <p className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        Lexical overlap identifies potentially relevant candidate passages by
+        shared words, but does not prove factual correctness or entailment.
+        Factual support is determined only by claim-level verification.
+      </p>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Generated Answer (click a sentence to highlight source)
+            Generated Answer (click a sentence to highlight candidate source)
           </p>
 
           <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
@@ -112,6 +190,9 @@ export default function GroundingHighlighter({
             ) : (
               analysis.map((item, idx) => {
                 const isSelected = selectedSentence === idx;
+                const badge = verificationBadge(item.verificationStatus);
+                const Icon = badge.Icon;
+
                 return (
                   <button
                     key={idx}
@@ -119,29 +200,35 @@ export default function GroundingHighlighter({
                     onClick={() =>
                       setSelectedSentence(isSelected ? null : idx)
                     }
-                    className={`flex w-full items-start gap-2 rounded-lg border p-2.5 text-left text-sm transition-colors ${
+                    className={`flex w-full items-start gap-2.5 rounded-lg border p-3 text-left text-sm transition-colors ${
                       isSelected
                         ? "border-slate-900 bg-white shadow-xs"
-                        : item.grounded
-                          ? "border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50"
-                          : "border-amber-200 bg-amber-50/70 hover:bg-amber-50"
+                        : badge.cardTone
                     }`}
                   >
-                    {item.grounded ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                    ) : (
-                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                    )}
+                    <Icon
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${badge.iconTone}`}
+                    />
 
-                    <div className="min-w-0 flex-1">
-                      <p className="leading-relaxed text-slate-800">
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <p className="leading-relaxed text-slate-900">
                         {item.sentence}
                       </p>
-                      <p className="mt-1 text-[11px] font-medium text-slate-500">
-                        {item.grounded && item.bestChunkIndex >= 0
-                          ? `Supported by Chunk ${item.bestChunkIndex + 1} (${Math.round(item.overlap * 100)}% overlap)`
-                          : "Low lexical overlap with retrieved chunks"}
-                      </p>
+
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span
+                          className={`rounded-full border px-2 py-0.5 font-medium ${badge.pillTone}`}
+                        >
+                          {badge.label}
+                        </span>
+
+                        <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                          {lexicalLabel(item.lexicalStatus)}
+                          {item.bestChunkIndex >= 0
+                            ? ` · Candidate: Chunk ${item.bestChunkIndex + 1} (${Math.round(item.lexicalOverlap * 100)}% lexical overlap)`
+                            : ""}
+                        </span>
+                      </div>
                     </div>
                   </button>
                 );
@@ -152,7 +239,7 @@ export default function GroundingHighlighter({
 
         <div className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Retrieved Chunks ({contexts.length})
+            Retrieved Candidate Sources ({contexts.length})
           </p>
 
           <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
@@ -178,7 +265,7 @@ export default function GroundingHighlighter({
                       </span>
                       {typeof ctx.score === "number" && (
                         <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">
-                          Score {ctx.score.toFixed(3)}
+                          Retrieval score {ctx.score.toFixed(3)}
                         </span>
                       )}
                     </div>

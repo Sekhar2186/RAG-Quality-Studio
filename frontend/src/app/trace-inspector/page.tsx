@@ -242,6 +242,18 @@ function TraceInspectorContent() {
               score: ctx.score,
             })
           )}
+          claims={faithfulness?.claims}
+          verificationReliable={
+            reliability
+              ? reliability.usable_for_diagnosis === true &&
+                reliability.requires_review !== true
+              : Boolean(faithfulness?.claims?.length)
+          }
+          semanticSimilarity={result.metrics.semantic_similarity}
+          faithfulnessScore={
+            reliability?.diagnostic_score ??
+            result.metrics.faithfulness_score
+          }
         />
       )}
 
@@ -501,6 +513,71 @@ function TraceInspectorContent() {
                 )}
               />
             </div>
+
+            {(() => {
+              const assessment = (
+                result.diagnosis as unknown as {
+                  retrieval_assessment?: {
+                    coverage_status?: string;
+                    required_relevant_count?: number | null;
+                    retrieved_relevant_count?: number | null;
+                    missing_relevant_ids?: string[];
+                    recall_score?: number | null;
+                    recall_threshold?: number | null;
+                    threshold_passed?: boolean | null;
+                  };
+                }
+              ).retrieval_assessment;
+
+              if (!assessment) return null;
+
+              return (
+                <div className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+                  <div>
+                    <p className="text-slate-500">Evidence coverage</p>
+                    <p className="mt-1 font-semibold text-slate-900">
+                      {formatLabel(assessment.coverage_status ?? "unknown")}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-500">Required / Retrieved</p>
+                    <p className="mt-1 font-semibold text-slate-900">
+                      {assessment.required_relevant_count ?? "N/A"} /{" "}
+                      {assessment.retrieved_relevant_count ?? "N/A"}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-500">Recall vs Threshold</p>
+                    <p className="mt-1 font-semibold text-slate-900">
+                      {assessment.recall_score !== null &&
+                      assessment.recall_score !== undefined
+                        ? `${Math.round(assessment.recall_score * 100)}%`
+                        : "N/A"}{" "}
+                      (min{" "}
+                      {assessment.recall_threshold !== null &&
+                      assessment.recall_threshold !== undefined
+                        ? `${Math.round(assessment.recall_threshold * 100)}%`
+                        : "N/A"}
+                      {" · "}
+                      {assessment.threshold_passed === true
+                        ? "Pass"
+                        : assessment.threshold_passed === false
+                          ? "Fail"
+                          : "N/A"}
+                      )
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-500">Missing relevant IDs</p>
+                    <p className="mt-1 break-all font-semibold text-slate-900">
+                      {assessment.missing_relevant_ids?.length
+                        ? assessment.missing_relevant_ids.join(", ")
+                        : "None"}
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
 
             {result.diagnosis.findings.map(
               (finding, index) => (

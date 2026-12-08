@@ -138,6 +138,8 @@ export function StatusBadge({
     "conditionally_ready",
     "insufficient_evidence",
     "requires_review",
+    "review_recommended",
+    "partial",
     "provisional",
     "persistent",
     "not_enough_information",
