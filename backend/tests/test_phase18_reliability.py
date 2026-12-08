@@ -9,6 +9,9 @@ from app.services.diagnosis_service import diagnose_rag_failure
 from app.services.external_diagnosis_service import diagnose_external_trace
 from app.services.extraction_integrity_service import assess_extraction_integrity
 from app.services.faithfulness_service import evaluate_contextual_faithfulness
+from app.services.metric_comparison_service import (
+    assess_configuration_compatibility,
+)
 
 
 def make_trace(**overrides):
@@ -268,3 +271,27 @@ def test_partial_abstention_splits_substantive_text():
     assert analysis["is_partial_abstention"] is True
     assert analysis["substantive_text"] == "Students must carry their ID card."
     assert len(analysis["abstention_sentences"]) == 1
+
+
+def test_incompatible_evaluator_versions_blocked_in_comparison():
+    base_cfg = {
+        "k": 3,
+        "include_semantic": True,
+        "include_faithfulness": True,
+        "metric_implementation_id": "local-metrics:1",
+        "semantic_evaluator_id": "local-semantic:1",
+        "faithfulness_evaluator_id": "local-faithfulness:1",
+        "evaluator_version": "legacy_v1",
+    }
+    opt_cfg = {
+        **base_cfg,
+        "evaluator_version": "phase18_v1",
+    }
+    compat = assess_configuration_compatibility(base_cfg, opt_cfg)
+    assert compat["same_evaluator_version"] is False
+    assert compat["metric_compatibility"]["faithfulness_score"]["compatible"] is False
+    assert (
+        "incompatible_evaluator_version"
+        in compat["metric_compatibility"]["faithfulness_score"]["reasons"]
+    )
+
